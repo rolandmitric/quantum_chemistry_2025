@@ -224,6 +224,7 @@
 <li class="toctree-l1"><a class="reference internal" href="convergence_variational_principle.html">Über die Konvergenz des linearen Variationsprinzips: Verschachtelungs Satz</a></li>
 <li class="toctree-l1"><a class="reference internal" href="renner_teller_example.html">Beispiel aus der aktuellen Forschung: Das NCN-Molekül und der Renner-Teller-Effekt</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quasiteilchen_correlation.html">Quasiteilchen und Korrelation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hookes_atom.html">Das Hooke-Atom: ein exakt lösbares Zweielektronenproblem</a></li>
 <li class="toctree-l1"><a class="reference internal" href="helium_atom.html">Das Helium-Atom</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Elektronenkorrelation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="molekuelorbitale.html">Ausblick: Molekülorbitale</a></li>
@@ -505,7 +506,7 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variationsansatz-von-hylleraas">Variationsansatz von Hylleraas</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#skizze-wie-hangt-die-relative-lage-der-elektronen-zusammen">Skizze: Wie hängt die relative Lage der Elektronen zusammen?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wie-der-korrelationsfaktor-die-winkelverteilung-verandert">Wie der Korrelationsfaktor die Winkelverteilung verändert</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#energieerwartungswerte-fur-den-hylleraas-ansatz">Energieerwartungswerte für den Hylleraas-Ansatz</a><ul class="nav section-nav flex-column">
@@ -582,13 +583,13 @@ p_0(\mathbf{r}_1,\mathbf{r}_2)
 </section>
 <section id="was-andert-sich-bei-korrelierten-elektronen">
 <h3>Was ändert sich bei korrelierten Elektronen?<a class="headerlink" href="#was-andert-sich-bei-korrelierten-elektronen" title="Permalink to this heading">#</a></h3>
-<p>Besonders anschaulich wird die Bedeutung durch die <strong>bedingte Wahrscheinlichkeitsdichte</strong>. Wenn wir die Ortslage des Elektrons 1 bei <span class="math notranslate nohighlight">\(\mathbf{r}_1\)</span> fixieren, können wir die Wahrscheinlichkeitsverteilung des Elektrons 2 unter dieser Bedingung betrachten. Für <span class="math notranslate nohighlight">\(p_1(\mathbf{r}_1)&gt;0\)</span> gilt</p>
+<p>Die <strong>bedingte Wahrscheinlichkeitsdichte</strong> macht anschaulich, was Elektronenkorrelation bedeutet. Sie beschreibt die Wahrscheinlichkeitsverteilung für den Ort von Elektron 2, wenn bekannt ist, dass sich Elektron 1 am Ort <span class="math notranslate nohighlight">\(\mathbf{r}_1\)</span> befindet. Es folgt aus der Definition der bedingten Wahrscheinlichkeit:</p>
 <div class="math notranslate nohighlight">
 \[
 p(\mathbf{r}_2\mid\mathbf{r}_1)
 =\frac{p(\mathbf{r}_1,\mathbf{r}_2)}{p_1(\mathbf{r}_1)}.
 \]</div>
-<p>Im Hartree-Produkt kürzt sich der erste Faktor heraus:</p>
+<p>Wenn wir das Hartree-Produkt als Ansatz nehmen, kürzt sich der erste Faktor heraus:</p>
 <div class="math notranslate nohighlight">
 \[
 p_0(\mathbf{r}_2\mid\mathbf{r}_1)
@@ -596,12 +597,23 @@ p_0(\mathbf{r}_2\mid\mathbf{r}_1)
 =p_2(\mathbf{r}_2).
 \]</div>
 <p>Die Kenntnis des Ortes von Elektron 1 ändert somit <strong>nichts</strong> an der Verteilung von Elektron 2. Bei einem <span class="math notranslate nohighlight">\(1s\)</span>-Orbital bleibt diese Verteilung kugelsymmetrisch um den Kern, unabhängig davon, wo sich das Elektron 1 befindet.</p>
-<p><strong>Elektronenkorrelation bedeutet dagegen, dass die Kenntnis eines Elektronenortes die Wahrscheinlichkeitsverteilung des anderen verändert.</strong> Dann lässt sich die gemeinsame Dichte nicht als Produkt ihrer Marginaldichten schreiben, und <span class="math notranslate nohighlight">\(p(\mathbf{r}_2\mid\mathbf{r}_1)\)</span> hängt von <span class="math notranslate nohighlight">\(\mathbf{r}_1\)</span> ab. Aufgrund der Coulomb-Abstoßung sind Konfigurationen mit kleinem Elektronenabstand weniger günstig.</p>
+<p><strong>Elektronenkorrelation bedeutet dagegen, dass die Festlegung eines Elektronenortes die Wahrscheinlichkeitsverteilung des anderen verändert!</strong></p>
+<p>In diesem Fall lässt sich die gemeinsame Dichte nicht als Produkt ihrer Marginaldichten schreiben, und <span class="math notranslate nohighlight">\(p(\mathbf{r}_2\mid\mathbf{r}_1)\)</span> hängt von <span class="math notranslate nohighlight">\(\mathbf{r}_1\)</span> ab. Aufgrund der Coulomb-Abstoßung sind Konfigurationen mit kleinem Elektronenabstand weniger günstig.</p>
 <p>Bei vorgegebenen Kernabständen <span class="math notranslate nohighlight">\(r_1\)</span> und <span class="math notranslate nohighlight">\(r_2\)</span> werden Anordnungen mit größerem gegenseitigem Abstand <span class="math notranslate nohighlight">\(r_{12}\)</span> bevorzugt! Da auch im Hartree-Produkt die mittlere Abstoßungsenergie <span class="math notranslate nohighlight">\(\langle 1/r_{12}\rangle\)</span> ungleich null ist, <strong>statistische Unabhängigkeit bedeutet daher nicht, dass die Wechselwirkung fehlt.</strong> Es fehlt vielmehr die Anpassung der bedingten Verteilung an den jeweiligen Ort des anderen Elektrons. Diese räumliche Coulomb-Korrelation kann die Energie gegenüber dem Produktansatz weiter senken.</p>
 </section>
 </section>
 <section id="variationsansatz-von-hylleraas">
 <h2>Variationsansatz von Hylleraas<a class="headerlink" href="#variationsansatz-von-hylleraas" title="Permalink to this heading">#</a></h2>
+<p>Die beim Hooke-Atom hergeleitete exakte Lösung liefert ein anschauliches Beispiel für Elektronenkorrelation. Für die Fallenfrequenz <span class="math notranslate nohighlight">\(\omega_0=1/2\)</span> haben wir in atomaren Einheiten die folgende räumliche Grundzustandswellenfunktion gefunden:</p>
+<div class="math notranslate nohighlight">
+\[
+\Psi_{\mathrm{Hooke}}(\mathbf{r}_1,\mathbf{r}_2)
+=\mathcal N\,
+\underbrace{e^{-r_1^2/4}e^{-r_2^2/4}}_{\text{Produkt von Einteilchenfunktionen}}
+\underbrace{\left(1+\frac{r_{12}}2\right)}_{\text{Korrelationsfaktor}}.
+\]</div>
+<p>Dabei ist <span class="math notranslate nohighlight">\(\mathcal N\)</span> die Normierungskonstante. Der Faktor <span class="math notranslate nohighlight">\(1+r_{12}/2\)</span> verknüpft die beiden Elektronenorte. Bei festen Abständen <span class="math notranslate nohighlight">\(r_1\)</span> und <span class="math notranslate nohighlight">\(r_2\)</span> zum Zentrum gewichtet er Anordnungen mit größerem Elektronenabstand stärker. Diese Abhängigkeit von der relativen Lage der Elektronen lässt sich durch ein einzelnes Produkt von Einteilchenfunktionen nicht beschreiben.</p>
+<p>Diese Struktur motiviert einen Variationsansatz für Helium. Die Elektron–Elektron-Abstoßung ist dieselbe wie im Hooke-Atom, während die Bindung an das Zentrum nun durch die Coulomb-Anziehung des Kerns entsteht. Wir ersetzen deshalb die Gaußfunktionen durch die bereits verwendeten Exponentialfunktionen <span class="math notranslate nohighlight">\(e^{-\zeta r_i}\)</span> und ergänzen das Produkt um einen Korrelationsfaktor <span class="math notranslate nohighlight">\(1+\gamma r_{12}\)</span>. Für Helium ist dieser einfache Ausdruck eine Näherung! Die Parameter <span class="math notranslate nohighlight">\(\zeta\)</span> und <span class="math notranslate nohighlight">\(\gamma\)</span> bestimmen wir mit dem Variationsprinzip.</p>
 <p>Hylleraas zeigte 1929, dass sich eine erhebliche Verbesserung erreichen lässt, wenn man den <strong>Abstand</strong></p>
 <div class="math notranslate nohighlight">
 \[
@@ -615,25 +627,34 @@ t = r_1 - r_2, \qquad
 u = r_{12}
 \]</div>
 <p>die eine natürliche Grundlage für eine explizit korrelierte Beschreibung bilden.</p>
-<p>Die Hylleraas‐Wellenfunktion wird  als Produkt eines exponentiellen Faktor mit einer polynomiellen Korrektur gewählt. Wenn man im einfachsten Fall nur den linearen Term in <span class="math notranslate nohighlight">\(u = r_{12}\)</span> behält, erhält man den folgenden variationellen Ansatz:</p>
+<p>Die so motivierte Hylleraas‐Wellenfunktion ist ein Produkt eines exponentiellen Faktors mit einer polynomiellen Korrektur. Wenn man im einfachsten Fall nur den linearen Term in <span class="math notranslate nohighlight">\(u = r_{12}\)</span> behält, erhält man bis auf die Normierung den folgenden variationellen Ansatz:</p>
 <div class="math notranslate nohighlight">
 \[
 \Psi(s,t,u)=e^{-\zeta s}\,(1+\gamma u).
 \]</div>
-<p>Den variationellen Parameter <span class="math notranslate nohighlight">\(\zeta\)</span> kann man als eine effektive (abgeschirmte) Kernladung aufpassen und <span class="math notranslate nohighlight">\(\gamma\)</span> ist ein Korrelationsparameter. Für <span class="math notranslate nohighlight">\(\gamma=0\)</span> reduziert sich der Ausdruck auf das unkorrelierte Hartree‐Produkt, während <span class="math notranslate nohighlight">\(\gamma\neq 0\)</span> eine explizite Abhängigkeit von <span class="math notranslate nohighlight">\(r_{12}=u\)</span> einführt.</p>
-<section id="skizze-wie-hangt-die-relative-lage-der-elektronen-zusammen">
-<h3>Skizze: Wie hängt die relative Lage der Elektronen zusammen?<a class="headerlink" href="#skizze-wie-hangt-die-relative-lage-der-elektronen-zusammen" title="Permalink to this heading">#</a></h3>
-<p>Für eine anschauliche Momentaufnahme wählen wir <strong>gleiche, feste Kernabstände</strong> <span class="math notranslate nohighlight">\(r_1=r_2=R\)</span> und betrachten nur den Winkel <span class="math notranslate nohighlight">\(\theta_{12}\)</span> zwischen den beiden Ortsvektoren. Der Kreis links markiert diesen Abstand, keine Elektronenbahn. Mit <span class="math notranslate nohighlight">\(\mu=\cos\theta_{12}\)</span> gilt</p>
+<p>Den variationellen Parameter <span class="math notranslate nohighlight">\(\zeta\)</span> kann man als eine effektive (abgeschirmte) Kernladung auffassen und <span class="math notranslate nohighlight">\(\gamma\)</span> ist ein Korrelationsparameter. Für <span class="math notranslate nohighlight">\(\gamma=0\)</span> reduziert sich der Ausdruck auf das unkorrelierte Hartree‐Produkt, während <span class="math notranslate nohighlight">\(\gamma\neq 0\)</span> eine explizite Abhängigkeit von <span class="math notranslate nohighlight">\(r_{12}=u\)</span> einführt.</p>
+<section id="wie-der-korrelationsfaktor-die-winkelverteilung-verandert">
+<h3>Wie der Korrelationsfaktor die Winkelverteilung verändert<a class="headerlink" href="#wie-der-korrelationsfaktor-die-winkelverteilung-verandert" title="Permalink to this heading">#</a></h3>
+<p>Für <span class="math notranslate nohighlight">\(\gamma=0\)</span> sind die Elektronenorte im Hartree-Produkt unabhängig. Wir betrachten nun, wie der Faktor <span class="math notranslate nohighlight">\(1+\gamma r_{12}\)</span> mit <span class="math notranslate nohighlight">\(\gamma&gt;0\)</span> die Verteilung von Elektron 2 an den Ort von Elektron 1 anpasst. Dazu setzen wir voraus, dass sich Elektron 1 an einem vorgegebenen Ort im Kernabstand <span class="math notranslate nohighlight">\(R\)</span> befindet, und betrachten die möglichen Orte von Elektron 2 bei <strong>demselben Kernabstand</strong> <span class="math notranslate nohighlight">\(r_2=R\)</span>. Diese liegen auf einer Kugeloberfläche um den Kern; der gepunktete Kreis in der linken Skizze zeigt einen Schnitt durch diese Fläche.</p>
+<p>Für alle betrachteten Anordnungen ist <span class="math notranslate nohighlight">\(s=r_1+r_2=2R\)</span> gleich. Der Exponentialfaktor <span class="math notranslate nohighlight">\(e^{-\zeta s}\)</span> fällt deshalb bei der Normierung der Winkelverteilung heraus. Die relative Gewichtung der verschiedenen Richtungen folgt allein aus dem <strong>Quadrat des Korrelationsfaktors</strong>, <span class="math notranslate nohighlight">\((1+\gamma r_{12})^2\)</span>.</p>
+<p>Der Winkel <span class="math notranslate nohighlight">\(\theta_{12}\)</span> zwischen den beiden Ortsvektoren bestimmt den Elektronenabstand:</p>
 <div class="math notranslate nohighlight">
 \[
-r_{12}=R\sqrt{2(1-\mu)}.
+r_{12}^2=2R^2(1-\cos\theta_{12}),
+\qquad
+r_{12}=R\sqrt{2(1-\mu)},
+\qquad \mu=\cos\theta_{12}.
 \]</div>
-<p>Rechts ist die bedingte Dichte <span class="math notranslate nohighlight">\(q(\mu)\)</span> <strong>bezüglich <span class="math notranslate nohighlight">\(d\mu\)</span></strong> dargestellt, normiert durch <span class="math notranslate nohighlight">\(\int_{-1}^{1}q(\mu)\,d\mu=1\)</span>. Das Hartree-Produkt liefert <span class="math notranslate nohighlight">\(q_0(\mu)=1/2\)</span>: Alle Raumrichtungen sind gleichberechtigt. Beim einfachen Hylleraas-Ansatz ist dagegen</p>
+<p>Wir tragen die Winkelverteilung gegen <span class="math notranslate nohighlight">\(\mu\)</span> auf, weil gleich breite <span class="math notranslate nohighlight">\(\mu\)</span>-Intervalle gleich großen Flächenstreifen auf der Kugeloberfläche entsprechen. Die bedingte Dichte <span class="math notranslate nohighlight">\(q_\gamma(\mu)\)</span> ist so definiert, dass <span class="math notranslate nohighlight">\(q_\gamma(\mu)\,d\mu\)</span> die Wahrscheinlichkeit für ein kleines Intervall <span class="math notranslate nohighlight">\(d\mu\)</span> angibt. Aus dem Hylleraas-Ansatz folgt</p>
 <div class="math notranslate nohighlight">
 \[
-q_\gamma(\mu)\propto\left[1+\gamma R\sqrt{2(1-\mu)}\right]^2.
+q_\gamma(\mu)\propto
+\left[1+\gamma R\sqrt{2(1-\mu)}\right]^2,
+\qquad
+\int_{-1}^{1}q_\gamma(\mu)\,d\mu=1.
 \]</div>
-<p>Wir wählen zur Illustration <span class="math notranslate nohighlight">\(R=a_0\)</span> und <span class="math notranslate nohighlight">\(\gamma=0.5\,a_0^{-1}\)</span>; diese Parameter sind hier nicht durch Energieminimierung bestimmt. Der Exponentialfaktor ist bei festen <span class="math notranslate nohighlight">\(r_1,r_2\)</span> konstant und fällt bei der Normierung weg.</p>
+<p>Für das Hartree-Produkt (<span class="math notranslate nohighlight">\(\gamma=0\)</span>) sind alle Raumrichtungen gleich wahrscheinlich; es ergibt sich die konstante Dichte <span class="math notranslate nohighlight">\(q_0(\mu)=1/2\)</span>.</p>
+<p>Für die Abbildung wählen wir <span class="math notranslate nohighlight">\(R=a_0\)</span> und <span class="math notranslate nohighlight">\(\gamma=0.5\,a_0^{-1}\)</span>. Dieser Wert von <span class="math notranslate nohighlight">\(\gamma\)</span> entspricht dem Korrelationsfaktor der oben angegebenen exakten Hooke-Lösung. Für Helium dient er hier zur Veranschaulichung; die optimalen Variationsparameter bestimmen wir anschließend durch Energieminimierung.</p>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -715,7 +736,8 @@ q_\gamma(\mu)\propto\left[1+\gamma R\sqrt{2(1-\mu)}\right]^2.
 <img alt="_images/6a4e0e77d923d1bc12d0a3e5169c9ed3240ed919cde2af3e0ed44f25dd3b8c2f.png" src="_images/6a4e0e77d923d1bc12d0a3e5169c9ed3240ed919cde2af3e0ed44f25dd3b8c2f.png" />
 </div>
 </div>
-<p><strong>Lesart der Skizze:</strong> Bei <span class="math notranslate nohighlight">\(\mu=-1\)</span> liegen die Elektronen auf gegenüberliegenden Seiten des Kerns (<span class="math notranslate nohighlight">\(r_{12}=2R\)</span>), bei <span class="math notranslate nohighlight">\(\mu=1\)</span> in derselben Richtung und wegen der gleichen Kernabstände am selben Ort (<span class="math notranslate nohighlight">\(r_{12}=0\)</span>). Die rote Kurve gewichtet größere Abstände stärker als die blaue Hartree-Kurve. Bei einem anderen vorgegebenen Ort von Elektron 1 dreht sich auch die bevorzugte Richtung für Elektron 2 mit: Die beiden Orte sind korreliert. Dargestellt ist nur die Winkelverteilung bei festen Kernabständen, nicht die vollständige räumliche Elektronendichte.</p>
+<p><strong>Interpretation:</strong> Auf der gegenüberliegenden Seite des Kerns (<span class="math notranslate nohighlight">\(\mu=-1\)</span>, <span class="math notranslate nohighlight">\(r_{12}=2R\)</span>) ist die rote Dichte am größten. In derselben Richtung (<span class="math notranslate nohighlight">\(\mu=1\)</span>, hier wegen <span class="math notranslate nohighlight">\(r_1=r_2\)</span> auch am selben Ort) ist sie am kleinsten. Für die gewählten Parameter beträgt das Verhältnis dieser beiden Dichten <span class="math notranslate nohighlight">\(4:1\)</span>. Die blaue Hartree-Dichte bleibt dagegen konstant.</p>
+<p>Wählen wir einen anderen Ort von Elektron 1 auf der Kugeloberfläche, dreht sich die für Elektron 2 bevorzugte Richtung entsprechend mit. Genau darin zeigt sich die Elektronenkorrelation: Die <strong>bedingte Verteilung von Elektron 2 hängt vom Ort von Elektron 1 ab</strong>. Die Abbildung veranschaulicht diesen Zusammenhang für feste Kernabstände; die radiale Verteilung wird hier nicht dargestellt.</p>
 </section>
 </section>
 <section id="energieerwartungswerte-fur-den-hylleraas-ansatz">
@@ -896,180 +918,100 @@ dV = \pi^2  u (s^2 - t^2) ds\,dt\,du.
 \[
 \hat T=-\frac{1}{2}\bigl(\nabla_1^2+\nabla_2^2\bigr).
 \]</div>
-<p>Zur Darstellung des Gradientenquadrats in Hylleraas-Koordinaten verwenden wir zunächst die drei Abstände</p>
+<p>Nach partieller Integration benötigen wir für seinen Erwartungswert das Gradientenquadrat</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-\mathbf q=
-\begin{pmatrix}
-r_1\\ r_2\\ u
-\end{pmatrix},
-\qquad
+\[
+|\nabla\Psi|^2
+=|\nabla_1\Psi|^2+|\nabla_2\Psi|^2.
+\]</div>
+<p>Dabei bezeichnet <span class="math notranslate nohighlight">\(\nabla\)</span> den Gradienten bezüglich <strong>aller sechs kartesischen Elektronenkoordinaten</strong>. Wir betrachten reelle Wellenfunktionen <span class="math notranslate nohighlight">\(\Psi(r_1,r_2,u)\)</span>, die nur von den drei Abständen</p>
+<div class="math notranslate nohighlight">
+\[
 r_1=|\mathbf r_1|,
-\quad
+\qquad
 r_2=|\mathbf r_2|,
-\quad
-u=|\mathbf r_2-\mathbf r_1|.
-\end{split}\]</div>
-<p>Wir betrachten dabei reelle Wellenfunktionen, die ausschließlich von diesen Abständen abhängen. Die gemeinsame Orientierung der beiden Elektronen relativ zu den kartesischen Achsen spielt für solche Wellenfunktionen keine Rolle.</p>
-<p>Unser Ziel ist es, den Ausdruck</p>
-<div class="math notranslate nohighlight">
-\[
-|\nabla\Psi|^2
-=|\nabla_1\Psi|^2+|\nabla_2\Psi|^2
+\qquad
+u=|\mathbf r_2-\mathbf r_1|
 \]</div>
-<p>in Hylleraas-Koordinaten darzustellen. Dabei bezeichnet <span class="math notranslate nohighlight">\(\nabla\)</span> den Gradienten bezüglich <strong>aller sechs kartesischen Elektronenkoordinaten</strong>.</p>
-<p>Nach der Kettenregel gilt zunächst</p>
-<div class="math notranslate nohighlight">
-\[
-\nabla\Psi
-=\frac{\partial\Psi}{\partial r_1}\nabla r_1
-+\frac{\partial\Psi}{\partial r_2}\nabla r_2
-+\frac{\partial\Psi}{\partial u}\nabla u.
-\]</div>
-<p>Um das Betragsquadrat dieses Ausdrucks zu berechnen, benötigen wir die Skalarprodukte der drei Abstandsgradienten. Dazu nummerieren wir die Abstandskoordinaten gemäß</p>
-<div class="math notranslate nohighlight">
-\[
-q_1=r_1,\qquad q_2=r_2,\qquad q_3=u.
-\]</div>
-<p>Die Indizes <span class="math notranslate nohighlight">\(i,j\in\{1,2,3\}\)</span> beziehen sich auf diese drei Abstandskoordinaten. In der folgenden <span class="math notranslate nohighlight">\(3\times3\)</span>-Matrix bezeichnet <span class="math notranslate nohighlight">\(i\)</span> die Zeile und <span class="math notranslate nohighlight">\(j\)</span> die Spalte:</p>
-<div class="math notranslate nohighlight">
-\[
-G_{ij}=\nabla q_i\cdot\nabla q_j,
-\qquad i,j=1,2,3.
-\]</div>
-<p>Beispielsweise ist <span class="math notranslate nohighlight">\(G_{11}=|\nabla r_1|^2\)</span> und <span class="math notranslate nohighlight">\(G_{13}=\nabla r_1\cdot\nabla u\)</span>. Jedes dieser Skalarprodukte wird über alle sechs kartesischen Komponenten der Gradienten gebildet; die Indizes <span class="math notranslate nohighlight">\(i,j\)</span> nummerieren also die Abstandskoordinaten, nicht die Elektronen.</p>
-<p>Mit dem Vektor der partiellen Ableitungen</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\mathbf d=
-\begin{pmatrix}
-\Psi_{r_1}\\
-\Psi_{r_2}\\
-\Psi_u
-\end{pmatrix}
-\end{split}\]</div>
-<p>ergibt sich für das Gradientenquadrat</p>
-<div class="math notranslate nohighlight">
-\[
-|\nabla\Psi|^2
-=\sum_{i=1}^{3}\sum_{j=1}^{3}\Psi_{q_i}\,G_{ij}\,\Psi_{q_j}
-=\mathbf d^{\mathsf T}G\mathbf d.
-\]</div>
-<p>Die Matrix <span class="math notranslate nohighlight">\(G\)</span> beschreibt somit, wie die Ableitungen nach den drei Abständen zum vollständigen kartesischen Gradienten beitragen.</p>
-<p>Zur Berechnung ihrer Einträge führen wir für von null verschiedene Abstände die Einheitsvektoren</p>
+<p>abhängen. Ihre Ableitungen nach diesen Abständen können wir mit der Kettenregel unmittelbar in den kartesischen Gradienten umrechnen.</p>
+<p>Für von null verschiedene Abstände definieren wir die Einheitsvektoren</p>
 <div class="math notranslate nohighlight">
 \[
 \hat{\mathbf r}_1=\frac{\mathbf r_1}{r_1},
 \qquad
 \hat{\mathbf r}_2=\frac{\mathbf r_2}{r_2},
 \qquad
-\hat{\mathbf u}=\frac{\mathbf r_2-\mathbf r_1}{u}
+\hat{\mathbf u}=\frac{\mathbf r_2-\mathbf r_1}{u}.
 \]</div>
-<p>ein. Für die Gradienten bezüglich der beiden Elektronenpositionen gilt</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\nabla r_1=
-\begin{pmatrix}
-\hat{\mathbf r}_1\\
-\mathbf 0
-\end{pmatrix},
-\qquad
-\nabla r_2=
-\begin{pmatrix}
-\mathbf 0\\
-\hat{\mathbf r}_2
-\end{pmatrix},
-\qquad
-\nabla u=
-\begin{pmatrix}
--\hat{\mathbf u}\\
-\hat{\mathbf u}
-\end{pmatrix}.
-\end{split}\]</div>
-<p>Die oberen drei Komponenten beziehen sich jeweils auf Elektron 1, die unteren drei auf Elektron 2. Das unterschiedliche Vorzeichen im Gradienten von <span class="math notranslate nohighlight">\(u\)</span> folgt unmittelbar aus <span class="math notranslate nohighlight">\(\mathbf r_2-\mathbf r_1\)</span>.</p>
-<p>Aus diesen Gradienten folgen</p>
-<div class="math notranslate nohighlight">
-\[
-G_{11}=1,\qquad
-G_{22}=1,\qquad
-G_{12}=G_{21}=0.
-\]</div>
-<p>Außerdem gilt</p>
-<div class="math notranslate nohighlight">
-\[
-G_{33}
-=|\nabla_1u|^2+|\nabla_2u|^2
-=1+1=2.
-\]</div>
-<p>Der Faktor <span class="math notranslate nohighlight">\(2\)</span> entsteht also dadurch, dass der Elektronenabstand <span class="math notranslate nohighlight">\(u\)</span> von <strong>beiden</strong> Elektronenpositionen abhängt.</p>
-<p>Für die gemischten Skalarprodukte verwenden wir die Beziehung</p>
-<div class="math notranslate nohighlight">
-\[
-u^2
-=|\mathbf r_2-\mathbf r_1|^2
-=r_1^2+r_2^2-2\mathbf r_1\cdot\mathbf r_2,
-\]</div>
-<p>also</p>
-<div class="math notranslate nohighlight">
-\[
-\mathbf r_1\cdot\mathbf r_2
-=\frac{r_1^2+r_2^2-u^2}{2}.
-\]</div>
-<p>Daraus folgt</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
-G_{13}
-&amp;=\nabla r_1\cdot\nabla u\\
-&amp;=-\hat{\mathbf r}_1\cdot\hat{\mathbf u}\\
-&amp;=\frac{r_1^2-\mathbf r_1\cdot\mathbf r_2}{r_1u}\\
-&amp;=\frac{r_1^2-r_2^2+u^2}{2r_1u}
-\equiv a.
-\end{aligned}
-\end{split}\]</div>
-<p>Entsprechend ergibt sich</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
-G_{23}
-&amp;=\nabla r_2\cdot\nabla u\\
-&amp;=\hat{\mathbf r}_2\cdot\hat{\mathbf u}\\
-&amp;=\frac{r_2^2-\mathbf r_1\cdot\mathbf r_2}{r_2u}\\
-&amp;=\frac{r_2^2-r_1^2+u^2}{2r_2u}
-\equiv b.
-\end{aligned}
-\end{split}\]</div>
-<p>Die vollständige Matrix lautet daher</p>
+<p>Wenn wir die Position von Elektron 1 verändern, ändern sich <span class="math notranslate nohighlight">\(r_1\)</span> und <span class="math notranslate nohighlight">\(u\)</span>, während <span class="math notranslate nohighlight">\(r_2\)</span> unverändert bleibt. Entsprechend ändern sich bei einer Verschiebung von Elektron 2 nur <span class="math notranslate nohighlight">\(r_2\)</span> und <span class="math notranslate nohighlight">\(u\)</span>. Die Kettenregel lässt sich deshalb als <strong>Matrix-Vektor-Produkt</strong> schreiben:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \boxed{
-G=
+\underbrace{
 \begin{pmatrix}
-1&amp;0&amp;a\\
-0&amp;1&amp;b\\
-a&amp;b&amp;2
-\end{pmatrix}.
+\nabla_1\Psi\\
+\nabla_2\Psi
+\end{pmatrix}}_{\nabla\Psi}
+=
+\underbrace{
+\begin{pmatrix}
+\hat{\mathbf r}_1&amp;\mathbf 0&amp;-\hat{\mathbf u}\\
+\mathbf 0&amp;\hat{\mathbf r}_2&amp;\hat{\mathbf u}
+\end{pmatrix}}_{B}
+\underbrace{
+\begin{pmatrix}
+\dfrac{\partial\Psi}{\partial r_1}\\[4pt]
+\dfrac{\partial\Psi}{\partial r_2}\\[4pt]
+\dfrac{\partial\Psi}{\partial u}
+\end{pmatrix}}_{\mathbf d}.
 }
 \end{split}\]</div>
-<p>Nun führen wir die Hylleraas-Koordinaten</p>
+<p>Jeder Eintrag im dargestellten Blockschema von <span class="math notranslate nohighlight">\(B\)</span> ist ein dreikomponentiger Spaltenvektor. Somit ist <span class="math notranslate nohighlight">\(B\)</span> eine <strong><span class="math notranslate nohighlight">\(6\times3\)</span>-Matrix</strong>: Die oberen drei Zeilen liefern <span class="math notranslate nohighlight">\(\nabla_1\Psi\)</span>, die unteren drei <span class="math notranslate nohighlight">\(\nabla_2\Psi\)</span>. Die unterschiedlichen Vorzeichen in der letzten Spalte folgen aus <span class="math notranslate nohighlight">\(\mathbf r_2-\mathbf r_1\)</span>.</p>
+<p>Mit der Kurzschreibweise <span class="math notranslate nohighlight">\(\Psi_{r_1}=\partial\Psi/\partial r_1\)</span> und entsprechend für die anderen Ableitungen ergibt sich</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+|\nabla\Psi|^2
+&amp;=(B\mathbf d)^{\mathsf T}(B\mathbf d)\\
+&amp;=\left|\hat{\mathbf r}_1\Psi_{r_1}-\hat{\mathbf u}\Psi_u\right|^2
++\left|\hat{\mathbf r}_2\Psi_{r_2}+\hat{\mathbf u}\Psi_u\right|^2.
+\end{aligned}
+\end{split}\]</div>
+<p>Beim Ausmultiplizieren benötigen wir nur die Längen der Einheitsvektoren und zwei Skalarprodukte. Aus</p>
+<div class="math notranslate nohighlight">
+\[
+u^2=r_1^2+r_2^2-2\mathbf r_1\cdot\mathbf r_2
+\]</div>
+<p>folgt</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+a&amp;=-\hat{\mathbf r}_1\cdot\hat{\mathbf u}
+=\frac{r_1^2-\mathbf r_1\cdot\mathbf r_2}{r_1u}
+=\frac{r_1^2-r_2^2+u^2}{2r_1u},\\
+b&amp;=\hat{\mathbf r}_2\cdot\hat{\mathbf u}
+=\frac{r_2^2-\mathbf r_1\cdot\mathbf r_2}{r_2u}
+=\frac{r_2^2-r_1^2+u^2}{2r_2u}.
+\end{aligned}
+\end{split}\]</div>
+<p>Damit erhalten wir direkt</p>
+<div class="math notranslate nohighlight">
+\[
+\boxed{
+|\nabla\Psi|^2
+=\Psi_{r_1}^2+\Psi_{r_2}^2+2\Psi_u^2
++2a\,\Psi_{r_1}\Psi_u
++2b\,\Psi_{r_2}\Psi_u.
+}
+\]</div>
+<p>Der Faktor <span class="math notranslate nohighlight">\(2\)</span> vor <span class="math notranslate nohighlight">\(\Psi_u^2\)</span> entsteht, weil der Elektronenabstand <span class="math notranslate nohighlight">\(u\)</span> von <strong>beiden</strong> Elektronenpositionen abhängt. Ein gemischter Term <span class="math notranslate nohighlight">\(\Psi_{r_1}\Psi_{r_2}\)</span> tritt nicht auf: Die ersten beiden Spalten von <span class="math notranslate nohighlight">\(B\)</span> haben ihre von null verschiedenen Komponenten in unterschiedlichen Zeilen.</p>
+<p>Nun wechseln wir zu den Hylleraas-Koordinaten</p>
 <div class="math notranslate nohighlight">
 \[
 s=r_1+r_2,\qquad
 t=r_1-r_2,\qquad
-u=r_{12}
+u=r_{12}.
 \]</div>
-<p>ein. Da diese Transformation linear ist, sind die Einträge ihrer Jacobi-Matrix konstant:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-A=
-\frac{\partial(s,t,u)}{\partial(r_1,r_2,u)}
-=
-\begin{pmatrix}
-1&amp;1&amp;0\\
-1&amp;-1&amp;0\\
-0&amp;0&amp;1
-\end{pmatrix}.
-\end{split}\]</div>
 <p>Die Kettenregel liefert</p>
 <div class="math notranslate nohighlight">
 \[
@@ -1077,38 +1019,53 @@ A=
 =\Psi_s+\Psi_t,
 \qquad
 \frac{\partial\Psi}{\partial r_2}
-=\Psi_s-\Psi_t.
+=\Psi_s-\Psi_t,
 \]</div>
-<p>Die Ableitung nach <span class="math notranslate nohighlight">\(u\)</span> bleibt unverändert. Mit</p>
+<p>während die Ableitung nach <span class="math notranslate nohighlight">\(u\)</span> unverändert bleibt. Für die beiden Ableitungsvektoren bedeutet dies</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-\mathbf D=
+\mathbf d
+=
+\underbrace{
+\begin{pmatrix}
+1&amp;1&amp;0\\
+1&amp;-1&amp;0\\
+0&amp;0&amp;1
+\end{pmatrix}}_{A^{\mathsf T}}
+\underbrace{
 \begin{pmatrix}
 \Psi_s\\
 \Psi_t\\
 \Psi_u
-\end{pmatrix}
+\end{pmatrix}}_{\mathbf D}.
 \end{split}\]</div>
-<p>können wir diese Beziehungen als</p>
+<p>Einsetzen in <span class="math notranslate nohighlight">\(\nabla\Psi=B\mathbf d\)</span> ergibt den vollständigen Gradienten unmittelbar als</p>
 <div class="math notranslate nohighlight">
-\[
-\mathbf d=A^{\mathsf T}\mathbf D
-\]</div>
-<p>schreiben. Eingesetzt in das Gradientenquadrat ergibt sich</p>
+\[\begin{split}
+\boxed{
+\nabla\Psi
+=BA^{\mathsf T}\mathbf D
+=
+\begin{pmatrix}
+\hat{\mathbf r}_1&amp;\hat{\mathbf r}_1&amp;-\hat{\mathbf u}\\
+\hat{\mathbf r}_2&amp;-\hat{\mathbf r}_2&amp;\hat{\mathbf u}
+\end{pmatrix}
+\begin{pmatrix}
+\Psi_s\\
+\Psi_t\\
+\Psi_u
+\end{pmatrix}.
+}
+\end{split}\]</div>
+<p>Um sein Betragsquadrat zu bilden, multiplizieren wir diesen Ausdruck mit seinem Transponierten:</p>
 <div class="math notranslate nohighlight">
 \[
 |\nabla\Psi|^2
-=\mathbf d^{\mathsf T}G\mathbf d
 =\mathbf D^{\mathsf T}
-\underbrace{AGA^{\mathsf T}}_{K}
+\underbrace{(BA^{\mathsf T})^{\mathsf T}(BA^{\mathsf T})}_{K}
 \mathbf D.
 \]</div>
-<p>Die gesuchte Matrix in Hylleraas-Koordinaten ist somit</p>
-<div class="math notranslate nohighlight">
-\[
-\boxed{K=AGA^{\mathsf T}.}
-\]</div>
-<p>Die Matrixmultiplikation liefert</p>
+<p>Die Spalten der Gradientenmatrix und die zuvor berechneten Skalarprodukte <span class="math notranslate nohighlight">\(a\)</span> und <span class="math notranslate nohighlight">\(b\)</span> liefern</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 K=
@@ -1118,7 +1075,7 @@ K=
 a+b&amp;a-b&amp;2
 \end{pmatrix}.
 \end{split}\]</div>
-<p>Um auch die verbleibenden Einträge vollständig in <span class="math notranslate nohighlight">\(s,t,u\)</span> auszudrücken, setzen wir</p>
+<p>Um die verbleibenden Einträge vollständig in <span class="math notranslate nohighlight">\(s,t,u\)</span> auszudrücken, setzen wir</p>
 <div class="math notranslate nohighlight">
 \[
 r_1=\frac{s+t}{2},
@@ -1136,7 +1093,7 @@ a+b
 a-b
 =\frac{2t(s^2-u^2)}{u(s^2-t^2)}.
 \]</div>
-<p>Beim Ausmultiplizieren von <span class="math notranslate nohighlight">\(\mathbf D^{\mathsf T}K\mathbf D\)</span> tritt jeder gemischte Beitrag zweimal auf, da <span class="math notranslate nohighlight">\(K\)</span> symmetrisch ist. Wir erhalten daher</p>
+<p>Beim Ausmultiplizieren von <span class="math notranslate nohighlight">\(\mathbf D^{\mathsf T}K\mathbf D\)</span> tritt jeder gemischte Beitrag zweimal auf. Wir erhalten daher</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \boxed{
@@ -1148,7 +1105,7 @@ a-b
 \end{aligned}
 }
 \end{split}\]</div>
-<p>Ein gemischter Term <span class="math notranslate nohighlight">\(\Psi_s\Psi_t\)</span> tritt nicht auf, weil <span class="math notranslate nohighlight">\(K_{12}=0\)</span>.</p>
+<p>Die gemischten Beiträge <span class="math notranslate nohighlight">\(\Psi_s\Psi_t\)</span> aus den beiden Elektronengradienten heben sich gegenseitig auf.</p>
 <p>Für eine hinreichend schnell abklingende Wellenfunktion ergibt sich daraus nach partieller Integration der normierte Erwartungswert der kinetischen Energie. Mit</p>
 <div class="math notranslate nohighlight">
 \[
@@ -1178,45 +1135,51 @@ u(s^2-t^2)\,
 <p>Der zuvor mit <span class="math notranslate nohighlight">\(\langle T\rangle\)</span> bezeichnete unnormierte Beitrag entspricht also <span class="math notranslate nohighlight">\(N\langle\hat T\rangle_\Psi\)</span>. Für eine normierte Wellenfunktion ist <span class="math notranslate nohighlight">\(N=1\)</span>. Die gesamte Berechnung benötigt damit nur die ersten Ableitungen nach <span class="math notranslate nohighlight">\(s,t,u\)</span>.</p>
 <section id="sympy-berechnung-des-gradientenquadrats">
 <h3>SymPy-Berechnung des Gradientenquadrats<a class="headerlink" href="#sympy-berechnung-des-gradientenquadrats" title="Permalink to this heading">#</a></h3>
-<p>Genau diese Schritte führt der folgende SymPy-Code aus: Die Matrix <code class="docutils literal notranslate"><span class="pre">G</span></code> enthält die geometrischen Skalarprodukte der Abstandsgradienten. Die Matrix <code class="docutils literal notranslate"><span class="pre">A</span></code> beschreibt den Übergang zu den Hylleraas-Koordinaten. Durch <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">=</span> <span class="pre">A</span> <span class="pre">&#64;</span> <span class="pre">G</span> <span class="pre">&#64;</span> <span class="pre">A.T</span></code> werden beide Informationen zusammengeführt, und <code class="docutils literal notranslate"><span class="pre">D2</span></code> entsteht anschließend als quadratischer Ausdruck <code class="docutils literal notranslate"><span class="pre">D.T</span> <span class="pre">&#64;</span> <span class="pre">K</span> <span class="pre">&#64;</span> <span class="pre">D</span></code>.</p>
-<p>Dabei steht <span class="math notranslate nohighlight">\(D_s\)</span> für <span class="math notranslate nohighlight">\(\Psi_s\)</span>, entsprechend <span class="math notranslate nohighlight">\(D_t\)</span> für <span class="math notranslate nohighlight">\(\Psi_t\)</span> und <span class="math notranslate nohighlight">\(D_u\)</span> für <span class="math notranslate nohighlight">\(\Psi_u\)</span>. Mit <code class="docutils literal notranslate"><span class="pre">subs</span></code> werden die Abstände durch <span class="math notranslate nohighlight">\(s,t,u\)</span> ausgedrückt; <code class="docutils literal notranslate"><span class="pre">applyfunc(sp.factor)</span></code> faktorisiert die einzelnen Matrixeinträge. Abschließend fasst <code class="docutils literal notranslate"><span class="pre">collect</span></code> die Quadrate und gemischten Produkte der Ableitungen zusammen.</p>
+<p>Der folgende Code setzt die beiden Skalarprodukte <span class="math notranslate nohighlight">\(a\)</span> und <span class="math notranslate nohighlight">\(b\)</span> in die gerade aus der Gradientenmatrix hergeleitete Matrix <span class="math notranslate nohighlight">\(K\)</span> ein. Anschließend ersetzt er <span class="math notranslate nohighlight">\(r_1\)</span> und <span class="math notranslate nohighlight">\(r_2\)</span> durch <span class="math notranslate nohighlight">\((s+t)/2\)</span> und <span class="math notranslate nohighlight">\((s-t)/2\)</span> und berechnet das Gradientenquadrat als <span class="math notranslate nohighlight">\(\mathbf D^{\mathsf T}K\mathbf D\)</span>.</p>
+<p>Dabei steht <span class="math notranslate nohighlight">\(D_s\)</span> für <span class="math notranslate nohighlight">\(\Psi_s\)</span>, entsprechend <span class="math notranslate nohighlight">\(D_t\)</span> für <span class="math notranslate nohighlight">\(\Psi_t\)</span> und <span class="math notranslate nohighlight">\(D_u\)</span> für <span class="math notranslate nohighlight">\(\Psi_u\)</span>. Die Substitution mit subs erfolgt gleichzeitig für beide Kernabstände; applyfunc(sp.factor) faktorisiert die einzelnen Matrixeinträge. Abschließend fasst collect die Quadrate und gemischten Produkte der Ableitungen zusammen.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
 
-<span class="n">r1</span><span class="p">,</span> <span class="n">r2</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"r1 r2 u s"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">t</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"t"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">D_s</span><span class="p">,</span> <span class="n">D_t</span><span class="p">,</span> <span class="n">D_u</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"D_s D_t D_u"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">r1</span><span class="p">,</span> <span class="n">r2</span><span class="p">,</span> <span class="n">u</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'r1 r2 u'</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'x0:6'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-<span class="c1"># Skalarprodukte der Abstandsgradienten</span>
-<span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">r1</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">r2</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">u</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">r1</span><span class="o">*</span><span class="n">u</span><span class="p">)</span>
-<span class="n">b</span> <span class="o">=</span> <span class="p">(</span><span class="n">r2</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">r1</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">u</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">r2</span><span class="o">*</span><span class="n">u</span><span class="p">)</span>
-<span class="n">G</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">a</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="mi">2</span><span class="p">]])</span>
+<span class="n">r1_cart</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">xi</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">x</span><span class="p">[:</span><span class="mi">3</span><span class="p">]))</span>
+<span class="n">r2_cart</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">xi</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">x</span><span class="p">[</span><span class="mi">3</span><span class="p">:]))</span>
+<span class="n">u_cart</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">((</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">3</span><span class="p">]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)))</span>
 
-<span class="c1"># Jacobi-Matrix des Übergangs zu den Hylleraas-Koordinaten</span>
-<span class="n">A</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">r1</span> <span class="o">+</span> <span class="n">r2</span><span class="p">,</span> <span class="n">r1</span> <span class="o">-</span> <span class="n">r2</span><span class="p">,</span> <span class="n">u</span><span class="p">])</span><span class="o">.</span><span class="n">jacobian</span><span class="p">([</span><span class="n">r1</span><span class="p">,</span> <span class="n">r2</span><span class="p">,</span> <span class="n">u</span><span class="p">])</span>
-
-<span class="c1"># Matrix der Gradientenskalarprodukte in s, t, u</span>
-<span class="n">K</span> <span class="o">=</span> <span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">G</span> <span class="o">@</span> <span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span>
-    <span class="p">{</span><span class="n">r1</span><span class="p">:</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="n">t</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">r2</span><span class="p">:</span> <span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="n">t</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">},</span>
+<span class="n">B</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">r1_cart</span><span class="p">,</span> <span class="n">r2_cart</span><span class="p">,</span> <span class="n">u_cart</span><span class="p">])</span><span class="o">.</span><span class="n">jacobian</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+<span class="n">B</span> <span class="o">=</span> <span class="n">B</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span>
+    <span class="p">{</span><span class="n">r1_cart</span><span class="p">:</span> <span class="n">r1</span><span class="p">,</span> <span class="n">r2_cart</span><span class="p">:</span> <span class="n">r2</span><span class="p">,</span> <span class="n">u_cart</span><span class="p">:</span> <span class="n">u</span><span class="p">},</span>
     <span class="n">simultaneous</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">applyfunc</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">factor</span><span class="p">)</span>
-
-<span class="c1"># Gradientenquadrat der Wellenfunktion</span>
-<span class="n">D</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">D_s</span><span class="p">,</span> <span class="n">D_t</span><span class="p">,</span> <span class="n">D_u</span><span class="p">])</span>
-<span class="n">D2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">collect</span><span class="p">(</span>
-    <span class="n">sp</span><span class="o">.</span><span class="n">expand</span><span class="p">((</span><span class="n">D</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">K</span> <span class="o">@</span> <span class="n">D</span><span class="p">)[</span><span class="mi">0</span><span class="p">]),</span>
-    <span class="p">[</span><span class="n">D_s</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">D_t</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">D_u</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">D_s</span><span class="o">*</span><span class="n">D_u</span><span class="p">,</span> <span class="n">D_t</span><span class="o">*</span><span class="n">D_u</span><span class="p">],</span>
-    <span class="n">func</span><span class="o">=</span><span class="n">sp</span><span class="o">.</span><span class="n">factor</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">D2</span>
+<span class="n">D_r1</span><span class="p">,</span> <span class="n">D_r2</span><span class="p">,</span> <span class="n">D_u</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'D_r1 D_r2 D_u'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">D</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">D_r1</span><span class="p">,</span> <span class="n">D_r2</span><span class="p">,</span> <span class="n">D_u</span><span class="p">])</span>
+
+<span class="n">D_x</span> <span class="o">=</span> <span class="n">B</span> <span class="o">@</span> <span class="n">D</span>
+<span class="n">T</span> <span class="o">=</span> <span class="p">(</span><span class="n">D_x</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">D_x</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># Skalar statt einer 1×1-Matrix</span>
+
+<span class="n">terms</span> <span class="o">=</span> <span class="p">[</span><span class="n">D_r1</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">D_r2</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">D_u</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">D_r1</span><span class="o">*</span><span class="n">D_u</span><span class="p">,</span> <span class="n">D_r2</span><span class="o">*</span><span class="n">D_u</span><span class="p">]</span>
+<span class="n">T</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">collect</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">T</span><span class="p">),</span> <span class="n">terms</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="n">sp</span><span class="o">.</span><span class="n">factor</span><span class="p">)</span>
+
+<span class="c1"># Kartesische Ausdrücke durch Abstände ersetzen</span>
+<span class="n">T_r</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span>
+    <span class="n">sp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">u_cart</span><span class="o">**</span><span class="mi">2</span><span class="p">):</span> <span class="n">u</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">r1_cart</span><span class="o">**</span><span class="mi">2</span><span class="p">:</span> <span class="n">r1</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">r2_cart</span><span class="o">**</span><span class="mi">2</span><span class="p">:</span> <span class="n">r2</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span>
+    <span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">*</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)):</span>
+        <span class="p">(</span><span class="n">r1</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">r2</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">u</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span>
+<span class="p">},</span> <span class="n">simultaneous</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">T_r</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">collect</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">T_r</span><span class="p">),</span> <span class="n">terms</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="n">sp</span><span class="o">.</span><span class="n">factor</span><span class="p">)</span>
+<span class="n">T_r</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_latex math notranslate nohighlight">
-\[\displaystyle 2 D_{s}^{2} - \frac{4 D_{s} D_{u} s \left(t - u\right) \left(t + u\right)}{u \left(s - t\right) \left(s + t\right)} + 2 D_{t}^{2} + \frac{4 D_{t} D_{u} t \left(s - u\right) \left(s + u\right)}{u \left(s - t\right) \left(s + t\right)} + 2 D_{u}^{2}\]</div>
+\[\displaystyle D_{r1}^{2} + \frac{D_{r1} D_{u} \left(r_{1}^{2} - r_{2}^{2} + u^{2}\right)}{r_{1} u} + D_{r2}^{2} - \frac{D_{r2} D_{u} \left(r_{1}^{2} - r_{2}^{2} - u^{2}\right)}{r_{2} u} + 2 D_{u}^{2}\]</div>
 </div>
 </div>
 </section>
@@ -1719,7 +1682,13 @@ Dies bildet den konzeptionellen Ausgangspunkt moderner <strong><span class="math
 \[
 \psi = e^{-\zeta s}.
 \]</div>
-<p>Diese multiplizieren wir mit Polynomen in den Hylleraas-Variablen <span class="math notranslate nohighlight">\(s\)</span>, <span class="math notranslate nohighlight">\(t\)</span> und <span class="math notranslate nohighlight">\(u\)</span> und wählen die folgenden <strong>zehn Basisfunktionen</strong>:</p>
+<p>Diese multiplizieren wir mit Polynomen in den Hylleraas-Variablen <span class="math notranslate nohighlight">\(s\)</span>, <span class="math notranslate nohighlight">\(t\)</span> und <span class="math notranslate nohighlight">\(u\)</span>. Die allgemeine Form der Basisfunktionen für den räumlichen Singulettzustand lautet</p>
+<div class="math notranslate nohighlight">
+\[
+\varphi_{ijk}(s,t,u)=e^{-\zeta s}s^i t^{2j}u^k,
+\qquad i,j,k=0,1,2,\ldots
+\]</div>
+<p>Für die nächste Rechnung wählen wir daraus die folgenden <strong>zehn Basisfunktionen</strong>:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \begin{aligned}
@@ -1935,7 +1904,7 @@ Relative Abweichung = 0.004189 %
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variationsansatz-von-hylleraas">Variationsansatz von Hylleraas</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#skizze-wie-hangt-die-relative-lage-der-elektronen-zusammen">Skizze: Wie hängt die relative Lage der Elektronen zusammen?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wie-der-korrelationsfaktor-die-winkelverteilung-verandert">Wie der Korrelationsfaktor die Winkelverteilung verändert</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#energieerwartungswerte-fur-den-hylleraas-ansatz">Energieerwartungswerte für den Hylleraas-Ansatz</a><ul class="nav section-nav flex-column">
