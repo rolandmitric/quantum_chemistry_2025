@@ -7,6 +7,7 @@ chapters:
   - file: convergence_variational_principle
   - file: renner_teller_example
   - file: quasiteilchen_correlation
+  - file: hookes_atom
   - file: helium_atom
   - file: correlation_hylleraas.ipynb
   - file: molekuelorbitale.ipynb
