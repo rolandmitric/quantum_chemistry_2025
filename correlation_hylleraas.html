@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
@@ -68,7 +68,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Ausblick: Molekülorbitale" href="molekuelorbitale.html" />
+    <link rel="next" title="Das Versagen der Hartree-Methode und der Weg zum Pauli-Prinzip" href="failure_hartree.html" />
     <link rel="prev" title="Das Helium-Atom" href="helium_atom.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -227,12 +227,12 @@
 <li class="toctree-l1"><a class="reference internal" href="hookes_atom.html">Das Hooke-Atom: ein exakt lösbares Zweielektronenproblem</a></li>
 <li class="toctree-l1"><a class="reference internal" href="helium_atom.html">Das Helium-Atom</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Elektronenkorrelation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="failure_hartree.html">Das Versagen der Hartree-Methode und der Weg zum Pauli-Prinzip</a></li>
 <li class="toctree-l1"><a class="reference internal" href="molekuelorbitale.html">Ausblick: Molekülorbitale</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hartree_equation.html">Optimales Hartree-Produkt und Hartree-Gleichung</a></li>
 
 
 <li class="toctree-l1"><a class="reference internal" href="first_qc_code.html">Erstes Quantenchemieprogramm</a></li>
-<li class="toctree-l1"><a class="reference internal" href="failure_hartree.html">Das Versagen der Hartree-Methode: Der Fall des Lithiumatoms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="spin.html">Spin: Einführung</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bras_kets_etc.html">Spin: Formalismus</a></li>
 <li class="toctree-l1"><a class="reference internal" href="spin_and_rotations.html">Spin &amp; Rotationen</a></li>
@@ -514,8 +514,12 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transformation-des-volumenelements">Transformation des Volumenelements</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hylleraas-methode-kinetische-energie">Hylleraas-Methode: Kinetische Energie</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sympy-berechnung-des-gradientenquadrats">SymPy-Berechnung des Gradientenquadrats</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hylleraas-methode-kinetische-matrixelemente">Hylleraas-Methode: Kinetische Matrixelemente</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kettenregel-in-den-abstandskoordinaten">Kettenregel in den Abstandskoordinaten</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#skalarprodukte-und-gemischte-ableitungen">Skalarprodukte und gemischte Ableitungen</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transformation-in-die-hylleraas-koordinaten">Transformation in die Hylleraas-Koordinaten</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#matrixelemente-und-diagonalfall">Matrixelemente und Diagonalfall</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uberprufung-der-herleitung-mit-sympy">Überprüfung der Herleitung mit SymPy</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#berechnung-der-energie-mit-einer-hylleraas-funktion">Berechnung der Energie mit einer Hylleraas-Funktion</a></li>
@@ -544,15 +548,15 @@
 <h1>Elektronenkorrelation<a class="headerlink" href="#elektronenkorrelation" title="Permalink to this heading">#</a></h1>
 <section id="hylleraasmethode-fur-helium">
 <h2>Hylleraas‐Methode für Helium<a class="headerlink" href="#hylleraasmethode-fur-helium" title="Permalink to this heading">#</a></h2>
-<p>Das Heliumatom als das einfachste Mehr‐Elektronen‐System eignet sich gut, um den Einfluss der Elektronenkorrelation auf die Gesamtenergie zu untersuchen. Im Hartree‐Produktansatz, den wir vorher als einfachste Beschreibung der Zweielektronen-Wellenfunktion eingeführt haben,</p>
+<p>Das Heliumatom als das einfachste Mehr‐Elektronen‐System eignet sich gut, um den Einfluss der Elektronenkorrelation auf die Gesamtenergie zu untersuchen. Im Hartree‐Produktansatz, den wir vorher als einfachste Beschreibung eines Zweielektronen-Systems eingeführt haben,</p>
 <div class="math notranslate nohighlight">
 \[
 \Psi_0(\mathbf{r}_1,\mathbf{r}_2)=\psi(\mathbf{r}_1)\psi(\mathbf{r}_2)
 \]</div>
-<p>sind die Elektronenkoordinaten voneinander entkoppelt. Man sagt auch, dass die Elektronen in diesem Ansatz <strong>nicht korreliert</strong> sind</p>
+<p>sind die Elektronenkoordinaten voneinander entkoppelt. Man sagt auch, dass die Elektronen in diesem Ansatz <strong>nicht korreliert</strong> sind. Was bedeutet das für die Beschreibung der Elektronenbewegung?</p>
 <section id="gemeinsame-wahrscheinlichkeitsdichte-und-statistische-unabhangigkeit">
 <h3>Gemeinsame Wahrscheinlichkeitsdichte und statistische Unabhängigkeit<a class="headerlink" href="#gemeinsame-wahrscheinlichkeitsdichte-und-statistische-unabhangigkeit" title="Permalink to this heading">#</a></h3>
-<p>Wir betrachten die räumliche Wahrscheinlichkeitsdichte des Helium-Grundzustands. Für eine normierte räumliche Wellenfunktion ist</p>
+<p>Wir betrachten als Beispiel die räumliche Wahrscheinlichkeitsdichte, die durch eine Wellenfunktion in der Form <span class="math notranslate nohighlight">\(\Psi(\mathbf{r}_1,\mathbf{r}_2)\)</span> beschrieben wird. Für eine normierte räumliche Wellenfunktion ist</p>
 <div class="math notranslate nohighlight">
 \[
 p(\mathbf{r}_1,\mathbf{r}_2)=|\Psi(\mathbf{r}_1,\mathbf{r}_2)|^2
@@ -596,7 +600,7 @@ p_0(\mathbf{r}_2\mid\mathbf{r}_1)
 =\frac{p_1(\mathbf{r}_1)p_2(\mathbf{r}_2)}{p_1(\mathbf{r}_1)}
 =p_2(\mathbf{r}_2).
 \]</div>
-<p>Die Kenntnis des Ortes von Elektron 1 ändert somit <strong>nichts</strong> an der Verteilung von Elektron 2. Bei einem <span class="math notranslate nohighlight">\(1s\)</span>-Orbital bleibt diese Verteilung kugelsymmetrisch um den Kern, unabhängig davon, wo sich das Elektron 1 befindet.</p>
+<p>Die Kenntnis des Ortes von Elektron 1 ändert somit <strong>nichts</strong> an der Verteilung von Elektron 2. Bei einem <span class="math notranslate nohighlight">\(1s\)</span>-Orbital bleibt diese Verteilung kugelsymmetrisch um den Kern, unabhängig davon, wo sich das Elektron 1 befindet. Dies scheint kontraintuitiv, da die Elektronen ja miteinander wechselwirken, aber im Hartree-Produkt wird diese Wechselwirkung nur im Mittel berücksichtigt.</p>
 <p><strong>Elektronenkorrelation bedeutet dagegen, dass die Festlegung eines Elektronenortes die Wahrscheinlichkeitsverteilung des anderen verändert!</strong></p>
 <p>In diesem Fall lässt sich die gemeinsame Dichte nicht als Produkt ihrer Marginaldichten schreiben, und <span class="math notranslate nohighlight">\(p(\mathbf{r}_2\mid\mathbf{r}_1)\)</span> hängt von <span class="math notranslate nohighlight">\(\mathbf{r}_1\)</span> ab. Aufgrund der Coulomb-Abstoßung sind Konfigurationen mit kleinem Elektronenabstand weniger günstig.</p>
 <p>Bei vorgegebenen Kernabständen <span class="math notranslate nohighlight">\(r_1\)</span> und <span class="math notranslate nohighlight">\(r_2\)</span> werden Anordnungen mit größerem gegenseitigem Abstand <span class="math notranslate nohighlight">\(r_{12}\)</span> bevorzugt! Da auch im Hartree-Produkt die mittlere Abstoßungsenergie <span class="math notranslate nohighlight">\(\langle 1/r_{12}\rangle\)</span> ungleich null ist, <strong>statistische Unabhängigkeit bedeutet daher nicht, dass die Wechselwirkung fehlt.</strong> Es fehlt vielmehr die Anpassung der bedingten Verteilung an den jeweiligen Ort des anderen Elektrons. Diese räumliche Coulomb-Korrelation kann die Energie gegenüber dem Produktansatz weiter senken.</p>
@@ -604,7 +608,7 @@ p_0(\mathbf{r}_2\mid\mathbf{r}_1)
 </section>
 <section id="variationsansatz-von-hylleraas">
 <h2>Variationsansatz von Hylleraas<a class="headerlink" href="#variationsansatz-von-hylleraas" title="Permalink to this heading">#</a></h2>
-<p>Die beim Hooke-Atom hergeleitete exakte Lösung liefert ein anschauliches Beispiel für Elektronenkorrelation. Für die Fallenfrequenz <span class="math notranslate nohighlight">\(\omega_0=1/2\)</span> haben wir in atomaren Einheiten die folgende räumliche Grundzustandswellenfunktion gefunden:</p>
+<p>Die beim Hooke-Atom hergeleitete exakte Lösung liefert ein anschauliches Beispiel für Elektronenkorrelation. Für die spezielle Wahl der Fallenfrequenz <span class="math notranslate nohighlight">\(\omega_0=1/2\)</span> haben wir in atomaren Einheiten die folgende räumliche Grundzustandswellenfunktion gefunden:</p>
 <div class="math notranslate nohighlight">
 \[
 \Psi_{\mathrm{Hooke}}(\mathbf{r}_1,\mathbf{r}_2)
@@ -612,8 +616,8 @@ p_0(\mathbf{r}_2\mid\mathbf{r}_1)
 \underbrace{e^{-r_1^2/4}e^{-r_2^2/4}}_{\text{Produkt von Einteilchenfunktionen}}
 \underbrace{\left(1+\frac{r_{12}}2\right)}_{\text{Korrelationsfaktor}}.
 \]</div>
-<p>Dabei ist <span class="math notranslate nohighlight">\(\mathcal N\)</span> die Normierungskonstante. Der Faktor <span class="math notranslate nohighlight">\(1+r_{12}/2\)</span> verknüpft die beiden Elektronenorte. Bei festen Abständen <span class="math notranslate nohighlight">\(r_1\)</span> und <span class="math notranslate nohighlight">\(r_2\)</span> zum Zentrum gewichtet er Anordnungen mit größerem Elektronenabstand stärker. Diese Abhängigkeit von der relativen Lage der Elektronen lässt sich durch ein einzelnes Produkt von Einteilchenfunktionen nicht beschreiben.</p>
-<p>Diese Struktur motiviert einen Variationsansatz für Helium. Die Elektron–Elektron-Abstoßung ist dieselbe wie im Hooke-Atom, während die Bindung an das Zentrum nun durch die Coulomb-Anziehung des Kerns entsteht. Wir ersetzen deshalb die Gaußfunktionen durch die bereits verwendeten Exponentialfunktionen <span class="math notranslate nohighlight">\(e^{-\zeta r_i}\)</span> und ergänzen das Produkt um einen Korrelationsfaktor <span class="math notranslate nohighlight">\(1+\gamma r_{12}\)</span>. Für Helium ist dieser einfache Ausdruck eine Näherung! Die Parameter <span class="math notranslate nohighlight">\(\zeta\)</span> und <span class="math notranslate nohighlight">\(\gamma\)</span> bestimmen wir mit dem Variationsprinzip.</p>
+<p>Dabei ist <span class="math notranslate nohighlight">\(\mathcal N\)</span> die Normierungskonstante. Der Faktor <span class="math notranslate nohighlight">\(1+r_{12}/2\)</span> koppelt die beiden Elektronenorte. Bei festen Abständen <span class="math notranslate nohighlight">\(r_1\)</span> und <span class="math notranslate nohighlight">\(r_2\)</span> zum Zentrum gewichtet er Anordnungen mit größerem Elektronenabstand stärker. Diese Abhängigkeit von der relativen Lage der Elektronen lässt sich durch ein einzelnes Produkt von Einteilchenfunktionen nicht beschreiben.</p>
+<p>Diese Struktur motiviert einen Variationsansatz für Helium! Die Elektron–Elektron-Abstoßung ist dieselbe wie im Hooke-Atom, während die Bindung an das Zentrum nun durch die Coulomb-Anziehung des Kerns entsteht. Wir ersetzen deshalb die Gaußfunktionen durch die bereits verwendeten Exponentialfunktionen <span class="math notranslate nohighlight">\(e^{-\zeta r_i}\)</span> und ergänzen das Produkt um einen Korrelationsfaktor <span class="math notranslate nohighlight">\(1+\gamma r_{12}\)</span>. Für Helium ist dieser einfache Ausdruck eine Näherung! Die Parameter <span class="math notranslate nohighlight">\(\zeta\)</span> und <span class="math notranslate nohighlight">\(\gamma\)</span> bestimmen wir mit dem Variationsprinzip.</p>
 <p>Hylleraas zeigte 1929, dass sich eine erhebliche Verbesserung erreichen lässt, wenn man den <strong>Abstand</strong></p>
 <div class="math notranslate nohighlight">
 \[
@@ -635,7 +639,7 @@ u = r_{12}
 <p>Den variationellen Parameter <span class="math notranslate nohighlight">\(\zeta\)</span> kann man als eine effektive (abgeschirmte) Kernladung auffassen und <span class="math notranslate nohighlight">\(\gamma\)</span> ist ein Korrelationsparameter. Für <span class="math notranslate nohighlight">\(\gamma=0\)</span> reduziert sich der Ausdruck auf das unkorrelierte Hartree‐Produkt, während <span class="math notranslate nohighlight">\(\gamma\neq 0\)</span> eine explizite Abhängigkeit von <span class="math notranslate nohighlight">\(r_{12}=u\)</span> einführt.</p>
 <section id="wie-der-korrelationsfaktor-die-winkelverteilung-verandert">
 <h3>Wie der Korrelationsfaktor die Winkelverteilung verändert<a class="headerlink" href="#wie-der-korrelationsfaktor-die-winkelverteilung-verandert" title="Permalink to this heading">#</a></h3>
-<p>Für <span class="math notranslate nohighlight">\(\gamma=0\)</span> sind die Elektronenorte im Hartree-Produkt unabhängig. Wir betrachten nun, wie der Faktor <span class="math notranslate nohighlight">\(1+\gamma r_{12}\)</span> mit <span class="math notranslate nohighlight">\(\gamma&gt;0\)</span> die Verteilung von Elektron 2 an den Ort von Elektron 1 anpasst. Dazu setzen wir voraus, dass sich Elektron 1 an einem vorgegebenen Ort im Kernabstand <span class="math notranslate nohighlight">\(R\)</span> befindet, und betrachten die möglichen Orte von Elektron 2 bei <strong>demselben Kernabstand</strong> <span class="math notranslate nohighlight">\(r_2=R\)</span>. Diese liegen auf einer Kugeloberfläche um den Kern; der gepunktete Kreis in der linken Skizze zeigt einen Schnitt durch diese Fläche.</p>
+<p>Für <span class="math notranslate nohighlight">\(\gamma=0\)</span> sind die Elektronenorte im Hartree-Produkt unabhängig. Wir betrachten nun, wie der Faktor <span class="math notranslate nohighlight">\(1+\gamma r_{12}\)</span> mit <span class="math notranslate nohighlight">\(\gamma&gt;0\)</span> die Verteilung von Elektron 2 an den Ort von Elektron 1 anpasst. Dazu setzen wir voraus, dass sich Elektron 1 an einem vorgegebenen Ort im Kernabstand <span class="math notranslate nohighlight">\(R\)</span> befindet, und betrachten die möglichen Orte von Elektron 2 bei <strong>demselben Kernabstand</strong> <span class="math notranslate nohighlight">\(r_2=R\)</span>. Diese liegen auf einer Kugeloberfläche um den Kern. Der gepunktete Kreis in der linken Skizze zeigt einen Schnitt durch diese Fläche.</p>
 <p>Für alle betrachteten Anordnungen ist <span class="math notranslate nohighlight">\(s=r_1+r_2=2R\)</span> gleich. Der Exponentialfaktor <span class="math notranslate nohighlight">\(e^{-\zeta s}\)</span> fällt deshalb bei der Normierung der Winkelverteilung heraus. Die relative Gewichtung der verschiedenen Richtungen folgt allein aus dem <strong>Quadrat des Korrelationsfaktors</strong>, <span class="math notranslate nohighlight">\((1+\gamma r_{12})^2\)</span>.</p>
 <p>Der Winkel <span class="math notranslate nohighlight">\(\theta_{12}\)</span> zwischen den beiden Ortsvektoren bestimmt den Elektronenabstand:</p>
 <div class="math notranslate nohighlight">
@@ -654,7 +658,7 @@ q_\gamma(\mu)\propto
 \int_{-1}^{1}q_\gamma(\mu)\,d\mu=1.
 \]</div>
 <p>Für das Hartree-Produkt (<span class="math notranslate nohighlight">\(\gamma=0\)</span>) sind alle Raumrichtungen gleich wahrscheinlich; es ergibt sich die konstante Dichte <span class="math notranslate nohighlight">\(q_0(\mu)=1/2\)</span>.</p>
-<p>Für die Abbildung wählen wir <span class="math notranslate nohighlight">\(R=a_0\)</span> und <span class="math notranslate nohighlight">\(\gamma=0.5\,a_0^{-1}\)</span>. Dieser Wert von <span class="math notranslate nohighlight">\(\gamma\)</span> entspricht dem Korrelationsfaktor der oben angegebenen exakten Hooke-Lösung. Für Helium dient er hier zur Veranschaulichung; die optimalen Variationsparameter bestimmen wir anschließend durch Energieminimierung.</p>
+<p>Für die Abbildung wählen wir <span class="math notranslate nohighlight">\(R=a_0\)</span> und <span class="math notranslate nohighlight">\(\gamma=0.5\,a_0^{-1}\)</span>. Dieser Wert von <span class="math notranslate nohighlight">\(\gamma\)</span> entspricht dem Korrelationsfaktor der oben angegebenen exakten Hooke-Lösung.</p>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -737,7 +741,7 @@ q_\gamma(\mu)\propto
 </div>
 </div>
 <p><strong>Interpretation:</strong> Auf der gegenüberliegenden Seite des Kerns (<span class="math notranslate nohighlight">\(\mu=-1\)</span>, <span class="math notranslate nohighlight">\(r_{12}=2R\)</span>) ist die rote Dichte am größten. In derselben Richtung (<span class="math notranslate nohighlight">\(\mu=1\)</span>, hier wegen <span class="math notranslate nohighlight">\(r_1=r_2\)</span> auch am selben Ort) ist sie am kleinsten. Für die gewählten Parameter beträgt das Verhältnis dieser beiden Dichten <span class="math notranslate nohighlight">\(4:1\)</span>. Die blaue Hartree-Dichte bleibt dagegen konstant.</p>
-<p>Wählen wir einen anderen Ort von Elektron 1 auf der Kugeloberfläche, dreht sich die für Elektron 2 bevorzugte Richtung entsprechend mit. Genau darin zeigt sich die Elektronenkorrelation: Die <strong>bedingte Verteilung von Elektron 2 hängt vom Ort von Elektron 1 ab</strong>. Die Abbildung veranschaulicht diesen Zusammenhang für feste Kernabstände; die radiale Verteilung wird hier nicht dargestellt.</p>
+<p>Wählen wir einen anderen Ort von Elektron 1 auf der Kugeloberfläche, dreht sich die für Elektron 2 bevorzugte Richtung entsprechend mit. Genau darin zeigt sich die Elektronenkorrelation: Die <strong>bedingte Verteilung von Elektron 2 hängt vom Ort von Elektron 1 ab</strong>.</p>
 </section>
 </section>
 <section id="energieerwartungswerte-fur-den-hylleraas-ansatz">
@@ -911,282 +915,226 @@ dV = \pi^2  u (s^2 - t^2) ds\,dt\,du.
 \]</div>
 <p>In diesen Koordinaten wird die Integration über die Winkel vollständig eliminiert, und das verbleibende dreidimensionale Integral über <span class="math notranslate nohighlight">\(s\)</span>, <span class="math notranslate nohighlight">\(t\)</span> und <span class="math notranslate nohighlight">\(u\)</span> ist besonders gut an die Struktur von Hylleraas-Funktionen angepasst, die typischerweise als Polynome in <span class="math notranslate nohighlight">\((s, t, u)\)</span> multipliziert mit exponentiellen Faktoren konstruiert sind.</p>
 </section>
-<section id="hylleraas-methode-kinetische-energie">
-<h2>Hylleraas-Methode: Kinetische Energie<a class="headerlink" href="#hylleraas-methode-kinetische-energie" title="Permalink to this heading">#</a></h2>
-<p>Der Operator für die kinetische Energie zweier Elektronen lautet in atomaren Einheiten</p>
+<section id="hylleraas-methode-kinetische-matrixelemente">
+<h2>Hylleraas-Methode: Kinetische Matrixelemente<a class="headerlink" href="#hylleraas-methode-kinetische-matrixelemente" title="Permalink to this heading">#</a></h2>
+<p>Für die Variationsrechnung in einer Basis benötigen wir die Matrixelemente des kinetischen Energieoperators zwischen zwei im Allgemeinen verschiedenen Basisfunktionen <span class="math notranslate nohighlight">\(\psi_i\)</span> und <span class="math notranslate nohighlight">\(\psi_j\)</span>. Wir betrachten reelle, hinreichend schnell abklingende Funktionen. In atomaren Einheiten gilt</p>
 <div class="math notranslate nohighlight">
 \[
-\hat T=-\frac{1}{2}\bigl(\nabla_1^2+\nabla_2^2\bigr).
+\hat T=-\frac12(\nabla_1^2+\nabla_2^2),
+\qquad
+T_{ij}=\langle\psi_i|\hat T|\psi_j\rangle.
 \]</div>
-<p>Nach partieller Integration benötigen wir für seinen Erwartungswert das Gradientenquadrat</p>
+<p>Partielle Integration, bei der die Randterme verschwinden, ergibt</p>
 <div class="math notranslate nohighlight">
 \[
-|\nabla\Psi|^2
-=|\nabla_1\Psi|^2+|\nabla_2\Psi|^2.
+T_{ij}=\frac12\int\underbrace{\left(
+\nabla_1\psi_i\cdot\nabla_1\psi_j+
+\nabla_2\psi_i\cdot\nabla_2\psi_j\right)}_{G_{ij}=\nabla\psi_i\cdot\nabla\psi_j}\,d\tau.
 \]</div>
-<p>Dabei bezeichnet <span class="math notranslate nohighlight">\(\nabla\)</span> den Gradienten bezüglich <strong>aller sechs kartesischen Elektronenkoordinaten</strong>. Wir betrachten reelle Wellenfunktionen <span class="math notranslate nohighlight">\(\Psi(r_1,r_2,u)\)</span>, die nur von den drei Abständen</p>
+<p>Dabei bezeichnet <span class="math notranslate nohighlight">\(\nabla\)</span> den Gradienten bezüglich <strong>aller sechs kartesischen Elektronenkoordinaten</strong>. Zunächst leiten wir <span class="math notranslate nohighlight">\(G_{ij}\)</span> her. Das Gradientenquadrat folgt anschließend als Spezialfall <span class="math notranslate nohighlight">\(i=j\)</span>.</p>
+<section id="kettenregel-in-den-abstandskoordinaten">
+<h3>Kettenregel in den Abstandskoordinaten<a class="headerlink" href="#kettenregel-in-den-abstandskoordinaten" title="Permalink to this heading">#</a></h3>
+<p>Die Basisfunktionen hängen nur von <span class="math notranslate nohighlight">\(r_1=|\mathbf r_1|\)</span>, <span class="math notranslate nohighlight">\(r_2=|\mathbf r_2|\)</span> und <span class="math notranslate nohighlight">\(u=r_{12}=|\mathbf r_2-\mathbf r_1|\)</span> ab. Für von null verschiedene Abstände definieren wir die Einheitsvektoren</p>
 <div class="math notranslate nohighlight">
 \[
-r_1=|\mathbf r_1|,
-\qquad
-r_2=|\mathbf r_2|,
-\qquad
-u=|\mathbf r_2-\mathbf r_1|
-\]</div>
-<p>abhängen. Ihre Ableitungen nach diesen Abständen können wir mit der Kettenregel unmittelbar in den kartesischen Gradienten umrechnen.</p>
-<p>Für von null verschiedene Abstände definieren wir die Einheitsvektoren</p>
-<div class="math notranslate nohighlight">
-\[
-\hat{\mathbf r}_1=\frac{\mathbf r_1}{r_1},
-\qquad
-\hat{\mathbf r}_2=\frac{\mathbf r_2}{r_2},
-\qquad
+\hat{\mathbf r}_1=\frac{\mathbf r_1}{r_1},\qquad
+\hat{\mathbf r}_2=\frac{\mathbf r_2}{r_2},\qquad
 \hat{\mathbf u}=\frac{\mathbf r_2-\mathbf r_1}{u}.
 \]</div>
-<p>Wenn wir die Position von Elektron 1 verändern, ändern sich <span class="math notranslate nohighlight">\(r_1\)</span> und <span class="math notranslate nohighlight">\(u\)</span>, während <span class="math notranslate nohighlight">\(r_2\)</span> unverändert bleibt. Entsprechend ändern sich bei einer Verschiebung von Elektron 2 nur <span class="math notranslate nohighlight">\(r_2\)</span> und <span class="math notranslate nohighlight">\(u\)</span>. Die Kettenregel lässt sich deshalb als <strong>Matrix-Vektor-Produkt</strong> schreiben:</p>
+<p>Mit <span class="math notranslate nohighlight">\(\psi_{k,r_1}=\partial\psi_k/\partial r_1\)</span> und entsprechend für die übrigen Ableitungen liefert die Kettenregel für jede der beiden Funktionen (<span class="math notranslate nohighlight">\(k=i,j\)</span>)</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-\boxed{
-\underbrace{
-\begin{pmatrix}
-\nabla_1\Psi\\
-\nabla_2\Psi
-\end{pmatrix}}_{\nabla\Psi}
-=
-\underbrace{
-\begin{pmatrix}
-\hat{\mathbf r}_1&amp;\mathbf 0&amp;-\hat{\mathbf u}\\
-\mathbf 0&amp;\hat{\mathbf r}_2&amp;\hat{\mathbf u}
+\nabla\psi_k=
+\underbrace{\begin{pmatrix}
+\hat{\mathbf r}_1&amp;\mathbf0&amp;-\hat{\mathbf u}\\
+\mathbf0&amp;\hat{\mathbf r}_2&amp;\hat{\mathbf u}
 \end{pmatrix}}_{B}
-\underbrace{
-\begin{pmatrix}
-\dfrac{\partial\Psi}{\partial r_1}\\[4pt]
-\dfrac{\partial\Psi}{\partial r_2}\\[4pt]
-\dfrac{\partial\Psi}{\partial u}
-\end{pmatrix}}_{\mathbf d}.
-}
+\underbrace{\begin{pmatrix}\psi_{k,r_1}\\\psi_{k,r_2}\\\psi_{k,u}\end{pmatrix}}_{\mathbf d_k}.
 \end{split}\]</div>
-<p>Jeder Eintrag im dargestellten Blockschema von <span class="math notranslate nohighlight">\(B\)</span> ist ein dreikomponentiger Spaltenvektor. Somit ist <span class="math notranslate nohighlight">\(B\)</span> eine <strong><span class="math notranslate nohighlight">\(6\times3\)</span>-Matrix</strong>: Die oberen drei Zeilen liefern <span class="math notranslate nohighlight">\(\nabla_1\Psi\)</span>, die unteren drei <span class="math notranslate nohighlight">\(\nabla_2\Psi\)</span>. Die unterschiedlichen Vorzeichen in der letzten Spalte folgen aus <span class="math notranslate nohighlight">\(\mathbf r_2-\mathbf r_1\)</span>.</p>
-<p>Mit der Kurzschreibweise <span class="math notranslate nohighlight">\(\Psi_{r_1}=\partial\Psi/\partial r_1\)</span> und entsprechend für die anderen Ableitungen ergibt sich</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
-|\nabla\Psi|^2
-&amp;=(B\mathbf d)^{\mathsf T}(B\mathbf d)\\
-&amp;=\left|\hat{\mathbf r}_1\Psi_{r_1}-\hat{\mathbf u}\Psi_u\right|^2
-+\left|\hat{\mathbf r}_2\Psi_{r_2}+\hat{\mathbf u}\Psi_u\right|^2.
-\end{aligned}
-\end{split}\]</div>
-<p>Beim Ausmultiplizieren benötigen wir nur die Längen der Einheitsvektoren und zwei Skalarprodukte. Aus</p>
+<p>Jeder Eintrag der Blockmatrix von <span class="math notranslate nohighlight">\(B\)</span> ist ein dreikomponentiger Spaltenvektor. Damit ist <span class="math notranslate nohighlight">\(B\)</span> also eine <span class="math notranslate nohighlight">\(6\times3\)</span>-Matrix. Damit folgt</p>
 <div class="math notranslate nohighlight">
 \[
-u^2=r_1^2+r_2^2-2\mathbf r_1\cdot\mathbf r_2
+G_{ij}=(B\mathbf d_i)^{\mathsf T}(B\mathbf d_j)
+=\mathbf d_i^{\mathsf T}B^{\mathsf T}B\mathbf d_j.
 \]</div>
-<p>folgt</p>
+</section>
+<section id="skalarprodukte-und-gemischte-ableitungen">
+<h3>Skalarprodukte und gemischte Ableitungen<a class="headerlink" href="#skalarprodukte-und-gemischte-ableitungen" title="Permalink to this heading">#</a></h3>
+<p>Aus <span class="math notranslate nohighlight">\(u^2=r_1^2+r_2^2-2\mathbf r_1\cdot\mathbf r_2\)</span> erhalten wir</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
-a&amp;=-\hat{\mathbf r}_1\cdot\hat{\mathbf u}
-=\frac{r_1^2-\mathbf r_1\cdot\mathbf r_2}{r_1u}
-=\frac{r_1^2-r_2^2+u^2}{2r_1u},\\
-b&amp;=\hat{\mathbf r}_2\cdot\hat{\mathbf u}
-=\frac{r_2^2-\mathbf r_1\cdot\mathbf r_2}{r_2u}
+\[
+a=-\hat{\mathbf r}_1\cdot\hat{\mathbf u}
+=\frac{r_1^2-r_2^2+u^2}{2r_1u},\qquad
+b=\hat{\mathbf r}_2\cdot\hat{\mathbf u}
 =\frac{r_2^2-r_1^2+u^2}{2r_2u}.
+\]</div>
+<p>Die Skalarprodukte der Spalten von <span class="math notranslate nohighlight">\(B\)</span> ergeben daher</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+B^{\mathsf T}B=\begin{pmatrix}1&amp;0&amp;a\\0&amp;1&amp;b\\a&amp;b&amp;2\end{pmatrix}.
+\end{split}\]</div>
+<p>Ausmultiplizieren liefert</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+G_{ij}={}&amp;\psi_{i,r_1}\psi_{j,r_1}+\psi_{i,r_2}\psi_{j,r_2}
++2\psi_{i,u}\psi_{j,u}\\
+&amp;+a(\psi_{i,r_1}\psi_{j,u}+\psi_{i,u}\psi_{j,r_1})\\
+&amp;+b(\psi_{i,r_2}\psi_{j,u}+\psi_{i,u}\psi_{j,r_2}).
 \end{aligned}
 \end{split}\]</div>
-<p>Damit erhalten wir direkt</p>
+</section>
+<section id="transformation-in-die-hylleraas-koordinaten">
+<h3>Transformation in die Hylleraas-Koordinaten<a class="headerlink" href="#transformation-in-die-hylleraas-koordinaten" title="Permalink to this heading">#</a></h3>
+<p>Für <span class="math notranslate nohighlight">\(s=r_1+r_2\)</span>, <span class="math notranslate nohighlight">\(t=r_1-r_2\)</span>, <span class="math notranslate nohighlight">\(u=r_{12}\)</span> gilt für <span class="math notranslate nohighlight">\(k=i,j\)</span></p>
+<div class="math notranslate nohighlight">
+\[
+\psi_{k,r_1}=\psi_{k,s}+\psi_{k,t},\qquad
+\psi_{k,r_2}=\psi_{k,s}-\psi_{k,t}.
+\]</div>
+<p>Schreiben wir <span class="math notranslate nohighlight">\(\mathbf D_k=(\psi_{k,s},\psi_{k,t},\psi_{k,u})^{\mathsf T}\)</span>, so lautet die Transformation</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\mathbf d_k=A^{\mathsf T}\mathbf D_k,\qquad
+A=\frac{\partial(s,t,u)}{\partial(r_1,r_2,r_{12})}
+=\begin{pmatrix}1&amp;1&amp;0\\1&amp;-1&amp;0\\0&amp;0&amp;1\end{pmatrix}.
+\end{split}\]</div>
+<p>Damit folgt unmittelbar</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+G_{ij}=\mathbf D_i^{\mathsf T}\underbrace{AB^{\mathsf T}BA^{\mathsf T}}_{K}\mathbf D_j,
+\qquad
+K=\begin{pmatrix}2&amp;0&amp;a+b\\0&amp;2&amp;a-b\\a+b&amp;a-b&amp;2\end{pmatrix}.
+\end{split}\]</div>
+<p>Einsetzen von <span class="math notranslate nohighlight">\(r_1=(s+t)/2\)</span> und <span class="math notranslate nohighlight">\(r_2=(s-t)/2\)</span> ergibt</p>
+<div class="math notranslate nohighlight">
+\[
+a+b=\frac{2s(u^2-t^2)}{u(s^2-t^2)},\qquad
+a-b=\frac{2t(s^2-u^2)}{u(s^2-t^2)}.
+\]</div>
+<p>Wir erhalten somit die allgemeine Formel</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\boxed{\begin{aligned}
+G_{ij}={}&amp;2(\psi_{i,s}\psi_{j,s}+\psi_{i,t}\psi_{j,t}+\psi_{i,u}\psi_{j,u})\\
+&amp;+\frac{2s(u^2-t^2)}{u(s^2-t^2)}
+(\psi_{i,s}\psi_{j,u}+\psi_{i,u}\psi_{j,s})\\
+&amp;+\frac{2t(s^2-u^2)}{u(s^2-t^2)}
+(\psi_{i,t}\psi_{j,u}+\psi_{i,u}\psi_{j,t}).
+\end{aligned}}
+\end{split}\]</div>
+</section>
+<section id="matrixelemente-und-diagonalfall">
+<h3>Matrixelemente und Diagonalfall<a class="headerlink" href="#matrixelemente-und-diagonalfall" title="Permalink to this heading">#</a></h3>
+<p>Mit dem zuvor hergeleiteten Volumenelement erhalten wir die kinetischen Matrixelemente</p>
 <div class="math notranslate nohighlight">
 \[
 \boxed{
-|\nabla\Psi|^2
-=\Psi_{r_1}^2+\Psi_{r_2}^2+2\Psi_u^2
-+2a\,\Psi_{r_1}\Psi_u
-+2b\,\Psi_{r_2}\Psi_u.
+T_{ij}=\frac{\pi^2}{2}\int_0^\infty ds\int_0^s du\int_{-u}^{u}dt\;
+u(s^2-t^2)\,G_{ij}(s,t,u).
 }
 \]</div>
-<p>Der Faktor <span class="math notranslate nohighlight">\(2\)</span> vor <span class="math notranslate nohighlight">\(\Psi_u^2\)</span> entsteht, weil der Elektronenabstand <span class="math notranslate nohighlight">\(u\)</span> von <strong>beiden</strong> Elektronenpositionen abhängt. Ein gemischter Term <span class="math notranslate nohighlight">\(\Psi_{r_1}\Psi_{r_2}\)</span> tritt nicht auf: Die ersten beiden Spalten von <span class="math notranslate nohighlight">\(B\)</span> haben ihre von null verschiedenen Komponenten in unterschiedlichen Zeilen.</p>
-<p>Nun wechseln wir zu den Hylleraas-Koordinaten</p>
-<div class="math notranslate nohighlight">
-\[
-s=r_1+r_2,\qquad
-t=r_1-r_2,\qquad
-u=r_{12}.
-\]</div>
-<p>Die Kettenregel liefert</p>
-<div class="math notranslate nohighlight">
-\[
-\frac{\partial\Psi}{\partial r_1}
-=\Psi_s+\Psi_t,
-\qquad
-\frac{\partial\Psi}{\partial r_2}
-=\Psi_s-\Psi_t,
-\]</div>
-<p>während die Ableitung nach <span class="math notranslate nohighlight">\(u\)</span> unverändert bleibt. Für die beiden Ableitungsvektoren bedeutet dies</p>
+<p>Im Spezialfall <span class="math notranslate nohighlight">\(i=j\)</span> erhalten wir das Gradientenquadrat.</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-\mathbf d
-=
-\underbrace{
-\begin{pmatrix}
-1&amp;1&amp;0\\
-1&amp;-1&amp;0\\
-0&amp;0&amp;1
-\end{pmatrix}}_{A^{\mathsf T}}
-\underbrace{
-\begin{pmatrix}
-\Psi_s\\
-\Psi_t\\
-\Psi_u
-\end{pmatrix}}_{\mathbf D}.
+\boxed{\begin{aligned}
+G_{ii}=|\nabla\psi_i|^2
+={}&amp;2(\psi_{i,s}^2+\psi_{i,t}^2+\psi_{i,u}^2)\\
+&amp;+\frac{4s(u^2-t^2)}{u(s^2-t^2)}\psi_{i,s}\psi_{i,u}\\
+&amp;+\frac{4t(s^2-u^2)}{u(s^2-t^2)}\psi_{i,t}\psi_{i,u}.
+\end{aligned}}
 \end{split}\]</div>
-<p>Einsetzen in <span class="math notranslate nohighlight">\(\nabla\Psi=B\mathbf d\)</span> ergibt den vollständigen Gradienten unmittelbar als</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\boxed{
-\nabla\Psi
-=BA^{\mathsf T}\mathbf D
-=
-\begin{pmatrix}
-\hat{\mathbf r}_1&amp;\hat{\mathbf r}_1&amp;-\hat{\mathbf u}\\
-\hat{\mathbf r}_2&amp;-\hat{\mathbf r}_2&amp;\hat{\mathbf u}
-\end{pmatrix}
-\begin{pmatrix}
-\Psi_s\\
-\Psi_t\\
-\Psi_u
-\end{pmatrix}.
-}
-\end{split}\]</div>
-<p>Um sein Betragsquadrat zu bilden, multiplizieren wir diesen Ausdruck mit seinem Transponierten:</p>
+<p>Für eine einzelne, nicht normierte Funktion ist der kinetische Energieerwartungswert <span class="math notranslate nohighlight">\(T_{ii}/S_{ii}\)</span>. Für eine Linearkombination <span class="math notranslate nohighlight">\(\Psi=\sum_i c_i\psi_i\)</span> mit reellen Koeffizienten lautet er</p>
 <div class="math notranslate nohighlight">
 \[
-|\nabla\Psi|^2
-=\mathbf D^{\mathsf T}
-\underbrace{(BA^{\mathsf T})^{\mathsf T}(BA^{\mathsf T})}_{K}
-\mathbf D.
-\]</div>
-<p>Die Spalten der Gradientenmatrix und die zuvor berechneten Skalarprodukte <span class="math notranslate nohighlight">\(a\)</span> und <span class="math notranslate nohighlight">\(b\)</span> liefern</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-K=
-\begin{pmatrix}
-2&amp;0&amp;a+b\\
-0&amp;2&amp;a-b\\
-a+b&amp;a-b&amp;2
-\end{pmatrix}.
-\end{split}\]</div>
-<p>Um die verbleibenden Einträge vollständig in <span class="math notranslate nohighlight">\(s,t,u\)</span> auszudrücken, setzen wir</p>
-<div class="math notranslate nohighlight">
-\[
-r_1=\frac{s+t}{2},
-\qquad
-r_2=\frac{s-t}{2},
-\qquad
-r_1r_2=\frac{s^2-t^2}{4}
-\]</div>
-<p>ein. Damit folgt</p>
-<div class="math notranslate nohighlight">
-\[
-a+b
-=\frac{2s(u^2-t^2)}{u(s^2-t^2)},
-\qquad
-a-b
-=\frac{2t(s^2-u^2)}{u(s^2-t^2)}.
-\]</div>
-<p>Beim Ausmultiplizieren von <span class="math notranslate nohighlight">\(\mathbf D^{\mathsf T}K\mathbf D\)</span> tritt jeder gemischte Beitrag zweimal auf. Wir erhalten daher</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\boxed{
-\begin{aligned}
-|\nabla\Psi|^2
-={}&amp;2\left(\Psi_s^2+\Psi_t^2+\Psi_u^2\right)\\
-&amp;+\frac{4s(u^2-t^2)}{u(s^2-t^2)}\,\Psi_s\Psi_u\\
-&amp;+\frac{4t(s^2-u^2)}{u(s^2-t^2)}\,\Psi_t\Psi_u.
-\end{aligned}
-}
-\end{split}\]</div>
-<p>Die gemischten Beiträge <span class="math notranslate nohighlight">\(\Psi_s\Psi_t\)</span> aus den beiden Elektronengradienten heben sich gegenseitig auf.</p>
-<p>Für eine hinreichend schnell abklingende Wellenfunktion ergibt sich daraus nach partieller Integration der normierte Erwartungswert der kinetischen Energie. Mit</p>
-<div class="math notranslate nohighlight">
-\[
-N=\langle\Psi|\Psi\rangle=\int |\Psi|^2\,d\tau
-\]</div>
-<p>und dem bereits hergeleiteten Volumenelement</p>
-<div class="math notranslate nohighlight">
-\[
-d\tau=\pi^2u(s^2-t^2)\,ds\,dt\,du
-\]</div>
-<p>lautet er in atomaren Einheiten</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\boxed{
-\begin{aligned}
 \langle\hat T\rangle_\Psi
-&amp;=\frac{1}{2N}\int |\nabla\Psi|^2\,d\tau\\
-&amp;=\frac{\pi^2}{2N}
-\int_0^\infty ds
-\int_0^s du
-\int_{-u}^{u}dt\;
-u(s^2-t^2)\,
-\mathbf D^{\mathsf T}K\mathbf D.
-\end{aligned}
-}
-\end{split}\]</div>
-<p>Der zuvor mit <span class="math notranslate nohighlight">\(\langle T\rangle\)</span> bezeichnete unnormierte Beitrag entspricht also <span class="math notranslate nohighlight">\(N\langle\hat T\rangle_\Psi\)</span>. Für eine normierte Wellenfunktion ist <span class="math notranslate nohighlight">\(N=1\)</span>. Die gesamte Berechnung benötigt damit nur die ersten Ableitungen nach <span class="math notranslate nohighlight">\(s,t,u\)</span>.</p>
-<section id="sympy-berechnung-des-gradientenquadrats">
-<h3>SymPy-Berechnung des Gradientenquadrats<a class="headerlink" href="#sympy-berechnung-des-gradientenquadrats" title="Permalink to this heading">#</a></h3>
-<p>Der folgende Code setzt die beiden Skalarprodukte <span class="math notranslate nohighlight">\(a\)</span> und <span class="math notranslate nohighlight">\(b\)</span> in die gerade aus der Gradientenmatrix hergeleitete Matrix <span class="math notranslate nohighlight">\(K\)</span> ein. Anschließend ersetzt er <span class="math notranslate nohighlight">\(r_1\)</span> und <span class="math notranslate nohighlight">\(r_2\)</span> durch <span class="math notranslate nohighlight">\((s+t)/2\)</span> und <span class="math notranslate nohighlight">\((s-t)/2\)</span> und berechnet das Gradientenquadrat als <span class="math notranslate nohighlight">\(\mathbf D^{\mathsf T}K\mathbf D\)</span>.</p>
-<p>Dabei steht <span class="math notranslate nohighlight">\(D_s\)</span> für <span class="math notranslate nohighlight">\(\Psi_s\)</span>, entsprechend <span class="math notranslate nohighlight">\(D_t\)</span> für <span class="math notranslate nohighlight">\(\Psi_t\)</span> und <span class="math notranslate nohighlight">\(D_u\)</span> für <span class="math notranslate nohighlight">\(\Psi_u\)</span>. Die Substitution mit subs erfolgt gleichzeitig für beide Kernabstände; applyfunc(sp.factor) faktorisiert die einzelnen Matrixeinträge. Abschließend fasst collect die Quadrate und gemischten Produkte der Ableitungen zusammen.</p>
+=\frac{\mathbf c^{\mathsf T}\mathbf T\mathbf c}
+{\mathbf c^{\mathsf T}\mathbf S\mathbf c}.
+\]</div>
+</section>
+<section id="uberprufung-der-herleitung-mit-sympy">
+<h3>Überprüfung der Herleitung mit SymPy<a class="headerlink" href="#uberprufung-der-herleitung-mit-sympy" title="Permalink to this heading">#</a></h3>
+<p>Nun überprüfen wir die hergeleitete allgemeine Formel unabhängig aus den kartesischen Koordinaten.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
 
-<span class="n">r1</span><span class="p">,</span> <span class="n">r2</span><span class="p">,</span> <span class="n">u</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'r1 r2 u'</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">x</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'x0:6'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">sp</span><span class="o">.</span><span class="n">init_printing</span><span class="p">()</span>
 
-<span class="n">r1_cart</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">xi</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">x</span><span class="p">[:</span><span class="mi">3</span><span class="p">]))</span>
-<span class="n">r2_cart</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">xi</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">x</span><span class="p">[</span><span class="mi">3</span><span class="p">:]))</span>
-<span class="n">u_cart</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">((</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">3</span><span class="p">]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)))</span>
+<span class="c1"># Cartesian coordinates</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'x0:6'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="n">R1</span> <span class="o">=</span> <span class="n">x</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="n">R2</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="mi">3</span><span class="p">:,</span> <span class="mi">0</span><span class="p">]</span>
 
-<span class="n">B</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">r1_cart</span><span class="p">,</span> <span class="n">r2_cart</span><span class="p">,</span> <span class="n">u_cart</span><span class="p">])</span><span class="o">.</span><span class="n">jacobian</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
-<span class="n">B</span> <span class="o">=</span> <span class="n">B</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span>
-    <span class="p">{</span><span class="n">r1_cart</span><span class="p">:</span> <span class="n">r1</span><span class="p">,</span> <span class="n">r2_cart</span><span class="p">:</span> <span class="n">r2</span><span class="p">,</span> <span class="n">u_cart</span><span class="p">:</span> <span class="n">u</span><span class="p">},</span>
-    <span class="n">simultaneous</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
+<span class="n">r1xyz</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">R1</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">R1</span><span class="p">))</span>
+<span class="n">r2xyz</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">R2</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">R2</span><span class="p">))</span>
+<span class="n">r12xyz</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">R1</span> <span class="o">-</span> <span class="n">R2</span><span class="p">)</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">R1</span> <span class="o">-</span> <span class="n">R2</span><span class="p">))</span>
 
-<span class="n">D_r1</span><span class="p">,</span> <span class="n">D_r2</span><span class="p">,</span> <span class="n">D_u</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'D_r1 D_r2 D_u'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">D</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">D_r1</span><span class="p">,</span> <span class="n">D_r2</span><span class="p">,</span> <span class="n">D_u</span><span class="p">])</span>
+<span class="c1"># Independent distance and Hylleraas coordinates</span>
+<span class="n">r1</span><span class="p">,</span> <span class="n">r2</span><span class="p">,</span> <span class="n">r12</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'r1 r2 r12'</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">u</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'s t u'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-<span class="n">D_x</span> <span class="o">=</span> <span class="n">B</span> <span class="o">@</span> <span class="n">D</span>
-<span class="n">T</span> <span class="o">=</span> <span class="p">(</span><span class="n">D_x</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">D_x</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># Skalar statt einer 1×1-Matrix</span>
-
-<span class="n">terms</span> <span class="o">=</span> <span class="p">[</span><span class="n">D_r1</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">D_r2</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">D_u</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">D_r1</span><span class="o">*</span><span class="n">D_u</span><span class="p">,</span> <span class="n">D_r2</span><span class="o">*</span><span class="n">D_u</span><span class="p">]</span>
-<span class="n">T</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">collect</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">T</span><span class="p">),</span> <span class="n">terms</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="n">sp</span><span class="o">.</span><span class="n">factor</span><span class="p">)</span>
-
-<span class="c1"># Kartesische Ausdrücke durch Abstände ersetzen</span>
-<span class="n">T_r</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span>
-    <span class="n">sp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">u_cart</span><span class="o">**</span><span class="mi">2</span><span class="p">):</span> <span class="n">u</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span>
-    <span class="n">r1_cart</span><span class="o">**</span><span class="mi">2</span><span class="p">:</span> <span class="n">r1</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span>
-    <span class="n">r2_cart</span><span class="o">**</span><span class="mi">2</span><span class="p">:</span> <span class="n">r2</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span>
-    <span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">*</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)):</span>
-        <span class="p">(</span><span class="n">r1</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">r2</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">u</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span>
+<span class="c1"># Jacobian: Cartesian gradient = J @ distance gradient</span>
+<span class="n">J</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">r1xyz</span><span class="p">,</span> <span class="n">r2xyz</span><span class="p">,</span> <span class="n">r12xyz</span><span class="p">])</span><span class="o">.</span><span class="n">jacobian</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+<span class="n">J</span> <span class="o">=</span> <span class="n">J</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span>
+    <span class="n">r1xyz</span><span class="p">:</span> <span class="n">r1</span><span class="p">,</span>
+    <span class="n">r2xyz</span><span class="p">:</span> <span class="n">r2</span><span class="p">,</span>
+    <span class="n">r12xyz</span><span class="p">:</span> <span class="n">r12</span>
 <span class="p">},</span> <span class="n">simultaneous</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-<span class="n">T_r</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">collect</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">T_r</span><span class="p">),</span> <span class="n">terms</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="n">sp</span><span class="o">.</span><span class="n">factor</span><span class="p">)</span>
-<span class="n">T_r</span>
+<span class="c1"># Gradient-product matrix in distance coordinates</span>
+<span class="n">G_r</span> <span class="o">=</span> <span class="p">(</span><span class="n">J</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">J</span><span class="p">)</span><span class="o">.</span><span class="n">applyfunc</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">factor</span><span class="p">)</span>
+
+<span class="c1"># Replace Cartesian scalar products by distances</span>
+<span class="n">G_r</span> <span class="o">=</span> <span class="n">G_r</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span>
+    <span class="n">sp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">r12xyz</span><span class="o">**</span><span class="mi">2</span><span class="p">):</span> <span class="n">r12</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">r1xyz</span><span class="o">**</span><span class="mi">2</span><span class="p">:</span> <span class="n">r1</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">r2xyz</span><span class="o">**</span><span class="mi">2</span><span class="p">:</span> <span class="n">r2</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">R1</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">R2</span><span class="p">):</span> <span class="p">(</span><span class="n">r1</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">r2</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">r12</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span>
+<span class="p">},</span> <span class="n">simultaneous</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Transform to s = r1+r2, t = r1-r2, u = r12</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">r1</span><span class="o">+</span><span class="n">r2</span><span class="p">,</span> <span class="n">r1</span><span class="o">-</span><span class="n">r2</span><span class="p">,</span> <span class="n">r12</span><span class="p">])</span><span class="o">.</span><span class="n">jacobian</span><span class="p">([</span><span class="n">r1</span><span class="p">,</span> <span class="n">r2</span><span class="p">,</span> <span class="n">r12</span><span class="p">])</span>
+
+<span class="n">G_stu</span> <span class="o">=</span> <span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">G_r</span> <span class="o">@</span> <span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span>
+    <span class="n">r1</span><span class="p">:</span> <span class="p">(</span><span class="n">s</span><span class="o">+</span><span class="n">t</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">r2</span><span class="p">:</span> <span class="p">(</span><span class="n">s</span><span class="o">-</span><span class="n">t</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">r12</span><span class="p">:</span> <span class="n">u</span>
+<span class="p">},</span> <span class="n">simultaneous</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">applyfunc</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">factor</span><span class="p">)</span>
+
+<span class="c1"># Symbolic wavefunctions and their derivative row vectors</span>
+<span class="n">psi_i</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Function</span><span class="p">(</span><span class="s1">'psi_i'</span><span class="p">)(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span>
+<span class="n">psi_j</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Function</span><span class="p">(</span><span class="s1">'psi_j'</span><span class="p">)(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span>
+
+<span class="n">D_stu_i</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">psi_i</span><span class="p">])</span><span class="o">.</span><span class="n">jacobian</span><span class="p">([</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">u</span><span class="p">])</span>
+<span class="n">D_stu_j</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">psi_j</span><span class="p">])</span><span class="o">.</span><span class="n">jacobian</span><span class="p">([</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">u</span><span class="p">])</span>
+
+<span class="c1"># Sum of gradient products for both electrons</span>
+<span class="n">Gij</span> <span class="o">=</span> <span class="p">(</span><span class="n">D_stu_i</span> <span class="o">@</span> <span class="n">G_stu</span> <span class="o">@</span> <span class="n">D_stu_j</span><span class="o">.</span><span class="n">T</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">Gij</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">collect</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">Gij</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">D_stu_i</span><span class="p">),</span> <span class="n">func</span><span class="o">=</span><span class="n">sp</span><span class="o">.</span><span class="n">factor</span><span class="p">)</span>
+
+
+<span class="n">products</span> <span class="o">=</span> <span class="p">[</span><span class="n">di</span><span class="o">*</span><span class="n">dj</span> <span class="k">for</span> <span class="n">di</span> <span class="ow">in</span> <span class="n">D_stu_i</span> <span class="k">for</span> <span class="n">dj</span> <span class="ow">in</span> <span class="n">D_stu_j</span><span class="p">]</span>
+
+<span class="n">Gij</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">collect</span><span class="p">(</span>
+    <span class="n">sp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">Gij</span><span class="p">),</span>
+    <span class="n">products</span><span class="p">,</span>
+    <span class="n">func</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">factor_terms</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">cancel</span><span class="p">(</span><span class="n">c</span><span class="p">))</span>
+<span class="p">)</span>
+
+<span class="n">Gij</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_latex math notranslate nohighlight">
-\[\displaystyle D_{r1}^{2} + \frac{D_{r1} D_{u} \left(r_{1}^{2} - r_{2}^{2} + u^{2}\right)}{r_{1} u} + D_{r2}^{2} - \frac{D_{r2} D_{u} \left(r_{1}^{2} - r_{2}^{2} - u^{2}\right)}{r_{2} u} + 2 D_{u}^{2}\]</div>
+<img alt="_images/a95b664ae9f2af2be494a3a0156f51239257a3c75e6ae99d60de18a6debc2a4b.png" src="_images/a95b664ae9f2af2be494a3a0156f51239257a3c75e6ae99d60de18a6debc2a4b.png" />
 </div>
 </div>
 </section>
 </section>
 <section id="berechnung-der-energie-mit-einer-hylleraas-funktion">
 <h2>Berechnung der Energie mit einer Hylleraas-Funktion<a class="headerlink" href="#berechnung-der-energie-mit-einer-hylleraas-funktion" title="Permalink to this heading">#</a></h2>
-<p>Als Test wird zunächst die einfachste Hylleraas-Basis verwendet, nämlich nur eine einzige Funktion:</p>
+<p>Als Test wird zunächst die einfachste Hylleraas-Basis verwendet, nämlich nur eine einzige Funktion der Form:</p>
 <div class="math notranslate nohighlight">
 \[
 \psi_0(s,t,u)=e^{-\zeta s},
@@ -1227,15 +1175,18 @@ V(s,t,u)=\frac{1}{u}-\frac{4}{s+t}-\frac{4}{s-t}
     <span class="n">r2</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span><span class="o">-</span><span class="n">t</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span>
     <span class="k">return</span> <span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="o">/</span><span class="n">r1</span><span class="o">-</span><span class="mi">2</span><span class="o">/</span><span class="n">r2</span> <span class="o">+</span> <span class="mi">1</span><span class="o">/</span><span class="n">u</span><span class="p">)</span><span class="o">*</span><span class="n">psi</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">grad2</span><span class="p">(</span><span class="n">psi_i</span><span class="p">,</span><span class="n">psi_j</span><span class="p">):</span>
-    <span class="n">Ai</span> <span class="o">=</span> <span class="n">psi_i</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
-    <span class="n">Bi</span> <span class="o">=</span> <span class="n">psi_i</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">+</span> <span class="n">psi_i</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
-    <span class="n">Aj</span> <span class="o">=</span> <span class="n">psi_j</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
-    <span class="n">Bj</span> <span class="o">=</span> <span class="n">psi_j</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">+</span> <span class="n">psi_j</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
-    <span class="n">C</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span><span class="o">*</span><span class="n">t</span> <span class="o">+</span> <span class="n">u</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">u</span><span class="o">*</span><span class="p">(</span><span class="n">s</span><span class="o">+</span><span class="n">t</span><span class="p">))</span>
-    <span class="n">G1</span> <span class="o">=</span> <span class="n">Ai</span><span class="o">*</span><span class="n">Aj</span> <span class="o">+</span> <span class="n">Bi</span><span class="o">*</span><span class="n">Bj</span> <span class="o">+</span> <span class="n">C</span><span class="o">*</span><span class="p">(</span><span class="n">Ai</span><span class="o">*</span><span class="n">Bj</span><span class="o">+</span><span class="n">Aj</span><span class="o">*</span><span class="n">Bi</span><span class="p">)</span>
-    <span class="n">G2</span> <span class="o">=</span> <span class="n">G1</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="o">-</span><span class="n">t</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">G1</span> <span class="o">+</span> <span class="n">G2</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">grad2</span><span class="p">(</span><span class="n">psi_i</span><span class="p">,</span> <span class="n">psi_j</span><span class="p">):</span>
+    <span class="n">si</span><span class="p">,</span> <span class="n">ti</span><span class="p">,</span> <span class="n">ui</span> <span class="o">=</span> <span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">psi_i</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">u</span><span class="p">)]</span>
+    <span class="n">sj</span><span class="p">,</span> <span class="n">tj</span><span class="p">,</span> <span class="n">uj</span> <span class="o">=</span> <span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">psi_j</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">u</span><span class="p">)]</span>
+
+    <span class="n">C_su</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">s</span><span class="o">*</span><span class="p">(</span><span class="n">u</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">t</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span><span class="o">*</span><span class="p">(</span><span class="n">s</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">t</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+    <span class="n">C_tu</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">t</span><span class="o">*</span><span class="p">(</span><span class="n">s</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">u</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span><span class="o">*</span><span class="p">(</span><span class="n">s</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">t</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">si</span><span class="o">*</span><span class="n">sj</span> <span class="o">+</span> <span class="n">ti</span><span class="o">*</span><span class="n">tj</span> <span class="o">+</span> <span class="n">ui</span><span class="o">*</span><span class="n">uj</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">C_su</span><span class="o">*</span><span class="p">(</span><span class="n">si</span><span class="o">*</span><span class="n">uj</span> <span class="o">+</span> <span class="n">ui</span><span class="o">*</span><span class="n">sj</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">C_tu</span><span class="o">*</span><span class="p">(</span><span class="n">ti</span><span class="o">*</span><span class="n">uj</span> <span class="o">+</span> <span class="n">ui</span><span class="o">*</span><span class="n">tj</span><span class="p">)</span>
+    <span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1243,8 +1194,13 @@ V(s,t,u)=\frac{1}{u}-\frac{4}{s+t}-\frac{4}{s-t}
 <p>Mit diesen Bausteinen können wir nun die Matrixelemente <span class="math notranslate nohighlight">\(H_{ij}\)</span> und <span class="math notranslate nohighlight">\(S_{ij}\)</span> berechnen:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">Sij</span><span class="p">(</span><span class="n">psi_i</span><span class="p">,</span> <span class="n">psi_j</span><span class="p">):</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">integrate</span><span class="p">(</span><span class="n">expr</span><span class="p">):</span>
+    <span class="n">integrand</span> <span class="o">=</span> <span class="n">expr</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span><span class="p">(</span><span class="n">s</span><span class="o">**</span><span class="mi">2</span><span class="o">-</span><span class="n">t</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="n">u</span>
+    <span class="k">return</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="n">integrand</span><span class="p">,</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="o">-</span><span class="n">u</span><span class="p">,</span><span class="n">u</span><span class="p">),(</span><span class="n">u</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">s</span><span class="p">),(</span><span class="n">s</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">oo</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">Sij</span><span class="p">(</span><span class="n">psi_i</span><span class="p">,</span> <span class="n">psi_j</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">integrate</span><span class="p">(</span><span class="n">psi_i</span><span class="o">*</span><span class="n">psi_j</span><span class="p">)</span>
+
 <span class="k">def</span><span class="w"> </span><span class="nf">Hij</span><span class="p">(</span><span class="n">psi_i</span><span class="p">,</span><span class="n">psi_j</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">integrate</span><span class="p">(</span><span class="n">grad2</span><span class="p">(</span><span class="n">psi_i</span><span class="p">,</span><span class="n">psi_j</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="o">+</span><span class="n">psi_i</span><span class="o">*</span><span class="n">V</span><span class="p">(</span><span class="n">psi_j</span><span class="p">))</span>
 </pre></div>
@@ -1269,15 +1225,6 @@ E(\zeta)=\frac{H_{00}(\zeta)}{S_{00}(\zeta)}.
 <p>Diesen Ausdruck berechnen wir durch symbolische Integration in Hylleraas-Koordinaten.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">integrate</span><span class="p">(</span><span class="n">expr</span><span class="p">):</span>
-    <span class="n">integrand</span> <span class="o">=</span> <span class="n">expr</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span><span class="p">(</span><span class="n">s</span><span class="o">**</span><span class="mi">2</span><span class="o">-</span><span class="n">t</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="n">u</span>
-    <span class="k">return</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="n">integrand</span><span class="p">,</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="o">-</span><span class="n">u</span><span class="p">,</span><span class="n">u</span><span class="p">),(</span><span class="n">u</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">s</span><span class="p">),(</span><span class="n">s</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">oo</span><span class="p">))</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">psi</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">zeta</span><span class="o">*</span><span class="n">s</span><span class="p">)</span>
 <span class="n">basis_functions</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">psi</span><span class="p">])</span>
 <span class="n">S</span> <span class="o">=</span> <span class="n">Sij</span><span class="p">(</span><span class="n">basis_functions</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">basis_functions</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
@@ -1288,61 +1235,33 @@ E(\zeta)=\frac{H_{00}(\zeta)}{S_{00}(\zeta)}.
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_latex math notranslate nohighlight">
-\[\displaystyle \frac{\zeta \left(8 \zeta - 27\right)}{8}\]</div>
+<img alt="_images/29e80a65ec47b70e841143c9bf79338326ba520440eaf0208feb0d9c3225d5df.png" src="_images/29e80a65ec47b70e841143c9bf79338326ba520440eaf0208feb0d9c3225d5df.png" />
 </div>
 </div>
-<p>Mit einer Basisfunktion (den einfachen Hartree-Ansatz!) erhält man den Energieausdruck</p>
+<p>Mit einer Basisfunktion (Hartree-Ansatz!) erhält man den Energieausdruck</p>
 <div class="math notranslate nohighlight">
 \[
 E(\zeta)=\zeta^{2}-\tfrac{27}{8}\zeta.
 \]</div>
+<p>Wir plotten die Energie als Funktion von <span class="math notranslate nohighlight">\(\zeta\)</span> und suchen nach dem optimalen Wert von <span class="math notranslate nohighlight">\(\zeta\)</span>, der die Energie minimiert.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.ticker</span><span class="w"> </span><span class="kn">import</span> <span class="n">FormatStrFormatter</span><span class="p">,</span> <span class="n">MultipleLocator</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
-<span class="n">plot_style</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"font.family"</span><span class="p">:</span> <span class="s2">"DejaVu Serif"</span><span class="p">,</span> <span class="s2">"font.size"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span>
-              <span class="s2">"mathtext.fontset"</span><span class="p">:</span> <span class="s2">"dejavuserif"</span><span class="p">,</span> <span class="s2">"figure.dpi"</span><span class="p">:</span> <span class="mi">150</span><span class="p">}</span>
+<span class="n">zeta_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">energy_values</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">lambdify</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span> <span class="n">energy</span><span class="p">,</span> <span class="s2">"numpy"</span><span class="p">)(</span><span class="n">zeta_values</span><span class="p">)</span>
 
-<span class="k">with</span> <span class="n">plt</span><span class="o">.</span><span class="n">rc_context</span><span class="p">(</span><span class="n">plot_style</span><span class="p">):</span>
-    <span class="n">energy_plot</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-        <span class="n">energy</span><span class="p">,</span> <span class="p">(</span><span class="n">zeta</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"matplotlib"</span><span class="p">,</span>
-        <span class="n">line_color</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span> <span class="n">adaptive</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
-        <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">axis_center</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">),</span>
-        <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mf">7.5</span><span class="p">,</span> <span class="mf">4.8</span><span class="p">),</span>
-    <span class="p">)</span>
-    <span class="n">energy_plot</span><span class="o">.</span><span class="n">process_series</span><span class="p">()</span>
-    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">energy_plot</span><span class="o">.</span><span class="n">fig</span><span class="p">,</span> <span class="n">energy_plot</span><span class="o">.</span><span class="n">ax</span>
-    <span class="n">fig</span><span class="o">.</span><span class="n">set_layout_engine</span><span class="p">(</span><span class="s2">"constrained"</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">linewidth</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Hartree-Produkt"</span><span class="p">)</span>
-
-    <span class="c1"># Minimum aus dem symbolischen Energieausdruck bestimmen.</span>
-    <span class="n">zeta_min_plot</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">energy</span><span class="p">,</span> <span class="n">zeta</span><span class="p">),</span> <span class="n">zeta</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
-    <span class="n">energy_min_plot</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">energy</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span> <span class="n">zeta_min_plot</span><span class="p">))</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">zeta_min_plot</span><span class="p">,</span> <span class="n">energy_min_plot</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
-            <span class="n">zorder</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
-            <span class="n">label</span><span class="o">=</span><span class="sa">fr</span><span class="s2">"Minimum: $\zeta^\star=</span><span class="si">{</span><span class="n">zeta_min_plot</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">$, "</span>
-                  <span class="sa">fr</span><span class="s2">"$E=</span><span class="si">{</span><span class="n">energy_min_plot</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">\,E_\mathrm</span><span class="se">{{</span><span class="s2">h</span><span class="se">}}</span><span class="s2">$"</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="o">-</span><span class="mf">2.9037</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
-               <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Nichtrelativistische Referenz: $-2.9037\,E_\mathrm</span><span class="si">{h}</span><span class="s2">$"</span><span class="p">)</span>
-
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Effektive Kernladung $\zeta$"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Energie $E$ (Hartree)"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Helium: Energie des Hartree-Produktansatzes"</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_major_locator</span><span class="p">(</span><span class="n">MultipleLocator</span><span class="p">(</span><span class="mf">0.5</span><span class="p">))</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">set_major_formatter</span><span class="p">(</span><span class="n">FormatStrFormatter</span><span class="p">(</span><span class="s2">"</span><span class="si">%.4f</span><span class="s2">"</span><span class="p">))</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"lightgray"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_axisbelow</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
-              <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">framealpha</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">zeta_values</span><span class="p">,</span> <span class="n">energy_values</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'blue'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\zeta$"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Energie (Hartree)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/254ae330a226f4efc10346729f9705b8340a22a71072d0246e08b7f74f71dc1c.png" src="_images/254ae330a226f4efc10346729f9705b8340a22a71072d0246e08b7f74f71dc1c.png" />
+<img alt="_images/6d6a3ea514eefab6223189dca2a5c85071cb9269dda4597ee261fceb3afb85e9.png" src="_images/6d6a3ea514eefab6223189dca2a5c85071cb9269dda4597ee261fceb3afb85e9.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -1350,29 +1269,19 @@ E(\zeta)=\zeta^{2}-\tfrac{27}{8}\zeta.
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dE</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">energy</span><span class="p">,</span><span class="n">zeta</span><span class="p">)</span>
 <span class="n">zeta_opt</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">dE</span><span class="p">,</span><span class="n">zeta</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Optimal value zeta = </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">zeta_opt</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Optimal value zeta = 1.6875
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">E_min</span> <span class="o">=</span> <span class="n">energy</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span> <span class="n">zeta_opt</span><span class="p">)</span>
+<span class="n">E_min</span> <span class="o">=</span> <span class="n">energy</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span> <span class="n">zeta_opt</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"E_min = </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">energy</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span><span class="w"> </span><span class="n">zeta_opt</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>E_min = -2.84765625
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Optimal value zeta = 1.6875
+E_min = -2.84765625
 </pre></div>
 </div>
 </div>
 </div>
-<p>Die Optimierung nach dem Variationsparameter <span class="math notranslate nohighlight">\(\zeta\)</span> ergibt</p>
+<p>Die Optimierung nach dem Variationsparameter <span class="math notranslate nohighlight">\(\zeta\)</span> ergibt also</p>
 <div class="math notranslate nohighlight">
 \[
 \frac{dE}{d\zeta}=0 \;\;\Rightarrow\;\; \zeta_{\mathrm{opt}}=\tfrac{27}{16}=1.6875,
@@ -1382,7 +1291,7 @@ E(\zeta)=\zeta^{2}-\tfrac{27}{8}\zeta.
 \[
 E_{\min}=-2.8477.
 \]</div>
-<p>Diese Energie liegt etwa <span class="math notranslate nohighlight">\(0.056\)</span> über dem exakten Wert von <span class="math notranslate nohighlight">\(-2.9037\)</span> und zeigt, dass der Hartree-Ansatz keine Elektronenkorrelation beschreibt.</p>
+<p>Diese Energie liegt etwa <span class="math notranslate nohighlight">\(0.056\)</span> über dem exakten Wert von <span class="math notranslate nohighlight">\(-2.9037\)</span> und zeigt, dass der Hartree-Ansatz keine Elektronenkorrelation beschreibt. Der relative Fehler beträgt also etwa <span class="math notranslate nohighlight">\(1.9\%\)</span>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">E_exp</span> <span class="o">=</span> <span class="o">-</span><span class="mf">2.90338583</span>
@@ -1399,12 +1308,12 @@ E_{\min}=-2.8477.
 </section>
 <section id="hylleraas-ansatz-mit-zwei-basisfunktionen">
 <h2>Hylleraas-Ansatz mit zwei Basisfunktionen<a class="headerlink" href="#hylleraas-ansatz-mit-zwei-basisfunktionen" title="Permalink to this heading">#</a></h2>
-<p>Um den Einfluss der Elektronenkorrelation zu erfassen, erweitern wir nun den Basisraum. Neben der einfachen Hartree-Funktion</p>
+<p>Um den Einfluss der Elektronenkorrelation zu erfassen, erweitern wir nun den Basisraum. Neben der bereits verwendeten Produktfunktion</p>
 <div class="math notranslate nohighlight">
 \[
 \psi_1 = e^{-\zeta s}
 \]</div>
-<p>verwenden wir eine zweite Basisfunktion, die explizit von <span class="math notranslate nohighlight">\(u=r_{12}\)</span> abhängt:</p>
+<p>fügen wir eine zweite Basisfunktion hinzu, die explizit von <span class="math notranslate nohighlight">\(u=r_{12}\)</span> abhängt:</p>
 <div class="math notranslate nohighlight">
 \[
 \psi_2 = u\,e^{-\zeta s}.
@@ -1412,9 +1321,25 @@ E_{\min}=-2.8477.
 <p>Damit lautet die Basis</p>
 <div class="math notranslate nohighlight">
 \[
-\{\psi_1,\psi_2\} = \{e^{-\zeta s},\,u\,e^{-\zeta s}\},
+\mathcal{B} = \left\{\psi_1,\psi_2\right\}
+= \left\{e^{-\zeta s},\,u\,e^{-\zeta s}\right\}.
 \]</div>
-<p>sodass die Gesamtwellenfunktion als Linearkombination dieser beiden Funktionen geschrieben werden kann. Diese Erweiterung erlaubt es, die Abhängigkeit von <span class="math notranslate nohighlight">\(r_{12}\)</span> variational zu berücksichtigen und somit einen Teil der Elektronenkorrelation in die Beschreibung einzubeziehen.</p>
+<p>Die Gesamtwellenfunktion ist nun eine Linearkombination der beiden Basisfunktionen:</p>
+<div class="math notranslate nohighlight">
+\[
+\Psi = c_1 \psi_1 + c_2 \psi_2 = c_1 e^{-\zeta s} + c_2 u\,e^{-\zeta s},
+\]</div>
+<p>Zur Bestimmung der Energien wird das Variationsproblem in Matrixform formuliert.  Aus der Bedingung</p>
+<div class="math notranslate nohighlight">
+\[
+(\mathbf H - E\,\mathbf S)\,\mathbf c = 0
+\]</div>
+<p>folgt, dass eine nichttriviale Lösung für die Koeffizienten <span class="math notranslate nohighlight">\(\mathbf c\)</span> nur dann existiert, wenn die Determinante verschwindet:</p>
+<div class="math notranslate nohighlight">
+\[
+\det(\mathbf H - E\,\mathbf S) = 0.
+\]</div>
+<p>Diese Gleichung liefert die gesuchten Energiewerte <span class="math notranslate nohighlight">\(E\)</span> des Systems, wobei die niedrigste Wurzel der Grundzustandsenergie entspricht. Wir führen die Rechnung symbolisch mit SymPy durch.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">basis_functions</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">psi</span><span class="p">,</span> <span class="n">psi</span><span class="o">*</span><span class="n">u</span><span class="p">])</span>
@@ -1446,38 +1371,49 @@ E_{\min}=-2.8477.
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">H</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">H</span><span class="p">,</span><span class="n">S</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_latex math notranslate nohighlight">
-\[\begin{split}\displaystyle \left[\begin{matrix}\frac{\pi^{2}}{\zeta^{4}} - \frac{27 \pi^{2}}{8 \zeta^{5}} &amp; \frac{25 \pi^{2}}{16 \zeta^{5}} - \frac{13 \pi^{2}}{2 \zeta^{6}}\\\frac{25 \pi^{2}}{16 \zeta^{5}} - \frac{13 \pi^{2}}{2 \zeta^{6}} &amp; \frac{4 \pi^{2}}{\zeta^{6}} - \frac{253 \pi^{2}}{16 \zeta^{7}}\end{matrix}\right]\end{split}\]</div>
+<img alt="_images/06c9834f204945f73d27d8f75c5240f97f0c1356a614e44ce84da23684c1f824.png" src="_images/06c9834f204945f73d27d8f75c5240f97f0c1356a614e44ce84da23684c1f824.png" />
 </div>
 </div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">S</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_latex math notranslate nohighlight">
-\[\begin{split}\displaystyle \left[\begin{matrix}\frac{\pi^{2}}{\zeta^{6}} &amp; \frac{35 \pi^{2}}{16 \zeta^{7}}\\\frac{35 \pi^{2}}{16 \zeta^{7}} &amp; \frac{6 \pi^{2}}{\zeta^{8}}\end{matrix}\right]\end{split}\]</div>
-</div>
-</div>
-<p>Zur Bestimmung der Energien wird das Variationsproblem in Matrixform formuliert.<br />
-Aus der Bedingung</p>
+<p>Die Hamiltonmatrix hat also die folgende Form:</p>
 <div class="math notranslate nohighlight">
-\[
-(\mathbf H - E\,\mathbf S)\,\mathbf c = 0
-\]</div>
-<p>folgt, dass eine nichttriviale Lösung für die Koeffizienten <span class="math notranslate nohighlight">\(\mathbf c\)</span> nur dann existiert, wenn die Determinante verschwindet:</p>
+\[\begin{split}
+\mathbf H
+=
+\begin{pmatrix}
+\langle \psi_1 | \hat H | \psi_1 \rangle &amp;
+\langle \psi_1 | \hat H | \psi_2 \rangle \\[4pt]
+\langle \psi_2 | \hat H | \psi_1 \rangle &amp;
+\langle \psi_2 | \hat H | \psi_2 \rangle
+\end{pmatrix}
+=
+\frac{\pi^2}{16\zeta^7}
+\begin{pmatrix}
+2\zeta^2(8\zeta-27) &amp; \zeta(25\zeta-104) \\[4pt]
+\zeta(25\zeta-104) &amp; 64\zeta-253
+\end{pmatrix}.
+\end{split}\]</div>
+<p>während die Überlappungsmatrix <span class="math notranslate nohighlight">\(\mathbf S\)</span> die Form</p>
 <div class="math notranslate nohighlight">
-\[
-\det(\mathbf H - E\,\mathbf S) = 0.
-\]</div>
-<p>Diese Gleichung liefert die gesuchten Energiewerte <span class="math notranslate nohighlight">\(E\)</span> des Systems, wobei die niedrigste Wurzel der Grundzustandsenergie entspricht. Die Determinante bekommen wir in form einer analytischen Funktion mit als:</p>
+\[\begin{split}
+\mathbf S
+=
+\begin{pmatrix}
+\langle \psi_1 | \psi_1 \rangle &amp; \langle \psi_1 | \psi_2 \rangle \\[4pt]
+\langle \psi_2 | \psi_1 \rangle &amp; \langle \psi_2 | \psi_2 \rangle
+\end{pmatrix}
+=
+\frac{\pi^2}{16\zeta^7}
+\begin{pmatrix}
+2\zeta^2 &amp; 3\zeta \\[4pt]
+3\zeta &amp; 6
+\end{pmatrix}.
+\end{split}\]</div>
+<p>Nun berechnen wir die Determinante der Matrix <span class="math notranslate nohighlight">\(\mathbf H - E\,\mathbf S\)</span>:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">E</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'E'</span><span class="p">,</span> <span class="n">real</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
@@ -1487,10 +1423,15 @@ Aus der Bedingung</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_latex math notranslate nohighlight">
-\[\displaystyle \frac{\pi^{4} \left(311 E^{2} - 810 E \zeta^{2} + 1952 E \zeta + 399 \zeta^{4} - 2304 \zeta^{3} + 2846 \zeta^{2}\right)}{256 \zeta^{14}}\]</div>
+<img alt="_images/48543e9fcbf5ea8e820640ee8e461188cf869b2cc4cc124770c22965650f3173.png" src="_images/48543e9fcbf5ea8e820640ee8e461188cf869b2cc4cc124770c22965650f3173.png" />
 </div>
 </div>
+<p>und lösen die Gleichung</p>
+<div class="math notranslate nohighlight">
+\[
+\det(\mathbf H - E\,\mathbf S) = 0
+\]</div>
+<p>nach <span class="math notranslate nohighlight">\(E\)</span> auf, um die Energiewerte des Systems zu erhalten.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">solution</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">detHS</span><span class="p">,</span><span class="n">E</span><span class="p">)</span>
@@ -1500,8 +1441,7 @@ Aus der Bedingung</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_latex math notranslate nohighlight">
-\[\displaystyle \frac{\zeta \left(405 \zeta - \sqrt{39936 \zeta^{2} - 74016 \zeta + 67470} - 976\right)}{311}\]</div>
+<img alt="_images/62c5a048e702f63712d8b1851c7a5df16e532141e02b57f4f8003043888f4a3a.png" src="_images/62c5a048e702f63712d8b1851c7a5df16e532141e02b57f4f8003043888f4a3a.png" />
 </div>
 </div>
 <p>Den optimalen Wert von <span class="math notranslate nohighlight">\(\zeta\)</span> bestimmen wir wiederum durch die Energieminimierung:</p>
@@ -1568,99 +1508,66 @@ E(\zeta,\gamma)
 <p>Die blauen Konturlinien verbinden Parameterpaare mit gleicher Energie. Die gestrichelte schwarze Kurve zeigt das jeweils optimale <span class="math notranslate nohighlight">\(\gamma\)</span> bei festem <span class="math notranslate nohighlight">\(\zeta\)</span>. Entlang dieser Kurve entspricht die Energie dem zuvor berechneten niedrigsten verallgemeinerten Eigenwert <span class="math notranslate nohighlight">\(E_0(\zeta)\)</span>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_hylleraas_energy_landscape</span><span class="p">():</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">eigh</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">minimize_scalar</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">minimize</span>
 
-    <span class="c1"># Die Zweifunktionsmatrizen bleiben unabhängig von der späteren Basisvergrößerung.</span>
-    <span class="n">basis_landscape</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">zeta</span><span class="o">*</span><span class="n">s</span><span class="p">),</span> <span class="n">u</span><span class="o">*</span><span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">zeta</span><span class="o">*</span><span class="n">s</span><span class="p">)])</span>
-    <span class="n">H_landscape</span><span class="p">,</span> <span class="n">S_landscape</span> <span class="o">=</span> <span class="n">getHS</span><span class="p">(</span><span class="n">basis_landscape</span><span class="p">)</span>
-    <span class="n">gamma</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"gamma"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">coefficients</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="n">gamma</span><span class="p">])</span>
-    <span class="n">energy_landscape</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">factor</span><span class="p">(</span>
-        <span class="p">(</span><span class="n">coefficients</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">H_landscape</span> <span class="o">@</span> <span class="n">coefficients</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="o">/</span> <span class="p">(</span><span class="n">coefficients</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">S_landscape</span> <span class="o">@</span> <span class="n">coefficients</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="p">)</span>
-    <span class="n">energy_numeric</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">lambdify</span><span class="p">((</span><span class="n">zeta</span><span class="p">,</span> <span class="n">gamma</span><span class="p">),</span> <span class="n">energy_landscape</span><span class="p">,</span> <span class="s2">"numpy"</span><span class="p">)</span>
-    <span class="n">H_numeric</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">lambdify</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span> <span class="n">H_landscape</span><span class="p">,</span> <span class="s2">"numpy"</span><span class="p">)</span>
-    <span class="n">S_numeric</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">lambdify</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span> <span class="n">S_landscape</span><span class="p">,</span> <span class="s2">"numpy"</span><span class="p">)</span>
+<span class="c1"># Energie als Funktion von zeta und gamma</span>
+<span class="n">H2</span><span class="p">,</span> <span class="n">S2</span> <span class="o">=</span> <span class="n">getHS</span><span class="p">([</span><span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">zeta</span><span class="o">*</span><span class="n">s</span><span class="p">),</span> <span class="n">u</span><span class="o">*</span><span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">zeta</span><span class="o">*</span><span class="n">s</span><span class="p">)])</span>
+<span class="n">gamma</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"gamma"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="n">gamma</span><span class="p">])</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">lowest_state</span><span class="p">(</span><span class="n">zeta_value</span><span class="p">):</span>
-        <span class="n">energies</span><span class="p">,</span> <span class="n">vectors</span> <span class="o">=</span> <span class="n">eigh</span><span class="p">(</span><span class="n">H_numeric</span><span class="p">(</span><span class="n">zeta_value</span><span class="p">),</span> <span class="n">S_numeric</span><span class="p">(</span><span class="n">zeta_value</span><span class="p">))</span>
-        <span class="k">return</span> <span class="n">energies</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">vectors</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">vectors</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="n">E</span> <span class="o">=</span> <span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">H2</span> <span class="o">@</span> <span class="n">c</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">S2</span> <span class="o">@</span> <span class="n">c</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">E_func</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">lambdify</span><span class="p">((</span><span class="n">zeta</span><span class="p">,</span> <span class="n">gamma</span><span class="p">),</span> <span class="n">E</span><span class="p">,</span> <span class="s2">"numpy"</span><span class="p">)</span>
 
-    <span class="n">optimum</span> <span class="o">=</span> <span class="n">minimize_scalar</span><span class="p">(</span>
-        <span class="k">lambda</span> <span class="n">value</span><span class="p">:</span> <span class="n">lowest_state</span><span class="p">(</span><span class="n">value</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
-        <span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">),</span> <span class="n">method</span><span class="o">=</span><span class="s2">"bounded"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">"xatol"</span><span class="p">:</span> <span class="mf">1e-12</span><span class="p">},</span>
-    <span class="p">)</span>
-    <span class="n">zeta_best</span> <span class="o">=</span> <span class="n">optimum</span><span class="o">.</span><span class="n">x</span>
-    <span class="n">_</span><span class="p">,</span> <span class="n">gamma_best</span> <span class="o">=</span> <span class="n">lowest_state</span><span class="p">(</span><span class="n">zeta_best</span><span class="p">)</span>
-    <span class="n">energy_best</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">energy_numeric</span><span class="p">(</span><span class="n">zeta_best</span><span class="p">,</span> <span class="n">gamma_best</span><span class="p">))</span>
+<span class="c1"># Minimum bestimmen</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">minimize</span><span class="p">(</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">E_func</span><span class="p">(</span><span class="o">*</span><span class="n">p</span><span class="p">),</span> <span class="n">x0</span><span class="o">=</span><span class="p">[</span><span class="mf">1.8</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span>
+                  <span class="n">bounds</span><span class="o">=</span><span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])</span>
+<span class="n">zeta_min</span><span class="p">,</span> <span class="n">gamma_min</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">x</span>
 
-    <span class="n">hartree_energy</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">energy_landscape</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">gamma</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
-    <span class="n">zeta_hartree</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">hartree_energy</span><span class="p">,</span> <span class="n">zeta</span><span class="p">),</span> <span class="n">zeta</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">Z</span><span class="p">,</span> <span class="n">G</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">1.4</span><span class="p">,</span> <span class="mf">2.3</span><span class="p">,</span> <span class="mi">200</span><span class="p">),</span>
+                   <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mi">200</span><span class="p">))</span>
+<span class="n">energies</span> <span class="o">=</span> <span class="n">E_func</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">G</span><span class="p">)</span>
 
-    <span class="n">zeta_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">1.4</span><span class="p">,</span> <span class="mf">2.3</span><span class="p">,</span> <span class="mi">360</span><span class="p">)</span>
-    <span class="n">gamma_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mi">360</span><span class="p">)</span>
-    <span class="n">zeta_grid</span><span class="p">,</span> <span class="n">gamma_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">zeta_values</span><span class="p">,</span> <span class="n">gamma_values</span><span class="p">)</span>
-    <span class="n">energies</span> <span class="o">=</span> <span class="n">energy_numeric</span><span class="p">(</span><span class="n">zeta_grid</span><span class="p">,</span> <span class="n">gamma_grid</span><span class="p">)</span>
-    <span class="n">gamma_valley</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">lowest_state</span><span class="p">(</span><span class="n">value</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">zeta_values</span><span class="p">])</span>
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
 
-    <span class="n">style</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"font.family"</span><span class="p">:</span> <span class="s2">"DejaVu Serif"</span><span class="p">,</span> <span class="s2">"font.size"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span>
-             <span class="s2">"mathtext.fontset"</span><span class="p">:</span> <span class="s2">"dejavuserif"</span><span class="p">,</span> <span class="s2">"figure.dpi"</span><span class="p">:</span> <span class="mi">150</span><span class="p">}</span>
-    <span class="k">with</span> <span class="n">plt</span><span class="o">.</span><span class="n">rc_context</span><span class="p">(</span><span class="n">style</span><span class="p">):</span>
-        <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">7.5</span><span class="p">,</span> <span class="mf">5.8</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
-        <span class="n">contours</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span>
-            <span class="n">zeta_grid</span><span class="p">,</span> <span class="n">gamma_grid</span><span class="p">,</span> <span class="n">energies</span><span class="p">,</span>
-            <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">2.89</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.88</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.86</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.84</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.80</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.75</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.65</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.50</span><span class="p">],</span>
-            <span class="n">colors</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">linestyles</span><span class="o">=</span><span class="s2">"solid"</span><span class="p">,</span>
-        <span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">clabel</span><span class="p">(</span><span class="n">contours</span><span class="p">,</span> <span class="n">inline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">"</span><span class="si">%.4f</span><span class="s2">"</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">zeta_values</span><span class="p">,</span> <span class="n">gamma_valley</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
-                <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Optimales $\gamma$ bei festem $\zeta$"</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">zeta_hartree</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">mfc</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
-                <span class="n">mew</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Hartree-Minimum ($\gamma=0$)"</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">zeta_best</span><span class="p">,</span> <span class="n">gamma_best</span><span class="p">,</span> <span class="s2">"*"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span>
-                <span class="n">zorder</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Hylleraas-Minimum"</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
-            <span class="n">xlabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Effektive Kernladung $\zeta$"</span><span class="p">,</span>
-            <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Korrelationsparameter $\gamma$ ($a_0^{-1}$)"</span><span class="p">,</span>
-            <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mf">1.4</span><span class="p">,</span> <span class="mf">2.3</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">),</span>
-            <span class="n">title</span><span class="o">=</span><span class="s2">"Helium: Energielandschaft mit zwei Basisfunktionen</span><span class="se">\n</span><span class="s2">"</span>
-                  <span class="s2">"Konturlinien: Energie $E$ (Hartree)"</span><span class="p">,</span>
-        <span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"lightgray"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_axisbelow</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper center"</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.14</span><span class="p">),</span>
-                  <span class="n">ncol</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="c1"># Konturplot</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">121</span><span class="p">)</span>
+<span class="n">contours</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">energies</span><span class="p">,</span>
+                     <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">2.89</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.88</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.86</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.84</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.80</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.75</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">clabel</span><span class="p">(</span><span class="n">contours</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">"</span><span class="si">%.2f</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">zeta_min</span><span class="p">,</span> <span class="n">gamma_min</span><span class="p">,</span> <span class="s2">"ro"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$\zeta$"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$\gamma$ ($a_0^{-1}$)"</span><span class="p">,</span>
+       <span class="n">title</span><span class="o">=</span><span class="s2">"Energiekonturen (Hartree)"</span><span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Minimum: ζ = </span><span class="si">{</span><span class="n">zeta_best</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">, γ = </span><span class="si">{</span><span class="n">gamma_best</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> a₀⁻¹, "</span>
-          <span class="sa">f</span><span class="s2">"E = </span><span class="si">{</span><span class="n">energy_best</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2"> Hartree"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">"zeta"</span><span class="p">:</span> <span class="n">zeta_best</span><span class="p">,</span> <span class="s2">"gamma"</span><span class="p">:</span> <span class="n">gamma_best</span><span class="p">,</span> <span class="s2">"energy"</span><span class="p">:</span> <span class="n">energy_best</span><span class="p">}</span>
+<span class="c1"># 3D-Plot</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">122</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s2">"3d"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot_surface</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">energies</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">zeta_min</span><span class="p">,</span> <span class="n">gamma_min</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">fun</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$\zeta$"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$\gamma$ ($a_0^{-1}$)"</span><span class="p">,</span>
+       <span class="n">zlabel</span><span class="o">=</span><span class="s2">"Energie (Hartree)"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Energiefläche"</span><span class="p">)</span>
 
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
-<span class="n">landscape_minimum</span> <span class="o">=</span> <span class="n">plot_hylleraas_energy_landscape</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ζ = </span><span class="si">{</span><span class="n">zeta_min</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, γ = </span><span class="si">{</span><span class="n">gamma_min</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"E = </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">fun</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2"> Hartree"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/9ea52eed1bc0075532d1dab63320fa94d00a201c373aace03852ed49fab8461f.png" src="_images/9ea52eed1bc0075532d1dab63320fa94d00a201c373aace03852ed49fab8461f.png" />
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Minimum: ζ = 1.849685, γ = 0.365796 a₀⁻¹, E = -2.89112072 Hartree
+<img alt="_images/f23d58d39cc452e706193692e0b4afd5569f70d1015d94363437a3a07fb23c32.png" src="_images/f23d58d39cc452e706193692e0b4afd5569f70d1015d94363437a3a07fb23c32.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ζ = 1.8497, γ = 0.3658
+E = -2.89112072 Hartree
 </pre></div>
 </div>
 </div>
 </div>
-<p>Das Hartree-Minimum liegt auf der Linie <span class="math notranslate nohighlight">\(\gamma=0\)</span>. Die zusätzliche Variation von <span class="math notranslate nohighlight">\(\gamma\)</span> senkt die minimale Energie von etwa <span class="math notranslate nohighlight">\(-2.8477\,E_\mathrm{h}\)</span> auf <span class="math notranslate nohighlight">\(-2.8911\,E_\mathrm{h}\)</span>. Die Energielandschaft zeigt zugleich, dass die optimalen Werte von <span class="math notranslate nohighlight">\(\zeta\)</span> und <span class="math notranslate nohighlight">\(\gamma\)</span> zusammenhängen: Ändert man einen Parameter, verschiebt sich auch der optimale Wert des anderen. Die Konturen zeigen einen Ausschnitt des Parameterraums um das Minimum.</p>
+<p>Das Hartree-Minimum liegt auf der Linie <span class="math notranslate nohighlight">\(\gamma=0\)</span>. Die zusätzliche Variation von <span class="math notranslate nohighlight">\(\gamma\)</span> senkt die minimale Energie von etwa <span class="math notranslate nohighlight">\(-2.8477\,E_\mathrm{h}\)</span> auf <span class="math notranslate nohighlight">\(-2.8911\,E_\mathrm{h}\)</span>. Die Energielandschaft zeigt zugleich, dass die optimalen Werte von <span class="math notranslate nohighlight">\(\zeta\)</span> und <span class="math notranslate nohighlight">\(\gamma\)</span> zusammenhängen. Ändert man einen Parameter, verschiebt sich auch der optimale Wert des anderen.</p>
 </section>
 </section>
 <section id="ergebnis-und-physikalische-bedeutung">
 <h2>Ergebnis und physikalische Bedeutung<a class="headerlink" href="#ergebnis-und-physikalische-bedeutung" title="Permalink to this heading">#</a></h2>
-<p>Bereits der einfachste Ansatz <span class="math notranslate nohighlight">\(\Psi = e^{-\zeta s}(1+\gamma u)\)</span> erfasst den Großteil der Elektronenkorrelationsenergie.<br />
+<p>Wir haben nun gesehen, dass die Variation von <span class="math notranslate nohighlight">\(\zeta\)</span> und <span class="math notranslate nohighlight">\(\gamma\)</span> die Energie des Systems deutlich senkt. Bereits der einfachste Ansatz <span class="math notranslate nohighlight">\(\Psi = e^{-\zeta s}(1+\gamma u)\)</span> erfasst den Großteil der Elektronenkorrelationsenergie.<br />
 Während der unkorrelierte Hartree‐Wert etwa</p>
 <div class="math notranslate nohighlight">
 \[
@@ -1677,7 +1584,7 @@ Dies bildet den konzeptionellen Ausgangspunkt moderner <strong><span class="math
 </section>
 <section id="weitere-vergroszerung-der-hylleraas-basis">
 <h2>Weitere Vergrößerung der Hylleraas-Basis<a class="headerlink" href="#weitere-vergroszerung-der-hylleraas-basis" title="Permalink to this heading">#</a></h2>
-<p>Um die Beschreibung der Elektronenkorrelation weiter zu verbessern, wird die Basis nun erweitert. Als gemeinsamen Faktor verwenden wir weiterhin die Exponentialfunktion</p>
+<p>Um die Beschreibung der Elektronenkorrelation weiter zu verbessern, wird die Basis nun auf zehn Funktionen erweitert    . Als gemeinsamen Faktor verwenden wir weiterhin die Exponentialfunktion</p>
 <div class="math notranslate nohighlight">
 \[
 \psi = e^{-\zeta s}.
@@ -1697,13 +1604,13 @@ Dies bildet den konzeptionellen Ausgangspunkt moderner <strong><span class="math
 \end{aligned}
 \end{split}\]</div>
 <p>Diese erweiterte Basis erlaubt es, sowohl den Elektron–Elektron-Abstand <span class="math notranslate nohighlight">\(u\)</span> als auch die Differenz <span class="math notranslate nohighlight">\(t=r_1-r_2\)</span> und die Summe <span class="math notranslate nohighlight">\(s=r_1+r_2\)</span> der beiden Elektron–Kern-Abstände in der Wellenfunktion zu berücksichtigen. Durch die zusätzlichen Polynome kann sich die Wellenfunktion genauer an die räumliche Verteilung der beiden Elektronen anpassen.</p>
-<p>Dabei treten nur <strong>gerade Potenzen von <span class="math notranslate nohighlight">\(t\)</span></strong> auf: Bei einer Vertauschung der Elektronen bleiben <span class="math notranslate nohighlight">\(s\)</span> und <span class="math notranslate nohighlight">\(u\)</span> unverändert, während <span class="math notranslate nohighlight">\(t\)</span> in <span class="math notranslate nohighlight">\(-t\)</span> übergeht. Die gewählten Basisfunktionen sind daher unter Elektronenvertauschung symmetrisch, wie es für den räumlichen Anteil der Wellenfunktion im Singulett-Grundzustand erforderlich ist.</p>
+<p>Dabei treten nur <strong>gerade Potenzen von <span class="math notranslate nohighlight">\(t\)</span></strong> auf: Bei einer Vertauschung der Elektronen bleiben <span class="math notranslate nohighlight">\(s\)</span> und <span class="math notranslate nohighlight">\(u\)</span> unverändert, während <span class="math notranslate nohighlight">\(t\)</span> in <span class="math notranslate nohighlight">\(-t\)</span> übergeht. Die gewählten Basisfunktionen sind daher unter Elektronenvertauschung symmetrisch.</p>
 <p>Der Variationsansatz lautet nun</p>
 <div class="math notranslate nohighlight">
 \[
 \Psi_{10}(s,t,u)=\sum_{i=1}^{10} c_i\,\varphi_i(s,t,u),
 \]</div>
-<p>wobei <span class="math notranslate nohighlight">\(\varphi_i\)</span> die <span class="math notranslate nohighlight">\(i\)</span>-te der oben aufgeführten Basisfunktionen bezeichnet. Zu bestimmen sind die linearen Koeffizienten <span class="math notranslate nohighlight">\(c_i\)</span> und der gemeinsame Exponentialparameter <span class="math notranslate nohighlight">\(\zeta\)</span>.</p>
+<p>wobei <span class="math notranslate nohighlight">\(\varphi_i\)</span> die <span class="math notranslate nohighlight">\(i\)</span>-te der oben aufgeführten Basisfunktionen bezeichnet. Zu bestimmen sind die linearen Koeffizienten <span class="math notranslate nohighlight">\(c_i\)</span> und der gemeinsame Exponentialparameter <span class="math notranslate nohighlight">\(\zeta\)</span>. Die Rechnung führen wir wieder symbolisch durch.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">basis_functions</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">psi</span><span class="p">,</span> <span class="n">psi</span><span class="o">*</span><span class="n">u</span><span class="p">,</span> <span class="n">psi</span><span class="o">*</span><span class="n">t</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">psi</span><span class="o">*</span><span class="n">s</span><span class="p">,</span> <span class="n">psi</span><span class="o">*</span><span class="n">s</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">psi</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> 
@@ -1713,8 +1620,7 @@ Dies bildet den konzeptionellen Ausgangspunkt moderner <strong><span class="math
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_latex math notranslate nohighlight">
-\[\begin{split}\displaystyle \left[\begin{matrix}e^{- s \zeta}\\u e^{- s \zeta}\\t^{2} e^{- s \zeta}\\s e^{- s \zeta}\\s^{2} e^{- s \zeta}\\u^{2} e^{- s \zeta}\\s u e^{- s \zeta}\\t^{2} u e^{- s \zeta}\\u^{3} e^{- s \zeta}\\t^{2} u^{2} e^{- s \zeta}\end{matrix}\right]\end{split}\]</div>
+<img alt="_images/4f8bcc304f31da8595abaa350102f964b38cba42b973c3868c2046d39bb04bb2.png" src="_images/4f8bcc304f31da8595abaa350102f964b38cba42b973c3868c2046d39bb04bb2.png" />
 </div>
 </div>
 <p>Aus diesen Basisfunktionen berechnen wir wieder die Hamilton- und Überlappungsmatrix. Mit dem Koeffizientenvektor <span class="math notranslate nohighlight">\(\mathbf c=(c_1,\ldots,c_{10})^{\mathsf T}\)</span> ergeben sich die Energien bei festem <span class="math notranslate nohighlight">\(\zeta\)</span> aus der Lösung der verallgemeinerten Eigenwertgleichung</p>
@@ -1728,7 +1634,7 @@ Dies bildet den konzeptionellen Ausgangspunkt moderner <strong><span class="math
 \[
 \det\!\bigl(\mathbf H(\zeta)-E\,\mathbf S(\zeta)\bigr)=0.
 \]</div>
-<p>Der kleinste Eigenwert <span class="math notranslate nohighlight">\(E_0(\zeta)\)</span> liefert die Grundzustandsenergie innerhalb dieser Basis; der zugehörige Eigenvektor enthält die optimalen Koeffizienten <span class="math notranslate nohighlight">\(c_i\)</span>. Da die beiden zuvor verwendeten Basisfunktionen weiterhin enthalten sind, kann die minimale Variationsenergie durch die Basisvergrößerung nicht steigen.</p>
+<p>Der kleinste Eigenwert <span class="math notranslate nohighlight">\(E_0(\zeta)\)</span> liefert die Grundzustandsenergie innerhalb dieser Basis; der zugehörige Eigenvektor enthält die optimalen Koeffizienten <span class="math notranslate nohighlight">\(c_i\)</span>. Da die beiden zuvor verwendeten Basisfunktionen weiterhin enthalten sind, kann die minimale Variationsenergie durch die Basisvergrößerung sicher nicht steigen!</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">H</span><span class="p">,</span><span class="n">S</span> <span class="o">=</span> <span class="n">getHS</span><span class="p">(</span><span class="n">basis_functions</span><span class="p">)</span>
@@ -1737,21 +1643,11 @@ Dies bildet den konzeptionellen Ausgangspunkt moderner <strong><span class="math
 </div>
 </div>
 <div class="cell tag_hide-output docutils container">
-<div class="cell_input above-output-prompt docutils container">
+<div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">H</span><span class="o">-</span><span class="n">E</span><span class="o">*</span><span class="n">S</span><span class="p">)</span><span class="o">.</span><span class="n">det</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
-<details class="admonition hide below-input">
-<summary aria-label="Toggle hidden content">
-<p class="collapsed admonition-title">Show code cell output</p>
-<p class="expanded admonition-title">Hide code cell output</p>
-</summary>
-<div class="cell_output docutils container">
-<div class="output text_latex math notranslate nohighlight">
-\[\displaystyle \frac{1791731377597955328 \pi^{20} E^{10} - 40933602657668952576 \pi^{20} E^{9} \zeta^{2} + 49828843167562867032 \pi^{20} E^{9} \zeta + 392980883443276237056 \pi^{20} E^{8} \zeta^{4} - 990706478940247403448 \pi^{20} E^{8} \zeta^{3} + 596844345762858722625 \pi^{20} E^{8} \zeta^{2} - 2077556162258740193280 \pi^{20} E^{7} \zeta^{6} + 8163718585625812036320 \pi^{20} E^{7} \zeta^{5} - 10210205226728802930696 \pi^{20} E^{7} \zeta^{4} + 4058210091051058766976 \pi^{20} E^{7} \zeta^{3} + 6665282392001273879040 \pi^{20} E^{6} \zeta^{8} - 36414800569040688105696 \pi^{20} E^{6} \zeta^{7} + 71148841726136595369516 \pi^{20} E^{6} \zeta^{6} - 58849248834314174828448 \pi^{20} E^{6} \zeta^{5} + 17354216287659104928594 \pi^{20} E^{6} \zeta^{4} - 13489420906720828947456 \pi^{20} E^{5} \zeta^{10} + 96415011062406801327312 \pi^{20} E^{5} \zeta^{9} - 262487059263129453390360 \pi^{20} E^{5} \zeta^{8} + 339938165285369186848704 \pi^{20} E^{5} \zeta^{7} - 209111815643235896438892 \pi^{20} E^{5} \zeta^{6} + 48768005288040615704016 \pi^{20} E^{5} \zeta^{5} + 17341593874012083829248 \pi^{20} E^{4} \zeta^{12} - 156280656474127760652432 \pi^{20} E^{4} \zeta^{11} + 557816154669857756357910 \pi^{20} E^{4} \zeta^{10} - 1008872015713638082229088 \pi^{20} E^{4} \zeta^{9} + 973978927745782971033990 \pi^{20} E^{4} \zeta^{8} - 475003729536855721140240 \pi^{20} E^{4} \zeta^{7} + 91161459416392464329982 \pi^{20} E^{4} \zeta^{6} - 13885063563974940149760 \pi^{20} E^{3} \zeta^{14} + 154094563756743457119840 \pi^{20} E^{3} \zeta^{13} - 695055161992322207568888 \pi^{20} E^{3} \zeta^{12} + 1651975038023874643222272 \pi^{20} E^{3} \zeta^{11} - 2232743237998747716714696 \pi^{20} E^{3} \zeta^{10} + 1713324600195669038998944 \pi^{20} E^{3} \zeta^{9} - 689476982189534614017720 \pi^{20} E^{3} \zeta^{8} + 111829177063132518721824 \pi^{20} E^{3} \zeta^{7} + 6559141812016631097600 \pi^{20} E^{2} \zeta^{16} - 88380920539134260518752 \pi^{20} E^{2} \zeta^{15} + 492304457463423448229964 \pi^{20} E^{2} \zeta^{14} - 1482579945734741969553504 \pi^{20} E^{2} \zeta^{13} + 2640341134153311848739198 \pi^{20} E^{2} \zeta^{12} - 2844500828784789146700960 \pi^{20} E^{2} \zeta^{11} + 1806483953436729851431332 \pi^{20} E^{2} \zeta^{10} - 616305325497818891672736 \pi^{20} E^{2} \zeta^{9} + 86051561311807272676008 \pi^{20} E^{2} \zeta^{8} - 1622617538225940767232 \pi^{20} E \zeta^{18} + 26429345723771929575576 \pi^{20} E \zeta^{17} - 179495979078672022330728 \pi^{20} E \zeta^{16} + 669824109006490972281024 \pi^{20} E \zeta^{15} - 1516207634832747242421900 \pi^{20} E \zeta^{14} + 2159070049134669513885840 \pi^{20} E \zeta^{13} - 1931381008042898828431512 \pi^{20} E \zeta^{12} + 1043565788692727568429408 \pi^{20} E \zeta^{11} - 307654114196013113920176 \pi^{20} E \zeta^{10} + 37449759427004586101760 \pi^{20} E \zeta^{9} + 154569192917398633728 \pi^{20} \zeta^{20} - 3078996320919559177080 \pi^{20} \zeta^{19} + 25459902569748940297137 \pi^{20} \zeta^{18} - 116397561144134309021856 \pi^{20} \zeta^{17} + 327708348932329624482282 \pi^{20} \zeta^{16} - 595141357004877389066064 \pi^{20} \zeta^{15} + 706110427244020130742798 \pi^{20} \zeta^{14} - 539412270728887971758304 \pi^{20} \zeta^{13} + 252923959993831800524136 \pi^{20} \zeta^{12} - 65317268594272534349184 \pi^{20} \zeta^{11} + 6986957881069474837272 \pi^{20} \zeta^{10}}{35184372088832 \zeta^{100}}\]</div>
-</div>
-</details>
 </div>
 <section id="numerische-losung">
 <h3>Numerische Lösung<a class="headerlink" href="#numerische-losung" title="Permalink to this heading">#</a></h3>
@@ -1872,11 +1768,11 @@ Relative Abweichung = 0.004189 %
       </div>
     </a>
     <a class="right-next"
-       href="molekuelorbitale.html"
+       href="failure_hartree.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Ausblick: Molekülorbitale</p>
+        <p class="prev-next-title">Das Versagen der Hartree-Methode und der Weg zum Pauli-Prinzip</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1912,8 +1808,12 @@ Relative Abweichung = 0.004189 %
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transformation-des-volumenelements">Transformation des Volumenelements</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hylleraas-methode-kinetische-energie">Hylleraas-Methode: Kinetische Energie</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sympy-berechnung-des-gradientenquadrats">SymPy-Berechnung des Gradientenquadrats</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hylleraas-methode-kinetische-matrixelemente">Hylleraas-Methode: Kinetische Matrixelemente</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kettenregel-in-den-abstandskoordinaten">Kettenregel in den Abstandskoordinaten</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#skalarprodukte-und-gemischte-ableitungen">Skalarprodukte und gemischte Ableitungen</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transformation-in-die-hylleraas-koordinaten">Transformation in die Hylleraas-Koordinaten</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#matrixelemente-und-diagonalfall">Matrixelemente und Diagonalfall</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uberprufung-der-herleitung-mit-sympy">Überprüfung der Herleitung mit SymPy</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#berechnung-der-energie-mit-einer-hylleraas-funktion">Berechnung der Energie mit einer Hylleraas-Funktion</a></li>

@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
@@ -227,12 +227,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../hookes_atom.html">Das Hooke-Atom: ein exakt lösbares Zweielektronenproblem</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../helium_atom.html">Das Helium-Atom</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../correlation_hylleraas.html">Elektronenkorrelation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../failure_hartree.html">Das Versagen der Hartree-Methode und der Weg zum Pauli-Prinzip</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../molekuelorbitale.html">Ausblick: Molekülorbitale</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hartree_equation.html">Optimales Hartree-Produkt und Hartree-Gleichung</a></li>
 
 
 <li class="toctree-l1"><a class="reference internal" href="../first_qc_code.html">Erstes Quantenchemieprogramm</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../failure_hartree.html">Das Versagen der Hartree-Methode: Der Fall des Lithiumatoms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../spin.html">Spin: Einführung</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../bras_kets_etc.html">Spin: Formalismus</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../spin_and_rotations.html">Spin &amp; Rotationen</a></li>
@@ -558,6 +558,17 @@
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">T</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle Dr_{1} \left(\frac{x_{0} \left(\frac{Dr_{1} x_{0}}{r_{1}} + \frac{Dr_{12} \left(x_{0} - x_{3}\right)}{r_{12}}\right)}{r_{1}} + \frac{x_{1} \left(\frac{Dr_{1} x_{1}}{r_{1}} + \frac{Dr_{12} \left(x_{1} - x_{4}\right)}{r_{12}}\right)}{r_{1}} + \frac{x_{2} \left(\frac{Dr_{1} x_{2}}{r_{1}} + \frac{Dr_{12} \left(x_{2} - x_{5}\right)}{r_{12}}\right)}{r_{1}}\right) + Dr_{12} \left(\frac{\left(- x_{0} + x_{3}\right) \left(\frac{Dr_{12} \left(- x_{0} + x_{3}\right)}{r_{12}} + \frac{Dr_{2} x_{3}}{r_{2}}\right)}{r_{12}} + \frac{\left(x_{0} - x_{3}\right) \left(\frac{Dr_{1} x_{0}}{r_{1}} + \frac{Dr_{12} \left(x_{0} - x_{3}\right)}{r_{12}}\right)}{r_{12}} + \frac{\left(- x_{1} + x_{4}\right) \left(\frac{Dr_{12} \left(- x_{1} + x_{4}\right)}{r_{12}} + \frac{Dr_{2} x_{4}}{r_{2}}\right)}{r_{12}} + \frac{\left(x_{1} - x_{4}\right) \left(\frac{Dr_{1} x_{1}}{r_{1}} + \frac{Dr_{12} \left(x_{1} - x_{4}\right)}{r_{12}}\right)}{r_{12}} + \frac{\left(- x_{2} + x_{5}\right) \left(\frac{Dr_{12} \left(- x_{2} + x_{5}\right)}{r_{12}} + \frac{Dr_{2} x_{5}}{r_{2}}\right)}{r_{12}} + \frac{\left(x_{2} - x_{5}\right) \left(\frac{Dr_{1} x_{2}}{r_{1}} + \frac{Dr_{12} \left(x_{2} - x_{5}\right)}{r_{12}}\right)}{r_{12}}\right) + Dr_{2} \left(\frac{x_{3} \left(\frac{Dr_{12} \left(- x_{0} + x_{3}\right)}{r_{12}} + \frac{Dr_{2} x_{3}}{r_{2}}\right)}{r_{2}} + \frac{x_{4} \left(\frac{Dr_{12} \left(- x_{1} + x_{4}\right)}{r_{12}} + \frac{Dr_{2} x_{4}}{r_{2}}\right)}{r_{2}} + \frac{x_{5} \left(\frac{Dr_{12} \left(- x_{2} + x_{5}\right)}{r_{12}} + \frac{Dr_{2} x_{5}}{r_{2}}\right)}{r_{2}}\right)\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">terms</span> <span class="o">=</span> <span class="p">[</span><span class="n">D_r1</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">D_r2</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">D_r12</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">D_r1</span><span class="o">*</span><span class="n">D_r2</span><span class="p">,</span> <span class="n">D_r1</span><span class="o">*</span><span class="n">D_r12</span><span class="p">,</span> <span class="n">D_r2</span><span class="o">*</span><span class="n">D_r12</span><span class="p">]</span>
 <span class="n">T</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">collect</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">T</span><span class="p">),</span> <span class="n">terms</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="n">sp</span><span class="o">.</span><span class="n">factor</span><span class="p">)</span>
 
@@ -794,7 +805,7 @@
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dV</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span><span class="n">u</span> <span class="o">*</span> <span class="p">(</span><span class="n">s</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">t</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">T_ij</span><span class="p">(</span><span class="n">psi_i</span><span class="p">,</span> <span class="n">psi_j</span><span class="p">):</span>
     <span class="n">G</span> <span class="o">=</span> <span class="n">grad2</span><span class="p">(</span><span class="n">psi_i</span><span class="p">,</span> <span class="n">psi_j</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="n">G</span> <span class="o">*</span> <span class="n">dV</span><span class="p">,</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="o">-</span><span class="n">u</span><span class="p">,</span><span class="n">u</span><span class="p">),(</span><span class="n">u</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">s</span><span class="p">),(</span><span class="n">s</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">sp</span><span class="o">.</span><span class="n">oo</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="n">G</span> <span class="o">*</span> <span class="n">dV</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="o">-</span><span class="n">u</span><span class="p">,</span><span class="n">u</span><span class="p">),(</span><span class="n">u</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">s</span><span class="p">),(</span><span class="n">s</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">sp</span><span class="o">.</span><span class="n">oo</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -841,6 +852,214 @@
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">E_func</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">lambdify</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="s1">'numpy'</span><span class="p">)</span>
+<span class="n">zeta_range</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">E_vals</span> <span class="o">=</span> <span class="p">[</span><span class="n">E_func</span><span class="p">(</span><span class="n">z</span><span class="p">)</span> <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">zeta_range</span><span class="p">]</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">zeta_range</span><span class="p">,</span> <span class="n">E_vals</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'zeta'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'E'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/9a06a7718761155c8218bef33cf6620e9388b32f1f8973f6a7960001fc37b6ee.png" src="../_images/9a06a7718761155c8218bef33cf6620e9388b32f1f8973f6a7960001fc37b6ee.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">E</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">zeta</span><span class="p">),</span><span class="mi">0</span>
+<span class="n">zeta_opt</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">E</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">zeta</span><span class="p">),</span> <span class="n">zeta</span><span class="p">)</span>
+<span class="n">zeta_opt_val</span> <span class="o">=</span> <span class="p">[</span><span class="n">z</span><span class="o">.</span><span class="n">evalf</span><span class="p">()</span> <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">zeta_opt</span><span class="p">]</span>
+<span class="n">E</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span> <span class="n">zeta_opt_val</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/6c93a0feed0012f9ce81f041f2e55a48e05d764d2a7eb729181f630014b699f9.png" src="../_images/6c93a0feed0012f9ce81f041f2e55a48e05d764d2a7eb729181f630014b699f9.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">psi</span> <span class="o">=</span> <span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">zeta</span><span class="o">*</span><span class="n">s</span><span class="p">),</span> <span class="n">u</span><span class="o">*</span><span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">zeta</span><span class="o">*</span><span class="n">s</span><span class="p">)]</span>
+
+<span class="n">H</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">psi</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">psi</span><span class="p">))</span>
+<span class="n">S</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">psi</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">psi</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">psi_i</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">psi</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">psi_j</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">psi</span><span class="p">):</span>
+        <span class="n">H</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span>
+            <span class="n">T_ij</span><span class="p">(</span><span class="n">psi_i</span><span class="p">,</span> <span class="n">psi_j</span><span class="p">)</span> <span class="o">+</span> <span class="n">V_ij</span><span class="p">(</span><span class="n">psi_i</span><span class="p">,</span> <span class="n">psi_j</span><span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="n">S</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span>
+            <span class="n">sp</span><span class="o">.</span><span class="n">cancel</span><span class="p">(</span><span class="n">psi_i</span> <span class="o">*</span> <span class="n">psi_j</span> <span class="o">*</span> <span class="n">dV</span><span class="p">),</span>
+            <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="o">-</span><span class="n">u</span><span class="p">,</span> <span class="n">u</span><span class="p">),</span>
+            <span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">s</span><span class="p">),</span>
+            <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">oo</span><span class="p">)</span>
+        <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">H</span><span class="p">,</span><span class="n">S</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/0ae84ffdff981e5c962a47b0cb2c14a31cf5506dc6d5c960e4a3834a78dd9788.png" src="../_images/0ae84ffdff981e5c962a47b0cb2c14a31cf5506dc6d5c960e4a3834a78dd9788.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">E</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'E'</span><span class="p">,</span> <span class="n">real</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">detHS</span> <span class="o">=</span> <span class="p">(</span><span class="n">H</span> <span class="o">-</span> <span class="n">E</span><span class="o">*</span><span class="n">S</span><span class="p">)</span><span class="o">.</span><span class="n">det</span><span class="p">()</span><span class="o">.</span><span class="n">simplify</span><span class="p">()</span>
+<span class="n">detHS</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/48543e9fcbf5ea8e820640ee8e461188cf869b2cc4cc124770c22965650f3173.png" src="../_images/48543e9fcbf5ea8e820640ee8e461188cf869b2cc4cc124770c22965650f3173.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sol</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">detHS</span><span class="p">,</span> <span class="n">E</span><span class="p">)</span>
+<span class="n">E0</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">E0</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/62c5a048e702f63712d8b1851c7a5df16e532141e02b57f4f8003043888f4a3a.png" src="../_images/62c5a048e702f63712d8b1851c7a5df16e532141e02b57f4f8003043888f4a3a.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sol</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">E0</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">zeta</span><span class="p">),</span> <span class="n">zeta</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">zeta_opt</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">evalf</span><span class="p">()</span>
+<span class="n">E0_opt</span> <span class="o">=</span> <span class="n">E0</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span> <span class="n">zeta_opt</span><span class="p">)</span><span class="o">.</span><span class="n">evalf</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">E0_opt</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/1adf103e08fe408d2a2e82ed3499d8f80a4aee04ba8f110efae211c09b4c309a.png" src="../_images/1adf103e08fe408d2a2e82ed3499d8f80a4aee04ba8f110efae211c09b4c309a.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">E_exp</span> <span class="o">=</span> <span class="o">-</span><span class="mf">2.90338583</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">((</span><span class="n">E0_opt</span> <span class="o">-</span> <span class="n">E_exp</span><span class="p">)</span><span class="o">/</span><span class="n">E_exp</span><span class="p">)</span><span class="o">*</span><span class="mi">100</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/a929f22676857ec5253fbabac8f80007d3b2cc0a00c321cded11407700146201.png" src="../_images/a929f22676857ec5253fbabac8f80007d3b2cc0a00c321cded11407700146201.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">psi</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">zeta</span><span class="o">*</span><span class="n">s</span><span class="p">)</span>
+<span class="n">basis_functions</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">psi</span><span class="p">,</span> <span class="n">psi</span><span class="o">*</span><span class="n">u</span><span class="p">,</span> <span class="n">psi</span><span class="o">*</span><span class="n">t</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">psi</span><span class="o">*</span><span class="n">s</span><span class="p">,</span> <span class="n">psi</span><span class="o">*</span><span class="n">s</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">psi</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">psi</span><span class="o">*</span><span class="n">u</span><span class="o">*</span><span class="n">s</span><span class="p">,</span> <span class="n">psi</span><span class="o">*</span><span class="n">t</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">u</span><span class="p">,</span> <span class="n">psi</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">3</span><span class="p">,</span> <span class="n">psi</span><span class="o">*</span><span class="n">t</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">2</span><span class="p">])</span>
+<span class="n">basis_functions</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/4f8bcc304f31da8595abaa350102f964b38cba42b973c3868c2046d39bb04bb2.png" src="../_images/4f8bcc304f31da8595abaa350102f964b38cba42b973c3868c2046d39bb04bb2.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">S_ij</span><span class="p">(</span><span class="n">psi_i</span><span class="p">,</span> <span class="n">psi_j</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">cancel</span><span class="p">(</span><span class="n">psi_i</span> <span class="o">*</span> <span class="n">psi_j</span> <span class="o">*</span> <span class="n">dV</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="o">-</span><span class="n">u</span><span class="p">,</span> <span class="n">u</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">s</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">oo</span><span class="p">)</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="n">basis_functions</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">H</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="n">S</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">H</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">T_ij</span><span class="p">(</span><span class="n">basis_functions</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">basis_functions</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="o">+</span> <span class="n">V_ij</span><span class="p">(</span><span class="n">basis_functions</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">basis_functions</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+        <span class="n">S</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">S_ij</span><span class="p">(</span><span class="n">basis_functions</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">basis_functions</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">H</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/762945b51d1896c0f9d6d511544da687e89771bc238b396da2c3d5eea89a6a6f.png" src="../_images/762945b51d1896c0f9d6d511544da687e89771bc238b396da2c3d5eea89a6a6f.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">eigh</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">minimize_scalar</span>
+
+<span class="n">H_fun</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">lambdify</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">(</span><span class="n">H</span><span class="p">),</span> <span class="s1">'numpy'</span><span class="p">)</span>   
+<span class="n">S_fun</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">lambdify</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">(</span><span class="n">S</span><span class="p">),</span> <span class="s1">'numpy'</span><span class="p">)</span>  
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ground_energy</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">H_fun</span><span class="p">(</span><span class="n">z</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">S</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">S_fun</span><span class="p">(</span><span class="n">z</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">w</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">eigh</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">S</span><span class="p">)</span>          
+    <span class="k">return</span> <span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>                 
+<span class="c1"># ζ-Optimierung (Grenzen ggf. anpassen)</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">minimize_scalar</span><span class="p">(</span><span class="n">ground_energy</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'brent'</span><span class="p">,</span> <span class="n">bracket</span><span class="o">=</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">))</span>
+<span class="n">zeta_opt</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">x</span>
+<span class="n">E0_opt</span>   <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">fun</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"zeta_min = </span><span class="si">{</span><span class="n">zeta_opt</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">,  E_0 = </span><span class="si">{</span><span class="n">E0_opt</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2"> Hartree"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>zeta_min = 1.757763,  E_0 = -2.903602728537 Hartree
 </pre></div>
 </div>
 </div>
