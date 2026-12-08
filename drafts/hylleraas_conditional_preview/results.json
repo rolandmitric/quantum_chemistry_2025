@@ -1,0 +1,89 @@
+{
+  "models": [
+    {
+      "n": 1,
+      "label": "Product",
+      "zeta": 1.6875000250300023,
+      "energy": -2.8476562499999996,
+      "c": [
+        1.5296127364617234
+      ]
+    },
+    {
+      "n": 2,
+      "label": "2 functions",
+      "zeta": 1.8496845179608492,
+      "energy": -2.891120716791673,
+      "c": [
+        -1.3901049865697646,
+        -0.5084950209245266
+      ]
+    },
+    {
+      "n": 10,
+      "label": "10 functions",
+      "zeta": 1.7577629397780445,
+      "energy": -2.9036027285370554,
+      "c": [
+        1.3597032910466342,
+        0.47721526591696706,
+        0.21445339243487752,
+        -0.17267678887042895,
+        0.017556293660000586,
+        -0.09346020563653701,
+        0.027616176529983244,
+        -0.04579043824330339,
+        0.0076208814298479475,
+        0.007273060734050565
+      ]
+    }
+  ],
+  "normalization_checks": [
+    {
+      "model": "Product",
+      "R": 0.5,
+      "relative_normalization_change": 4.440892098500626e-16
+    },
+    {
+      "model": "Product",
+      "R": 1.0,
+      "relative_normalization_change": 4.440892098500626e-16
+    },
+    {
+      "model": "Product",
+      "R": 2.0,
+      "relative_normalization_change": 4.440892098500626e-16
+    },
+    {
+      "model": "2 functions",
+      "R": 0.5,
+      "relative_normalization_change": 6.572378916658295e-07
+    },
+    {
+      "model": "2 functions",
+      "R": 1.0,
+      "relative_normalization_change": 3.39099702539869e-07
+    },
+    {
+      "model": "2 functions",
+      "R": 2.0,
+      "relative_normalization_change": 3.316875285541698e-08
+    },
+    {
+      "model": "10 functions",
+      "R": 0.5,
+      "relative_normalization_change": 5.580851560882394e-07
+    },
+    {
+      "model": "10 functions",
+      "R": 1.0,
+      "relative_normalization_change": 3.272232185214108e-07
+    },
+    {
+      "model": "10 functions",
+      "R": 2.0,
+      "relative_normalization_change": 5.104657097021459e-08
+    }
+  ],
+  "note": "3D-normalized conditional densities; planar slices are not renormalized. Product is optimized single-exponential product, not numerical Hartree-Fock."
+}

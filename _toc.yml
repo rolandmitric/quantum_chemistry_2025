@@ -10,10 +10,10 @@ chapters:
   - file: hookes_atom
   - file: helium_atom
   - file: correlation_hylleraas.ipynb
+  - file: failure_hartree.ipynb
   - file: molekuelorbitale.ipynb
   - file: hartree_equation.ipynb
   - file: first_qc_code.ipynb
-  - file: failure_hartree.ipynb
   - file: spin.ipynb
   - file: bras_kets_etc.ipynb
   - file: spin_and_rotations.ipynb
