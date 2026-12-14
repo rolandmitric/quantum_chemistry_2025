@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
@@ -154,10 +154,6 @@
   
 
   
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
 </div>
 
     </header>
@@ -229,7 +225,6 @@
 <li class="toctree-l1"><a class="reference internal" href="failure_hartree.html">Das Versagen der Hartree-Methode und der Weg zum Pauli-Prinzip</a></li>
 <li class="toctree-l1"><a class="reference internal" href="molekuelorbitale.html">Ausblick: Molekülorbitale</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hartree_equation.html">Optimales Hartree-Produkt und Hartree-Gleichung</a></li>
-
 
 <li class="toctree-l1"><a class="reference internal" href="first_qc_code.html">Erstes Quantenchemieprogramm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="spin.html">Spin: Einführung</a></li>
@@ -427,9 +422,7 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <span class="fa-solid fa-list"></span>
-</button>
+
 </div></div>
       
     </div>
@@ -445,14 +438,6 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
-            <div>
-                <h2> Contents </h2>
-            </div>
-            <nav aria-label="Page">
-                <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prof-dr-roland-mitric">Prof. Dr. Roland Mitric</a></li>
-</ul>
-            </nav>
         </div>
     </div>
 </div>
@@ -464,13 +449,25 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="quantenchemie-ws-2026">
 <h1>Quantenchemie — WS 2026<a class="headerlink" href="#quantenchemie-ws-2026" title="Permalink to this heading">#</a></h1>
-<section id="prof-dr-roland-mitric">
-<h2>Prof. Dr. Roland Mitric<a class="headerlink" href="#prof-dr-roland-mitric" title="Permalink to this heading">#</a></h2>
-<p><strong>Lehrstuhl für Theoretische Chemie</strong></p>
-<p><strong>Universität Würzburg</strong></p>
-<p>📧 <a class="reference external" href="mailto:roland&#46;mitric&#37;&#52;&#48;uni-wuerzburg&#46;de">roland<span>&#46;</span>mitric<span>&#64;</span>uni-wuerzburg<span>&#46;</span>de</a></p>
-</section>
-<hr class="docutils" />
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-g-4 sd-g-xs-4 sd-g-sm-4 sd-g-md-4 sd-g-lg-4 docutils">
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-5 sd-col-md-5 sd-col-lg-5 docutils">
+<a class="reference internal image-reference" href="_images/quantenchemie.png"><img alt="Titelbild von Roland Mitrics Quantenchemie. Türkise und goldene Flächen verzweigen sich auf dunkelblauem Grund." class="align-center" src="_images/quantenchemie.png" style="width: 360px;" /></a>
+</div>
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-7 sd-col-md-7 sd-col-lg-7 sd-align-major-center docutils">
+<p><strong>Prof. Dr. Roland Mitric</strong><br />
+Lehrstuhl für Theoretische Chemie<br />
+Universität Würzburg<br />
+<a class="reference external" href="mailto:roland&#46;mitric&#37;&#52;&#48;uni-wuerzburg&#46;de">roland<span>&#46;</span>mitric<span>&#64;</span>uni-wuerzburg<span>&#46;</span>de</a></p>
+<p><strong>Wie entsteht das Titelbild?</strong></p>
+<p>Jeder Punkt steht für ein anderes Startorbital des Heliumatoms. Die Farbe zeigt,
+welche der drei Gesamtenergien wir erhalten, wenn wir die Hartree-Gleichung mit
+dem Newton-Verfahren lösen.</p>
+<p>Warum können fast identische Startorbitale zu ganz unterschiedlichen Energien
+führen? Das untersuchen wir in unserem <a class="reference internal" href="first_qc_code.html"><span class="std std-doc">ersten Quantenchemieprogramm</span></a>.</p>
+</div>
+</div>
+</div>
 <div class="toctree-wrapper compound">
 </div>
 </section>
@@ -520,23 +517,6 @@
             </div>
             
             
-              
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
-
-
-  <div class="sidebar-secondary-item"><div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> Contents
-  </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prof-dr-roland-mitric">Prof. Dr. Roland Mitric</a></li>
-</ul>
-  </nav></div>
-
-</div></div>
               
             
           </div>

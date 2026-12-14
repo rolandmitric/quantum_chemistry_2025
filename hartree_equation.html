@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
@@ -230,7 +230,6 @@
 <li class="toctree-l1"><a class="reference internal" href="failure_hartree.html">Das Versagen der Hartree-Methode und der Weg zum Pauli-Prinzip</a></li>
 <li class="toctree-l1"><a class="reference internal" href="molekuelorbitale.html">Ausblick: Molekülorbitale</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Optimales Hartree-Produkt und Hartree-Gleichung</a></li>
-
 
 <li class="toctree-l1"><a class="reference internal" href="first_qc_code.html">Erstes Quantenchemieprogramm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="spin.html">Spin: Einführung</a></li>
@@ -501,23 +500,19 @@
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Optimales Hartree-Produkt und Hartree-Gleichung</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variation-des-energie-funktionals">Variation des Energie-Funktionals</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variation-der-normierungsbedingung">Variation der Normierungsbedingung</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variation-des-energie-funktionals-unter-der-normierungsbedingung">Variation des Energie-Funktionals unter der Normierungsbedingung</a></li>
 </ul>
 </li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#hartree-gleichung">Hartree-Gleichung</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zur-physikalischen-bedeuting-des-hartree-potentials">Zur physikalischen Bedeuting des Hartree-Potentials</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#das-scf-verfahren">Das SCF-Verfahren</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zur-physikalischen-bedeutung-des-hartree-potentials">Zur physikalischen Bedeutung des Hartree-Potentials</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#losung-der-hartree-gleichung-in-der-gauss-basis">Lösung der Hartree-Gleichung in der Gauss-Basis</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uberlappungsintegrale">Überlappungsintegrale</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#matrixelemente-des-einteilchenoperators">Matrixelemente des Einteilchenoperators</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#elektronelektron-wechselwirkung-in-der-basis">Elektron–Elektron-Wechselwirkung in der Basis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#matrixform-der-hartree-gleichung">Matrixform der Hartree-Gleichung</a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#wobei-t-mu-nu-der-kinetischen-energie-t-mu-nu">wobei <span class="math notranslate nohighlight">\(T_{\mu\nu}\)</span> der kinetischen Energie
-$$
-T_{\mu\nu}</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#elektronelektron-wechselwirkung-in-der-basis">Elektron–Elektron-Wechselwirkung in der Basis</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matrixform-der-hartree-gleichung">Matrixform der Hartree-Gleichung</a></li>
 </ul>
 </li>
 </ul>
@@ -537,7 +532,8 @@ T_{\mu\nu}</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <p>In den vorangegangenen Vorlesungen haben wir das Heliumatom mit Hartree- und
 Hylleraas-Ansätzen untersucht, bei denen die Gesamtwellenfunktion aus einem Produkt
 zweier wasserstoffartiger Orbitale bestand, der durch systematisches Hinzufügen
-<span class="math notranslate nohighlight">\(r_{12}\)</span>-abhängiger Korrelationsterme verbessert werden konnte. Dies motiviert die
+<span class="math notranslate nohighlight">\(r_{12}\)</span>-abhängiger Korrelationsterme verbessert werden konnte.</p>
+<p>Dies motiviert die
 Frage, ob es <em>optimale</em> Orbitale gibt, die im Rahmen des einfachsten Produktansatzes
 die Energie minimieren, und wie man diese Orbitale findet. Wir werden sehen, dass diese
 optimalen Orbitale tatsächlich existieren und als Lösung einer nichtlinearen
@@ -547,65 +543,112 @@ Hartree-Gleichung erscheinen, die <strong>selbstkonsistent</strong> gelöst werd
 \[
 \Psi_H(1,2) = \phi(1)\,\phi(2)\,.
 \]</div>
-<p>Im Folgenden verwenden wir die Kurzschreibweise</p>
+<p>Im Folgenden verwenden wir die Kurzschreibweise für die Integrationsmaße über die Ortskoordinaten der Elektronen:</p>
 <div class="math notranslate nohighlight">
 \[
-d1 \equiv d^3 r_1, \qquad d2 \equiv d^3 r_2,
+d1 \equiv d^3 r_1, \qquad d2 \equiv d^3 r_2.
 \]</div>
-<p>also Integrationsmaße über die Ortskoordinaten der Elektronen.</p>
-<p>Der elektronische Hamiltonoperator ist</p>
+<p>Der elektronische Hamiltonoperator für ein Zwei-Elektronen-System ist</p>
 <div class="math notranslate nohighlight">
 \[
-\hat H = \hat h(1) + \hat h(2) + \frac{1}{r_{12}}\,,
+\hat H = \hat h(1) + \hat h(2) + \frac{1}{r_{12}}.
 \]</div>
-<p>mit</p>
+<p>Im Heliumfall hat der Einteilchen-Hamiltonoperator die Form</p>
 <div class="math notranslate nohighlight">
 \[
 \hat h(i)= -\frac{1}{2}\nabla_i^2 - \frac{Z}{r_i}, \qquad Z=2\,.
 \]</div>
-<p>Der Erwartungswert der Energie ergibt sich, wie wir schon gesehen haben, zu</p>
+<p>Wenn man nun den Erwartungswert der Energie berechnet, ergibt sich für den Hartree-Produkt-Ansatz   <span class="math notranslate nohighlight">\(\Psi_H(1,2) = \phi(1)\phi(2)\)</span>, wie wir schon gesehen haben</p>
 <div class="math notranslate nohighlight">
 \[
 E[\phi]
 = 2\int d1\, \phi^*(1)\,\hat h\,\phi(1)
 + \int d1 \int d2\, |\phi(1)|^2\,\frac{1}{r_{12}}\,|\phi(2)|^2\,.
 \]</div>
-<p>Das Orbital muss normiert sein:</p>
+<p>Damit die Gesamtwellenfunktion normiert ist, muss das Orbital normiert sein:</p>
 <div class="math notranslate nohighlight">
 \[
 \int d1\,|\phi(1)|^2 = 1\,.
 \]</div>
-<hr class="docutils" />
-<section id="variation-des-energie-funktionals">
-<h2>Variation des Energie-Funktionals<a class="headerlink" href="#variation-des-energie-funktionals" title="Permalink to this heading">#</a></h2>
-<p>Unter der Annahme, dass ein optimales Orbital existiert, können wir nun eine Bedingung
-herleiten, die dieses Orbital erfüllen muss, indem wir <em>kleine</em> Variationen um das
-optimum betrachten. Dazu führen wir die folgende Variation durch:</p>
+<section id="variation-des-energie-funktionals-unter-der-normierungsbedingung">
+<h2>Variation des Energie-Funktionals unter der Normierungsbedingung<a class="headerlink" href="#variation-des-energie-funktionals-unter-der-normierungsbedingung" title="Permalink to this heading">#</a></h2>
+<p>Unter der Annahme, dass ein optimales Orbital <span class="math notranslate nohighlight">\(\phi\)</span> existiert, können wir nun eine
+Bedingung herleiten, die dieses Orbital erfüllen muss. Dazu betrachten wir das Testorbital</p>
 <div class="math notranslate nohighlight">
 \[
-\phi \rightarrow \phi + \delta\phi, \qquad 
-\phi^* \rightarrow \phi^* + \delta\phi^* .
+\psi_{s,t}=\phi+s\,\eta+t\,\mu\,.
 \]</div>
+<p>Hierbei sind <span class="math notranslate nohighlight">\(s\)</span> und <span class="math notranslate nohighlight">\(t\)</span> reelle Parameter und <span class="math notranslate nohighlight">\(\eta\)</span> und <span class="math notranslate nohighlight">\(\mu\)</span> zwei
+linear unabhängige Variationsfunktionen. Damit sind die Energie <span class="math notranslate nohighlight">\(E(s,t)=E[\psi_{s,t}]\)</span>
+und das Normierungsintegral <span class="math notranslate nohighlight">\(N(s,t)=\int d1\,|\psi_{s,t}|^2\)</span> nun gewöhnliche Funktionen
+von zwei Variablen geworden.</p>
+<p>Ist <span class="math notranslate nohighlight">\(\phi\)</span> das optimale Orbital, so hat <span class="math notranslate nohighlight">\(E(s,t)\)</span> unter der Nebenbedingung <span class="math notranslate nohighlight">\(N(s,t)=1\)</span>
+bei <span class="math notranslate nohighlight">\(s=t=0\)</span> ein Minimum. An dieser Stelle lauten die <strong>totalen Differentiale</strong> der
+Energie und des Normierungsintegrals</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+dE &amp;= \frac{\partial E}{\partial s}\,ds+\frac{\partial E}{\partial t}\,dt\,,\\
+dN &amp;= \frac{\partial N}{\partial s}\,ds+\frac{\partial N}{\partial t}\,dt\,.
+\end{aligned}
+\end{split}\]</div>
+<p>Für jede infinitesimale Verschiebung längs der Kurve <span class="math notranslate nohighlight">\(N(s,t)=1\)</span> gilt <span class="math notranslate nohighlight">\(dN=0\)</span> und
+am Minimum auch <span class="math notranslate nohighlight">\(dE=0\)</span>. Wie wir bei der <a class="reference internal" href="lagrange_multipliers.html"><span class="std std-doc">Methode der Lagrange-Multiplikatoren</span></a>
+gesehen haben, können wir daher von <span class="math notranslate nohighlight">\(dE\)</span> ein beliebiges Vielfaches von <span class="math notranslate nohighlight">\(dN\)</span> abziehen.
+Wir erhalten</p>
+<div class="math notranslate nohighlight">
+\[
+0=dE-2\varepsilon\,dN
+=\left(\frac{\partial E}{\partial s}-2\varepsilon\frac{\partial N}{\partial s}\right)ds
++\left(\frac{\partial E}{\partial t}-2\varepsilon\frac{\partial N}{\partial t}\right)dt\,.
+\]</div>
+<p>Wir wählen <span class="math notranslate nohighlight">\(\mu\)</span> so, dass</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial N}{\partial t}=\int d1\,\big[\mu^*\phi+\phi^*\mu\big]\ne 0
+\]</div>
+<p>gilt. Damit können wir <span class="math notranslate nohighlight">\(ds\)</span> frei wählen, während <span class="math notranslate nohighlight">\(dt\)</span> durch <span class="math notranslate nohighlight">\(dN=0\)</span> festgelegt ist.
+Wir wählen nun den Lagrange-Multiplikator <span class="math notranslate nohighlight">\(2\varepsilon\)</span> so, dass der
+<strong>Koeffizient von <span class="math notranslate nohighlight">\(dt\)</span></strong> verschwindet. Dazu setzen wir</p>
+<div class="math notranslate nohighlight">
+\[
+2\varepsilon=\frac{\partial E/\partial t}{\partial N/\partial t}\,.
+\]</div>
+<p>Da <span class="math notranslate nohighlight">\(\psi_{0,t}=\phi+t\,\mu\)</span> die Funktion <span class="math notranslate nohighlight">\(\eta\)</span> nicht enthält, erhalten wir bei
+festem <span class="math notranslate nohighlight">\(\mu\)</span> für jede Wahl von <span class="math notranslate nohighlight">\(\eta\)</span> denselben Lagrange-Multiplikator.</p>
+<p>Damit bleibt nur noch eine Bedingung zu erfüllen. Da <span class="math notranslate nohighlight">\(ds\)</span> frei wählbar ist,
+muss der Koeffizient von <span class="math notranslate nohighlight">\(ds\)</span> verschwinden, also</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial E}{\partial s}-2\varepsilon\frac{\partial N}{\partial s}=0\,.
+\]</div>
+<p>Mit dem Lagrange-Funktional <span class="math notranslate nohighlight">\(\mathcal L=E-2\varepsilon(N-1)\)</span> lässt sich diese
+Bedingung für die <strong>erste Variation</strong> in Richtung <span class="math notranslate nohighlight">\(\eta\)</span> in der Form</p>
+<div class="math notranslate nohighlight">
+\[
+\delta\mathcal L
+=\left.\frac{\partial\mathcal L}{\partial s}\right|_{s=t=0}
+=\delta E_1+\delta E_{ee}
+-2\varepsilon\int d1\,\big[\eta^*\,\phi+\phi^*\,\eta\big]=0
+\]</div>
+<p>schreiben.</p>
 <p>Der Einteilchen-Beitrag zur Energie liefert die Variation</p>
 <div class="math notranslate nohighlight">
 \[
 \delta E_1
 = 2\int d1 \left[
-\delta\phi^*(1)\,\hat h\,\phi(1)
-+ \phi^*(1)\,\hat h\,\delta\phi(1)
+\eta^*(1)\,\hat h\,\phi(1)
++ \phi^*(1)\,\hat h\,\eta(1)
 \right].
 \]</div>
-<p>Für den Elektron–Elektron-Term gilt</p>
-<div class="math notranslate nohighlight">
-\[
-E_{ee} = \int d1\int d2\, |\phi(1)|^2\,\frac{1}{r_{12}}\,|\phi(2)|^2\,,
-\]</div>
-<p>und seine Variation liefert</p>
+<p>Für den Elektron–Elektron-Term liefern die Variationen von <span class="math notranslate nohighlight">\(|\phi(1)|^2\)</span> und
+<span class="math notranslate nohighlight">\(|\phi(2)|^2\)</span> nach Vertauschen der Integrationsvariablen denselben Beitrag.
+Damit ergibt sich</p>
 <div class="math notranslate nohighlight">
 \[
 \delta E_{ee}
 = 2\int d1 
-\left[\delta\phi^*(1)\phi(1) + \phi^*(1)\delta\phi(1)\right]
+\left[\eta^*(1)\phi(1) + \phi^*(1)\eta(1)\right]
 \left(
 \int d2\,\frac{|\phi(2)|^2}{r_{12}}
 \right).
@@ -615,279 +658,312 @@ E_{ee} = \int d1\int d2\, |\phi(1)|^2\,\frac{1}{r_{12}}\,|\phi(2)|^2\,,
 \[
 V_H(1)=\int d2\,\frac{|\phi(2)|^2}{r_{12}}\,.
 \]</div>
-<p>Damit lässt sich die Variation der Gesamtenergie in der Form</p>
+<p>Setzen wir beide Beiträge in <span class="math notranslate nohighlight">\(\delta\mathcal L\)</span> ein und berücksichtigen, dass
+der Einteilchen-Hamiltonoperator <span class="math notranslate nohighlight">\(\hat h\)</span> hermitesch ist, so erhalten wir</p>
 <div class="math notranslate nohighlight">
 \[
-\delta E = 2\int d1\,
-\left[
-\delta\phi^* \left(\hat h\phi + V_H\phi \right)
-+ 
-\left(\hat h\phi + V_H\phi \right)^* \delta\phi
-\right]
-\]</div>
-<p>schreiben.</p>
-</section>
-<hr class="docutils" />
-<section id="variation-der-normierungsbedingung">
-<h2>Variation der Normierungsbedingung<a class="headerlink" href="#variation-der-normierungsbedingung" title="Permalink to this heading">#</a></h2>
-<p>Da die Variation des optimalen Orbitals die Normierung nicht zerstören darf, muss gelten:</p>
-<div class="math notranslate nohighlight">
-\[
-\delta\left(\int d1\,|\phi|^2\right)
-= \int d1\,\big[\delta\phi^*\,\phi + \phi^*\,\delta\phi\big].
-\]</div>
-<p>Die Bestimmung des optimalen Orbitals ist äquivalent zur Minimierung der Energie
-mit der Normierung als Nebenbedingung. Wie wir bereits gesehen haben, lassen sich solche
-Probleme mithilfe der Methode der Lagrange-Multiplikatoren lösen. Wir definieren das
-Lagrange-Funktional</p>
-<div class="math notranslate nohighlight">
-\[
-\mathcal{L}[\phi,\phi^*]
-= E[\phi]
-- \varepsilon\left(\int d1\,|\phi|^2 -1\right).
-\]</div>
-<p>Die Variation ergibt</p>
-<div class="math notranslate nohighlight">
-\[
-\delta\mathcal L
-= \delta E
-- \varepsilon \int d1\,\big[\delta\phi^*\,\phi + \phi^*\,\delta\phi\big].
-\]</div>
-<p>Aus der Variation nach <span class="math notranslate nohighlight">\(\delta\phi^*\)</span> folgt</p>
-<div class="math notranslate nohighlight">
-\[
-2(\hat h\phi + V_H\phi) - \varepsilon\phi = 0.
+0=2\int d1\,\left\{
+\eta^*\big[(\hat h+V_H)\phi-\varepsilon\phi\big]
++\big[(\hat h+V_H)\phi-\varepsilon\phi\big]^*\,\eta
+\right\}\,.
 \]</div>
 </section>
 </section>
-<hr class="docutils" />
 <section class="tex2jax_ignore mathjax_ignore" id="hartree-gleichung">
 <h1>Hartree-Gleichung<a class="headerlink" href="#hartree-gleichung" title="Permalink to this heading">#</a></h1>
-<p>Damit erhalten wir die Hartree-Gleichung, die die Form des optimalen Orbitals bestimmt:</p>
+<p>Da wir Real- und Imaginärteil von <span class="math notranslate nohighlight">\(\eta\)</span> unabhängig voneinander wählen können,
+muss der Koeffizient von <span class="math notranslate nohighlight">\(\eta^*\)</span> verschwinden. Damit erhalten wir die
+Hartree-Gleichung, die die Form des optimalen Orbitals bestimmt.</p>
 <div class="math notranslate nohighlight">
 \[
-\require{color}\fcolorbox{red}{#f2d5d3}{
-$(\hat h + V_H)\,\phi = \varepsilon\,\phi$
-}
+(\hat h + V_H)\,\phi = \varepsilon\,\phi
 \]</div>
 <p>In expliziter Form für Helium lautet sie:</p>
 <div class="math notranslate nohighlight">
 \[
-\require{color}
-\fcolorbox{red}{#f2d5d3}{
-$\left(
+\left(
 -\frac{1}{2}\nabla^2
 - \frac{Z}{r}
 + \int d^3r'\,\frac{|\phi(\mathbf r')|^2}{|\mathbf r - \mathbf r'|}
 \right)\phi(\mathbf r)
-= \varepsilon\,\phi(\mathbf r)$.
-}
+= \varepsilon\,\phi(\mathbf r).
 \]</div>
-<p>Diese Gleichung ist nichtlinear, da das Hartree-Potential vom Orbital selbst abhängt.
-Die optimalen Orbitale erhält man daher erst durch eine selbstkonsistente Lösung
-(SCF-Verfahren): man wählt ein Startorbital, berechnet daraus <span class="math notranslate nohighlight">\(V_H\)</span>, löst die Gleichung
-für ein neues Orbital und wiederholt dies bis zur Konvergenz.</p>
-<section id="zur-physikalischen-bedeuting-des-hartree-potentials">
-<h2>Zur physikalischen Bedeuting des Hartree-Potentials<a class="headerlink" href="#zur-physikalischen-bedeuting-des-hartree-potentials" title="Permalink to this heading">#</a></h2>
-<div style="background-color:#f2d5d3; padding:15px; border-left:5px solid red; border-radius:4px;">
+<p>Diese Gleichung ist nichtlinear, da das Hartree-Potential vom zu optimierenden Orbital selbst abhängt!</p>
+<section id="das-scf-verfahren">
+<h2>Das SCF-Verfahren<a class="headerlink" href="#das-scf-verfahren" title="Permalink to this heading">#</a></h2>
+<p>Zur Lösung der Hartree-Gleichung verwenden wir die <strong>Methode des selbstkonsistenten
+Feldes</strong> (SCF, engl. <em>self-consistent field</em>). Es handelt sich dabei um eine
+<strong>Fixpunktiteration</strong>.</p>
+<p>Wir wählen zunächst ein normiertes Startorbital <span class="math notranslate nohighlight">\(\phi^{(0)}\)</span>, z. B. das
+wasserstoffartige <span class="math notranslate nohighlight">\(1s\)</span>-Orbital für <span class="math notranslate nohighlight">\(Z=2\)</span>. Aus dem jeweils vorliegenden Orbital
+<span class="math notranslate nohighlight">\(\phi^{(n)}\)</span> berechnen wir für <span class="math notranslate nohighlight">\(n=0,1,2,\ldots\)</span> das Hartree-Potential</p>
+<div class="math notranslate nohighlight">
+\[
+V_H^{(n)}(1)=\int d2\,\frac{|\phi^{(n)}(2)|^2}{r_{12}}\,.
+\]</div>
+<p>Halten wir dieses Potential fest, so erhalten wir für das neue Orbital
+<span class="math notranslate nohighlight">\(\phi^{(n+1)}\)</span> ein <strong>lineares Eigenwertproblem</strong></p>
+<div class="math notranslate nohighlight">
+\[
+\left(\hat h+V_H^{(n)}\right)\phi^{(n+1)}
+=\varepsilon^{(n+1)}\,\phi^{(n+1)}\,.
+\]</div>
+<p>Für den Grundzustand des Heliumatoms wählen wir die normierte Eigenfunktion zum
+kleinsten Eigenwert. Mit diesem Orbital berechnen wir erneut das Hartree-Potential
+und wiederholen das Verfahren bis zur Konvergenz.</p>
+<div class="math notranslate nohighlight">
+\[
+\phi^{(0)}\;\longrightarrow\; V_H^{(0)}\;\longrightarrow\; \phi^{(1)}
+\;\longrightarrow\; V_H^{(1)}\;\longrightarrow\; \phi^{(2)}\;\longrightarrow\;\cdots
+\]</div>
+<p>Erhalten wir aus dem Hartree-Potential, das ein Orbital selbst erzeugt, wieder
+dasselbe Orbital bis auf einen Phasenfaktor, so haben wir einen <strong>Fixpunkt</strong> erreicht.
+Das Orbital und das Hartree-Potential sind dann <strong>selbstkonsistent</strong>.</p>
+<p>In der Praxis beenden wir die Iteration z. B., sobald der Betrag des Überlapps
+zweier aufeinanderfolgender Orbitale um weniger als eine vorgegebene Toleranz
+<span class="math notranslate nohighlight">\(\delta\)</span> von eins abweicht,</p>
+<div class="math notranslate nohighlight">
+\[
+1-\left|\langle\phi^{(n)}|\phi^{(n+1)}\rangle\right|&lt;\delta\,.
+\]</div>
+<p><strong>Zur Konvergenz des SCF-Verfahrens</strong></p>
+<p>Die Konvergenz des SCF-Verfahrens ist im Allgemeinen nicht garantiert. Wie bei jeder
+Fixpunktiteration kommt es darauf an, wie sich kleine Abweichungen von der
+selbstkonsistenten Lösung bei einem weiteren Iterationsschritt verändern.</p>
+<p>Ist die Abweichung nach jedem Schritt höchstens <span class="math notranslate nohighlight">\(q\)</span>-mal so groß wie zuvor, wobei
+<span class="math notranslate nohighlight">\(0&lt;q&lt;1\)</span> fest ist, so konvergiert das Verfahren. Dabei kann sich das Orbital dem
+Fixpunkt auch oszillierend annähern.</p>
+<p>Es kann jedoch auch vorkommen, dass die Iteration dauerhaft zwischen zwei
+verschiedenen Orbitalen wechselt. In der Quantenchemie wurden daher verschiedene
+Verfahren zur Stabilisierung und Beschleunigung der Konvergenz entwickelt.</p>
+</section>
+<section id="zur-physikalischen-bedeutung-des-hartree-potentials">
+<h2>Zur physikalischen Bedeutung des Hartree-Potentials<a class="headerlink" href="#zur-physikalischen-bedeutung-des-hartree-potentials" title="Permalink to this heading">#</a></h2>
 <p>Das Hartree-Potential beschreibt das gemittelte elektrostatische Feld, das ein Elektron
 durch die räumliche Verteilung der übrigen Elektronen erfährt. Anstelle des vollen,
 korrelierten Zwei-Elektronen-Problems wird jedes Elektron so behandelt, als bewege es
 sich in der kontinuierlichen Ladungswolke mit Dichte <span class="math notranslate nohighlight">\(|\phi(\mathbf r)|^2\)</span>.<br />
 Damit enthält das effektive Potential bereits die Abschirmung des Kerns
 durch die übrigen Elektronen.</p>
-</div></section>
+<p><img alt="Links sind beide Elektronen im Abstand r₁₂ dargestellt. Rechts umgibt die Ladungswolke von Elektron 2 den Heliumkern. Der lange rote Pfeil zeigt von Elektron 1 zum Kern, der kurze blaue in die Gegenrichtung." src="_images/hartree_potential_cartoon.png" /></p>
+<p><em>Abschirmung im Heliumatom. Die Ladungswolke von Elektron 2 stößt Elektron 1 ab
+(blauer Pfeil). Diese Kraft wirkt der Anziehung durch den Kern (roter Pfeil) entgegen.</em></p>
+</section>
 <section id="losung-der-hartree-gleichung-in-der-gauss-basis">
 <h2>Lösung der Hartree-Gleichung in der Gauss-Basis<a class="headerlink" href="#losung-der-hartree-gleichung-in-der-gauss-basis" title="Permalink to this heading">#</a></h2>
-<p>Im nächsten Schritt wollen wir die Hartree-Gleichung nicht mehr direkt im Ortsraum,
-sondern in einer endlichen Basis von Einteilchenfunktionen formulieren. Dies erlaubt
-eine numerische Lösung, die strukturell genau dem Vorgehen in realen quantenchemischen
-Programmen entspricht. Der große Vorteil der gaußschen Basisfunktionen liegt darin,
-dass sämtliche für eine quantenchemische Rechnung benötigten Integrale effizient und
-vollständig analytisch berechnet werden können.</p>
-<p>Als Basis verwenden wir sphärisch symmetrische <span class="math notranslate nohighlight">\(s\)</span>-artige Gaußfunktionen,
-die am Kern zentriert sind. Für Helium genügt aufgrund der
-Symmetrie die Betrachtung nur solcher <span class="math notranslate nohighlight">\(s\)</span>-Funktionen.</p>
-<p>Die Basisfunktionen haben die folgende analytische Form:</p>
+<p>Im nächsten Schritt wollen wir die Hartree-Gleichung in einer endlichen Basis von
+Einteilchenfunktionen formulieren. Der große Vorteil der Gaußfunktionen liegt darin,
+dass wir alle benötigten Integrale analytisch berechnen können. Dies gilt im übrigen
+nicht nur für atomare, sondern auch für molekulare Systeme. Die Gaußfunktionen sind daher besonders praktisch für die Quantenchemie und werden in vielen Programmpaketen verwendet.</p>
+<p>Für den Grundzustand des Heliumatoms verwenden wir kugelsymmetrische <span class="math notranslate nohighlight">\(s\)</span>-Gaußfunktionen,
+die am Kern zentriert sind. Wir wählen die Basisfunktionen <strong>unnormiert</strong>,</p>
 <div class="math notranslate nohighlight">
 \[
-\chi_\mu(\mathbf r)
-=
-N_\mu \exp(-\alpha_\mu r^2), 
-\qquad r = |\mathbf r|,\quad \mu=1,\dots, M,
+\chi_\mu(\mathbf r)=\exp(-\alpha_\mu r^2),\qquad
+r=|\mathbf r|,\quad \alpha_\mu&gt;0,\quad \mu=1,\ldots,M\,.
 \]</div>
-<p>wobei <span class="math notranslate nohighlight">\(\alpha_\mu &gt; 0\)</span> Exponenten und <span class="math notranslate nohighlight">\(N_\mu\)</span> Normierungskonstanten sind. Die Normierungskonstante lautet:</p>
+<p>Das Hartree-Orbital entwickeln wir als Linearkombination dieser Basisfunktionen,</p>
 <div class="math notranslate nohighlight">
 \[
-N_\mu 
-= \left(\frac{2\alpha_\mu}{\pi}\right)^{3/4}.
+\phi(\mathbf r)=\sum_{\nu=1}^M c_\nu\,\chi_\nu(\mathbf r)\,.
 \]</div>
-<p>Das  Hartree-Orbital entwickeln wir als Linearkombination dieser Basisfunktionen:</p>
+<section id="uberlappungsintegrale">
+<h3>Überlappungsintegrale<a class="headerlink" href="#uberlappungsintegrale" title="Permalink to this heading">#</a></h3>
+<p>Aufgrund der Kugelsymmetrie ergibt die Winkelintegration den Faktor <span class="math notranslate nohighlight">\(4\pi\)</span>.
+Für die Überlappung zweier Gaußfunktionen erhalten wir somit</p>
 <div class="math notranslate nohighlight">
 \[
-\phi(\mathbf r)
-=
-\sum_{\nu=1}^M c_\nu\,\chi_\nu(\mathbf r),
+S_{\mu\nu}=4\pi\int_0^\infty dr\,r^2\,e^{-(\alpha_\mu+\alpha_\nu)r^2}\,.
 \]</div>
-<p>wobei die Koeffizienten <span class="math notranslate nohighlight">\(c_\nu\)</span> variationell zu bestimmen sind.</p>
-<p>Die Normierungsbedingung <span class="math notranslate nohighlight">\(\int d^3r\,|\phi(\mathbf r)|^2=1\)</span> wird in der Basis zur
-Bedingung an die Koeffizienten:</p>
-<div class="math notranslate nohighlight">
-\[
-\int d^3r\,\phi^*(\mathbf r)\phi(\mathbf r)
-=
-\sum_{\mu,\nu} c_\mu^* c_\nu \int d^3r\,\chi_\mu(\mathbf r)\chi_\nu(\mathbf r)
-=
-\sum_{\mu,\nu} c_\mu^* S_{\mu\nu} c_\nu
-=1,
-\]</div>
-<p>mit der Überlappungsmatrix</p>
-<div class="math notranslate nohighlight">
-\[
-S_{\mu\nu}
-=
-\int d^3r\,\chi_\mu(\mathbf r)\chi_\nu(\mathbf r).
-\]</div>
+<p>Wir berechnen dieses Integral mit SymPy. Die beiden Basisfunktionen <span class="math notranslate nohighlight">\(\chi_\mu\)</span>
+und <span class="math notranslate nohighlight">\(\chi_\nu\)</span> bezeichnen wir im Programm mit <code class="docutils literal notranslate"><span class="pre">g_mu</span></code> und <code class="docutils literal notranslate"><span class="pre">g_nu</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="n">r</span><span class="p">,</span> <span class="n">alpha_mu</span><span class="p">,</span> <span class="n">alpha_nu</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"r alpha_mu alpha_nu"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">g_mu</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">alpha_mu</span> <span class="o">*</span> <span class="n">r</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">g_nu</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">alpha_nu</span> <span class="o">*</span> <span class="n">r</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="n">S_mu_nu</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">r</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">g_mu</span> <span class="o">*</span> <span class="n">g_nu</span><span class="p">,</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">oo</span><span class="p">))</span>
+<span class="n">S_mu_nu</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">S_mu_nu</span><span class="p">)</span>
+<span class="n">S_mu_nu</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{\pi^{\frac{3}{2}}}{\left(\alpha_{\mu} + \alpha_{\nu}\right)^{\frac{3}{2}}}\]</div>
+</div>
+</div>
+</section>
 <section id="matrixelemente-des-einteilchenoperators">
 <h3>Matrixelemente des Einteilchenoperators<a class="headerlink" href="#matrixelemente-des-einteilchenoperators" title="Permalink to this heading">#</a></h3>
-<p>In der Gaußbasis benötigen wir die Matrixelemente</p>
+<p>Die Matrixelemente <span class="math notranslate nohighlight">\(h_{\mu\nu}=T_{\mu\nu}+V_{\mu\nu}\)</span> setzen sich aus den Beiträgen
+der kinetischen Energie und der Anziehung durch den Kern zusammen.</p>
+<p><strong>Kinetische Energie.</strong> Da <span class="math notranslate nohighlight">\(\chi_\nu\)</span> nur von <span class="math notranslate nohighlight">\(r\)</span> abhängt, benötigen wir lediglich
+den Radialteil des Laplace-Operators. Für eine Gaußfunktion ergibt sich</p>
 <div class="math notranslate nohighlight">
 \[
-h_{\mu\nu}
-=
-\int d^3r\,\chi_\mu(\mathbf r)\,\hat h\,\chi_\nu(\mathbf r)
-=
-T_{\mu\nu} + V_{\mu\nu},
+\nabla^2\chi_\nu(r)
+=\left(\frac{d^2}{dr^2}+\frac{2}{r}\frac{d}{dr}\right)\chi_\nu(r)
+=\left(4\alpha_\nu^2 r^2-6\alpha_\nu\right)\chi_\nu(r)\,.
 \]</div>
-</section>
-</section>
-</section>
-<section class="tex2jax_ignore mathjax_ignore" id="wobei-t-mu-nu-der-kinetischen-energie-t-mu-nu">
-<h1>wobei <span class="math notranslate nohighlight">\(T_{\mu\nu}\)</span> der kinetischen Energie
-$$
-T_{\mu\nu}<a class="headerlink" href="#wobei-t-mu-nu-der-kinetischen-energie-t-mu-nu" title="Permalink to this heading">#</a></h1>
-<p>-\frac{1}{2}
-\int d^3r,\chi_\mu(\mathbf r),\nabla^2 \chi_\nu(\mathbf r),
-$$</p>
-<p>und <span class="math notranslate nohighlight">\(V_{\mu\nu}\)</span> dem Kernpotential-Anteil</p>
+<p>Mit SymPy führen wir die Differentiation und die anschließende Integration
+direkt aus. Wir berechnen</p>
 <div class="math notranslate nohighlight">
 \[
-V_{\mu\nu}
-=
--\int d^3r\,\chi_\mu(\mathbf r)\,\frac{Z}{r}\,\chi_\nu(\mathbf r).
+T_{\mu\nu}=
+4\pi\int_0^\infty dr\,r^2\chi_\mu(r)
+\left[-\frac{1}{2}\nabla^2\chi_\nu(r)\right].
 \]</div>
-<p>entsprechen.</p>
-<p>Aufgrund der Kugelsymmetrie der <span class="math notranslate nohighlight">\(s\)</span>-Gaußfunktionen können alle Integrale auf radiale
-Integrale übergeführt und leicht analtyisch gelöst werden. Für die Überlappung erhält man</p>
-<div class="math notranslate nohighlight">
-\[
-S_{\mu\nu}
-=
-4\pi N_\mu N_\nu
-\int_0^\infty dr\,r^2 e^{-(\alpha_\mu + \alpha_\nu) r^2}
-=
-\left( \frac{2\sqrt{\alpha_\mu \alpha_\nu}}{\alpha_\mu+\alpha_\nu} \right)^{3/2}.
-\]</div>
-<p>Die kinetische Energie lässt sich durch explizites Auswerten des Laplace-Operators
-auf die Gaußfunktion berechnen. Für eine <span class="math notranslate nohighlight">\(s\)</span>-Gaußfunktion gilt</p>
-<div class="math notranslate nohighlight">
-\[
-\nabla^2 e^{-\alpha r^2}
-=
-\left(-6\alpha + 4\alpha^2 r^2\right)e^{-\alpha r^2},
-\]</div>
-<p>woraus man nach Einsetzen und Integration erhält:</p>
-<div class="math notranslate nohighlight">
-\[
-T_{\mu\nu}
-=
-\frac{3\alpha_\mu \alpha_\nu}{\alpha_\mu+\alpha_\nu}\,S_{\mu\nu}.
-\]</div>
-<p>Für das Kernpotential-Integral</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">laplace_g_nu</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">g_nu</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span><span class="o">/</span><span class="n">r</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">g_nu</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+<span class="n">T_mu_nu</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">r</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">g_mu</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="n">laplace_g_nu</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span>
+                       <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">oo</span><span class="p">))</span>
+<span class="n">T_mu_nu</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">T_mu_nu</span><span class="p">)</span>
+<span class="n">T_mu_nu</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{3 \pi^{\frac{3}{2}} \alpha_{\mu} \alpha_{\nu}}{\left(\alpha_{\mu} + \alpha_{\nu}\right)^{\frac{5}{2}}}\]</div>
+</div>
+</div>
+<p><strong>Anziehung durch den Kern.</strong> Durch den Faktor <span class="math notranslate nohighlight">\(1/r\)</span> im Kernpotential kürzt sich
+eine Potenz von <span class="math notranslate nohighlight">\(r\)</span> aus dem Volumenelement. Für die Kernladungszahl <span class="math notranslate nohighlight">\(Z\)</span> ergibt sich</p>
 <div class="math notranslate nohighlight">
 \[
 V_{\mu\nu}
-=
--4\pi Z N_\mu N_\nu
-\int_0^\infty dr\, r\, e^{-(\alpha_\mu + \alpha_\nu) r^2}
+=4\pi\int_0^\infty dr\,r^2\chi_\mu(r)\left(-\frac{Z}{r}\right)\chi_\nu(r)
+=-4\pi Z\int_0^\infty dr\,r\,e^{-(\alpha_\mu+\alpha_\nu)r^2}\,.
 \]</div>
-<p>ergibt die Berechnung des radialen Integrals</p>
-<div class="math notranslate nohighlight">
-\[
-V_{\mu\nu}
-=
--2Z\sqrt{\frac{\alpha_\mu+\alpha_\nu}{\pi}}\,S_{\mu\nu}.
-\]</div>
-<p>Damit sind alle benötigten Einteilchen-Matrixelemente <span class="math notranslate nohighlight">\(h_{\mu\nu}\)</span> in analytischer Form
-bekannt.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Z</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"Z"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">V_mu_nu</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">r</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">g_mu</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="n">Z</span><span class="o">/</span><span class="n">r</span><span class="p">)</span> <span class="o">*</span> <span class="n">g_nu</span><span class="p">,</span>
+                       <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">oo</span><span class="p">))</span>
+<span class="n">V_mu_nu</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">V_mu_nu</span><span class="p">)</span>
+<span class="n">V_mu_nu</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle - \frac{2 \pi Z}{\alpha_{\mu} + \alpha_{\nu}}\]</div>
+</div>
+</div>
+<p>Für Helium setzen wir <span class="math notranslate nohighlight">\(Z=2\)</span> und erhalten <span class="math notranslate nohighlight">\(V_{\mu\nu}=-4\pi/(\alpha_\mu+\alpha_\nu)\)</span>.</p>
+</section>
 <section id="elektronelektron-wechselwirkung-in-der-basis">
-<h2>Elektron–Elektron-Wechselwirkung in der Basis<a class="headerlink" href="#elektronelektron-wechselwirkung-in-der-basis" title="Permalink to this heading">#</a></h2>
-<p>Für Helium und ein einzelnes Orbital <span class="math notranslate nohighlight">\(\phi\)</span> ist das Hartree-Potential gegeben durch</p>
+<h3>Elektron–Elektron-Wechselwirkung in der Basis<a class="headerlink" href="#elektronelektron-wechselwirkung-in-der-basis" title="Permalink to this heading">#</a></h3>
+<p>Setzen wir die Basisentwicklung des Orbitals in das Hartree-Potential ein, so
+erhalten wir für dessen Matrixelemente</p>
 <div class="math notranslate nohighlight">
-\[
-V_H(\mathbf r_1)
-=
-\int d^3r_2\,\frac{|\phi(\mathbf r_2)|^2}{|\mathbf r_1 - \mathbf r_2|}.
-\]</div>
-<p>Setzen wir die Basisentwicklung</p>
-<div class="math notranslate nohighlight">
-\[
-\phi(\mathbf r)
-=
-\sum_{\gamma} c_\gamma \chi_\gamma(\mathbf r)
-\]</div>
-<p>ein, so folgt für die Elektronendichte des Elektrons 2</p>
-<div class="math notranslate nohighlight">
-\[
-|\phi(\mathbf r_2)|^2
-=
-\sum_{\gamma,\delta} c_\gamma c_\delta^*\,\chi_\gamma(\mathbf r_2)\chi_\delta(\mathbf r_2).
-\]</div>
-<p>Damit können wir die Matrixelemente des Hartree-Potentials in der Basis berechnen. Diese  sind gegeben durch:</p>
-<div class="math notranslate nohighlight">
-\[
+\[\begin{split}
+\begin{aligned}
 J_{\mu\nu}
-=
-\int d^3r_1\,\chi_\mu(\mathbf r_1)
-\left[
-\int d^3r_2\,\frac{|\phi(\mathbf r_2)|^2}{|\mathbf r_1-\mathbf r_2|}
-\right]
-\chi_\nu(\mathbf r_1).
+&amp;=\int d^3r_1\,\chi_\mu(\mathbf r_1)\chi_\nu(\mathbf r_1)
+\int d^3r_2\,\frac{|\phi(\mathbf r_2)|^2}{r_{12}}\\
+&amp;=\sum_{\gamma,\delta}(\mu\nu|\gamma\delta)\,c_\gamma c_\delta^*\,.
+\end{aligned}
+\end{split}\]</div>
+<p>Die <strong>Zwei-Elektronen-Integrale</strong> enthalten jeweils zwei Basisfunktionen für
+jedes Elektron. Die Produkte der Gaußfunktionen am selben Zentrum sind wiederum
+Gaußfunktionen. Mit</p>
+<div class="math notranslate nohighlight">
+\[
+p=\alpha_\mu+\alpha_\nu,\qquad q=\alpha_\gamma+\alpha_\delta
 \]</div>
-<p>Einsetzen der oben definiereten Elektronendichte führt auf die <strong>Zwei-Elektronen-Integrale</strong> der Form:</p>
+<p>folgt daher</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+(\mu\nu|\gamma\delta)
+&amp;=\int d^3r_1\int d^3r_2\,
+\frac{\chi_\mu(\mathbf r_1)\chi_\nu(\mathbf r_1)
+      \chi_\gamma(\mathbf r_2)\chi_\delta(\mathbf r_2)}{r_{12}}\\
+&amp;=\int d^3r_1\int d^3r_2\,\frac{e^{-p r_1^2-q r_2^2}}{r_{12}}\,.
+\end{aligned}
+\end{split}\]</div>
+<p>Wie bei der Berechnung des Coulomb-Integrals für das <a class="reference internal" href="helium_atom.html"><span class="std std-doc">Heliumatom</span></a>
+verwenden wir die Abstandskoordinaten <span class="math notranslate nohighlight">\(r_1\)</span>, <span class="math notranslate nohighlight">\(r_2\)</span> und <span class="math notranslate nohighlight">\(r_{12}\)</span>. Der Faktor <span class="math notranslate nohighlight">\(r_{12}\)</span>
+im Volumenelement <span class="math notranslate nohighlight">\(8\pi^2 r_1r_2r_{12}\,dr_1\,dr_2\,dr_{12}\)</span> kürzt sich mit dem
+Nenner des Coulomb-Terms. Es bleibt</p>
 <div class="math notranslate nohighlight">
 \[
 (\mu\nu|\gamma\delta)
-=
-\int d^3r_1\int d^3r_2\,
-\chi_\mu(\mathbf r_1)\chi_\nu(\mathbf r_1)
-\frac{1}{|\mathbf r_1-\mathbf r_2|}
-\chi_\gamma(\mathbf r_2)\chi_\delta(\mathbf r_2),
+=8\pi^2\int_0^\infty dr_1\int_0^\infty dr_2\,
+r_1r_2\,e^{-p r_1^2-q r_2^2}
+\int_{|r_1-r_2|}^{r_1+r_2}dr_{12}\,.
 \]</div>
-<p>so dass wir für die Matrixelemente des Hartree-Potentials den folgenden Ausdruck erhalten:</p>
-<div class="math notranslate nohighlight">
-\[
-J_{\mu\nu}
-=
-\sum_{\gamma,\delta}
-(\mu\nu|\gamma\delta)\,c_\gamma c_\delta^*.
-\]</div>
-<p>Für <span class="math notranslate nohighlight">\(s\)</span>-Typ-Gaußfunktionen am selben Zentrum mit Exponenten <span class="math notranslate nohighlight">\(\alpha_\mu,\alpha_\nu,
-\alpha_\gamma,\alpha_\delta\)</span> lassen sich die Integrale <span class="math notranslate nohighlight">\((\mu\nu|\gamma\delta)\)</span> ebenfalls
-analytisch berechnen. Verwendet man unnormierte Gaußfunktionen der Form
-<span class="math notranslate nohighlight">\(\exp(-\alpha r^2)\)</span>, so erhält man für gleiche Zentren den analytischen Ausdruck</p>
+<p>Wegen des Betrags in der unteren Integrationsgrenze teilen wir die Integration
+über <span class="math notranslate nohighlight">\(r_2\)</span> bei festem <span class="math notranslate nohighlight">\(r_1\)</span> in zwei Bereiche auf. Für <span class="math notranslate nohighlight">\(0\le r_2\le r_1\)</span> ist
+<span class="math notranslate nohighlight">\(|r_1-r_2|=r_1-r_2\)</span> (Bereich A), für <span class="math notranslate nohighlight">\(r_2\ge r_1\)</span> ist
+<span class="math notranslate nohighlight">\(|r_1-r_2|=r_2-r_1\)</span> (Bereich B). In beiden Bereichen integrieren wir zuerst
+über <span class="math notranslate nohighlight">\(r_{12}\)</span>, dann über <span class="math notranslate nohighlight">\(r_2\)</span> und zuletzt über <span class="math notranslate nohighlight">\(r_1\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="kn">import</span> <span class="n">oo</span>
+
+<span class="n">r1</span><span class="p">,</span> <span class="n">r2</span><span class="p">,</span> <span class="n">r12</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"r1 r2 r12"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">alpha</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">gamma</span><span class="p">,</span> <span class="n">delta</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"alpha beta gamma delta"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"p q"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">psi1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">p</span><span class="o">*</span><span class="n">r1</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">psi2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">q</span><span class="o">*</span><span class="n">r2</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="n">integrand</span> <span class="o">=</span> <span class="n">r1</span> <span class="o">*</span> <span class="n">r2</span> <span class="o">*</span> <span class="n">psi1</span> <span class="o">*</span> <span class="n">psi2</span>
+
+<span class="c1"># Bereich A: 0 &lt; r2 &lt; r1</span>
+<span class="n">I1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="n">integrand</span><span class="p">,</span> <span class="p">(</span><span class="n">r12</span><span class="p">,</span> <span class="n">r1</span> <span class="o">-</span> <span class="n">r2</span><span class="p">,</span> <span class="n">r1</span> <span class="o">+</span> <span class="n">r2</span><span class="p">),</span>
+                  <span class="p">(</span><span class="n">r2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">r1</span><span class="p">),</span>
+                  <span class="p">(</span><span class="n">r1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">oo</span><span class="p">))</span>
+
+<span class="c1"># Bereich B: r1 &lt; r2 &lt; ∞</span>
+<span class="n">I2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="n">integrand</span><span class="p">,</span> <span class="p">(</span><span class="n">r12</span><span class="p">,</span> <span class="n">r2</span> <span class="o">-</span> <span class="n">r1</span><span class="p">,</span> <span class="n">r1</span> <span class="o">+</span> <span class="n">r2</span><span class="p">),</span>
+                  <span class="p">(</span><span class="n">r2</span><span class="p">,</span> <span class="n">r1</span><span class="p">,</span> <span class="n">oo</span><span class="p">),</span>
+                  <span class="p">(</span><span class="n">r1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">oo</span><span class="p">))</span>
+
+<span class="n">I1</span><span class="p">,</span> <span class="n">I2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">I1</span><span class="p">),</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">I2</span><span class="p">)</span>
+<span class="n">sp</span><span class="o">.</span><span class="n">Tuple</span><span class="p">(</span><span class="n">I1</span><span class="p">,</span> <span class="n">I2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \left( \frac{\sqrt{\pi}}{4 p \left(p + q\right)^{\frac{3}{2}}}, \  \frac{\sqrt{\pi}}{4 q \left(p + q\right)^{\frac{3}{2}}}\right)\]</div>
+</div>
+</div>
+<p>Die beiden Beiträge <span class="math notranslate nohighlight">\(I_1\)</span> und <span class="math notranslate nohighlight">\(I_2\)</span> sind nur für <span class="math notranslate nohighlight">\(p=q\)</span> gleich. Wir addieren sie
+und berücksichtigen den Faktor <span class="math notranslate nohighlight">\(8\pi^2\)</span> aus der Winkelintegration. Im Programm
+stehen <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code>, <code class="docutils literal notranslate"><span class="pre">gamma</span></code> und <code class="docutils literal notranslate"><span class="pre">delta</span></code> für die vier Exponenten
+<span class="math notranslate nohighlight">\(\alpha_\mu\)</span>, <span class="math notranslate nohighlight">\(\alpha_\nu\)</span>, <span class="math notranslate nohighlight">\(\alpha_\gamma\)</span> und <span class="math notranslate nohighlight">\(\alpha_\delta\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">G_pq</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">factor</span><span class="p">(</span><span class="mi">8</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">I1</span> <span class="o">+</span> <span class="n">I2</span><span class="p">))</span>
+<span class="n">G_abcd</span> <span class="o">=</span> <span class="n">G_pq</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">p</span><span class="p">:</span> <span class="n">alpha</span> <span class="o">+</span> <span class="n">beta</span><span class="p">,</span> <span class="n">q</span><span class="p">:</span> <span class="n">gamma</span> <span class="o">+</span> <span class="n">delta</span><span class="p">})</span>
+<span class="n">G_pq</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{2 \pi^{\frac{5}{2}}}{p q \sqrt{p + q}}\]</div>
+</div>
+</div>
+<p>Setzen wir die Exponenten wieder ein, so erhalten wir für die unnormierten
+<span class="math notranslate nohighlight">\(s\)</span>-Gaußfunktionen am selben Zentrum</p>
 <div class="math notranslate nohighlight">
 \[
 (\mu\nu|\gamma\delta)
-=
-\frac{2\pi^{5/2}}{(\alpha_\mu+\alpha_\nu)(\alpha_\gamma+\alpha_\delta)
-\sqrt{\alpha_\mu+\alpha_\nu+\alpha_\gamma+\alpha_\delta}},
+=\frac{2\pi^{5/2}}{(\alpha_\mu+\alpha_\nu)(\alpha_\gamma+\alpha_\delta)
+\sqrt{\alpha_\mu+\alpha_\nu+\alpha_\gamma+\alpha_\delta}}\,.
 \]</div>
-<p>die durch Multiplikation mit den entsprechenden Normierungskonstanten <span class="math notranslate nohighlight">\(N_\mu,\dots,N_\delta\)</span>
-auch auf die normierten Funktionen erweitert werden kann.</p>
 </section>
 <section id="matrixform-der-hartree-gleichung">
-<h2>Matrixform der Hartree-Gleichung<a class="headerlink" href="#matrixform-der-hartree-gleichung" title="Permalink to this heading">#</a></h2>
+<h3>Matrixform der Hartree-Gleichung<a class="headerlink" href="#matrixform-der-hartree-gleichung" title="Permalink to this heading">#</a></h3>
 <p>Die Hartree-Gleichung  lautet</p>
 <div class="math notranslate nohighlight">
 \[
@@ -970,6 +1046,7 @@ Hartree-Gleichung zeigt sich nun als Nichtlinearität dieses Eigenwertproblems:
 <span class="math notranslate nohighlight">\(\mathbf F\)</span> hängt selbst von der gesuchten Eigenlösung <span class="math notranslate nohighlight">\(\mathbf c\)</span> ab! Die Lösung der Hartree-Gleichung erfolgt numerisch mit der Methode des selbstkonsistentes Feldes (SCF für <em>self consistent field</em>).</p>
 </section>
 </section>
+</section>
 
     <script type="text/x-thebe-config">
     {
@@ -980,16 +1057,16 @@ Hartree-Gleichung zeigt sich nun als Nichtlinearität dieses Eigenwertproblems:
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "python"
+            mode: "theochem2026-3.14"
         },
         kernelOptions: {
-            name: "python3",
+            name: "theochem2026-3.14",
             path: "./."
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'python3'</script>
+    <script>kernelName = 'theochem2026-3.14'</script>
 
                 </article>
               
@@ -1038,23 +1115,19 @@ Hartree-Gleichung zeigt sich nun als Nichtlinearität dieses Eigenwertproblems:
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Optimales Hartree-Produkt und Hartree-Gleichung</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variation-des-energie-funktionals">Variation des Energie-Funktionals</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variation-der-normierungsbedingung">Variation der Normierungsbedingung</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variation-des-energie-funktionals-unter-der-normierungsbedingung">Variation des Energie-Funktionals unter der Normierungsbedingung</a></li>
 </ul>
 </li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#hartree-gleichung">Hartree-Gleichung</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zur-physikalischen-bedeuting-des-hartree-potentials">Zur physikalischen Bedeuting des Hartree-Potentials</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#das-scf-verfahren">Das SCF-Verfahren</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zur-physikalischen-bedeutung-des-hartree-potentials">Zur physikalischen Bedeutung des Hartree-Potentials</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#losung-der-hartree-gleichung-in-der-gauss-basis">Lösung der Hartree-Gleichung in der Gauss-Basis</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uberlappungsintegrale">Überlappungsintegrale</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#matrixelemente-des-einteilchenoperators">Matrixelemente des Einteilchenoperators</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#elektronelektron-wechselwirkung-in-der-basis">Elektron–Elektron-Wechselwirkung in der Basis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#matrixform-der-hartree-gleichung">Matrixform der Hartree-Gleichung</a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#wobei-t-mu-nu-der-kinetischen-energie-t-mu-nu">wobei <span class="math notranslate nohighlight">\(T_{\mu\nu}\)</span> der kinetischen Energie
-$$
-T_{\mu\nu}</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#elektronelektron-wechselwirkung-in-der-basis">Elektron–Elektron-Wechselwirkung in der Basis</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matrixform-der-hartree-gleichung">Matrixform der Hartree-Gleichung</a></li>
 </ul>
 </li>
 </ul>

@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
@@ -230,7 +230,6 @@
 <li class="toctree-l1"><a class="reference internal" href="failure_hartree.html">Das Versagen der Hartree-Methode und der Weg zum Pauli-Prinzip</a></li>
 <li class="toctree-l1"><a class="reference internal" href="molekuelorbitale.html">Ausblick: Molekülorbitale</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hartree_equation.html">Optimales Hartree-Produkt und Hartree-Gleichung</a></li>
-
 
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Erstes Quantenchemieprogramm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="spin.html">Spin: Einführung</a></li>
@@ -500,8 +499,11 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hartreesche-scf-methode-fur-helium">Hartreesche SCF-Methode für Helium</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#erganzung-losung-der-gauss-integrale-mit-sympy">Ergänzung: Lösung der Gauss-Integrale mit Sympy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hartreesche-scf-methode-fur-helium">Hartreesche SCF-Methode für Helium</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#das-scf-verfahren">Das SCF-Verfahren</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wie-wichtig-ist-die-startdichte">Wie wichtig ist die Startdichte?</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -517,177 +519,429 @@
 <h1>Erstes Quantenchemieprogramm<a class="headerlink" href="#erstes-quantenchemieprogramm" title="Permalink to this heading">#</a></h1>
 <section id="hartreesche-scf-methode-fur-helium">
 <h2>Hartreesche SCF-Methode für Helium<a class="headerlink" href="#hartreesche-scf-methode-fur-helium" title="Permalink to this heading">#</a></h2>
-<p>Für das Heliumatom im Hartree-Modell gibt es genau ein besetztes räumliches Orbital
-<span class="math notranslate nohighlight">\(\phi\)</span>, das von zwei Elektronen besetzt wird. Praktisch löst man das nichtlineare Eigenwertproblem, indem man mit einem Startvektor <span class="math notranslate nohighlight">\(\mathbf c^{(0)}\)</span> beginnt, daraus eine Hartree-Matrix <span class="math notranslate nohighlight">\(\mathbf F[\mathbf c^{(0)}]\)</span> konstruiert, das verallgemeinerte Eigenwertproblem löst, den Eigenvektor mit niedrigstem Eigenwert als neues <span class="math notranslate nohighlight">\(\mathbf c^{(1)}\)</span> verwendet und diesen selbstkonsistenten Zyklus fortsetzt, bis sich <span class="math notranslate nohighlight">\(\mathbf c\)</span> (und damit <span class="math notranslate nohighlight">\(\phi\)</span> und <span class="math notranslate nohighlight">\(V_H\)</span>) nicht mehr ändert. Wir schreiben nun unser allererstes Quantenchemie-Programm zur Lösung der Hartree-Gleichung für Helium.</p>
+<p>Im Hartree-Modell für den Grundzustand des Heliumatoms besetzen beide Elektronen
+dasselbe räumliche Orbital <span class="math notranslate nohighlight">\(\phi\)</span>. Wir schreiben nun unser erstes Quantenchemieprogramm
+zur Lösung der Hartree-Gleichung für Helium.</p>
+<p>Wie im <a class="reference internal" href="hartree_equation.html"><span class="std std-doc">vorangegangenen Kapitel</span></a> verwenden wir
+<strong>unnormierte</strong> Gaußfunktionen <span class="math notranslate nohighlight">\(\chi_\mu(\mathbf r)=\exp(-\alpha_\mu r^2)\)</span>
+am selben Zentrum. Wir berechnen zunächst die Überlappungsintegrale, die
+Matrixelemente der kinetischen Energie und des Kernpotentials sowie die
+Zwei-Elektronen-Integrale. Für Helium ist <span class="math notranslate nohighlight">\(Z=2\)</span>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">eigh</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">Ng</span><span class="p">(</span><span class="n">a</span><span class="p">):</span> 
-    <span class="k">return</span> <span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">a</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span><span class="o">**</span><span class="mf">0.75</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">Sij</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">))</span><span class="o">**</span><span class="mf">1.5</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">Sij</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">Ng</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">*</span><span class="n">Ng</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="p">(</span><span class="n">a</span><span class="o">+</span><span class="n">b</span><span class="p">))</span><span class="o">**</span><span class="mf">1.5</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">Tij</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span> <span class="o">/</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">*</span> <span class="n">Sij</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">Tij</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">Ng</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">*</span><span class="n">Ng</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">*</span><span class="mi">3</span><span class="o">*</span><span class="n">a</span><span class="o">*</span><span class="n">b</span><span class="o">/</span><span class="p">(</span><span class="n">a</span><span class="o">+</span><span class="n">b</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="p">(</span><span class="n">a</span><span class="o">+</span><span class="n">b</span><span class="p">))</span><span class="o">**</span><span class="mf">1.5</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">Vij</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">Z</span><span class="o">=</span><span class="mf">2.0</span><span class="p">):</span>
+    <span class="k">return</span> <span class="o">-</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">Z</span> <span class="o">/</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">Vij</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">,</span> <span class="n">Z</span><span class="o">=</span><span class="mf">2.0</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">Ng</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">*</span><span class="n">Ng</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="o">*</span><span class="n">Z</span><span class="p">)</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="p">(</span><span class="n">a</span><span class="o">+</span><span class="n">b</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">Gijkl</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
+    <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="o">+</span> <span class="n">d</span>
+    <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mf">2.5</span> <span class="o">/</span> <span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">q</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">p</span> <span class="o">+</span> <span class="n">q</span><span class="p">))</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">Gijkl</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">d</span><span class="p">):</span>
-    <span class="n">A</span> <span class="o">=</span> <span class="n">a</span><span class="o">+</span><span class="n">b</span>
-    <span class="n">B</span> <span class="o">=</span> <span class="n">c</span><span class="o">+</span><span class="n">d</span>
-    <span class="k">return</span> <span class="n">Ng</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">*</span><span class="n">Ng</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">*</span><span class="n">Ng</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">*</span><span class="n">Ng</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mf">2.5</span><span class="o">/</span><span class="p">(</span><span class="n">A</span><span class="o">*</span><span class="n">B</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">A</span><span class="o">+</span><span class="n">B</span><span class="p">))</span>
-
-<span class="n">exps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.05</span><span class="o">*</span><span class="p">(</span><span class="mf">4.</span><span class="o">**</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">15</span><span class="p">)])</span>
+<span class="n">exps</span> <span class="o">=</span> <span class="mf">0.05</span> <span class="o">*</span> <span class="mf">4.0</span><span class="o">**</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
 <span class="n">ndim</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">exps</span><span class="p">)</span>
 
-<span class="c1"># Calculate one-electron integrals</span>
-<span class="n">A</span><span class="p">,</span><span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">exps</span><span class="p">,</span><span class="n">exps</span><span class="p">,</span><span class="n">indexing</span><span class="o">=</span><span class="s1">'ij'</span><span class="p">)</span>
-<span class="n">S</span> <span class="o">=</span> <span class="n">Sij</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="n">B</span><span class="p">)</span>
-<span class="n">T</span> <span class="o">=</span> <span class="n">Tij</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="n">B</span><span class="p">)</span>
-<span class="n">V</span> <span class="o">=</span> <span class="n">Vij</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="n">B</span><span class="p">)</span>
+<span class="c1"># Einteilchenintegrale</span>
+<span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">exps</span><span class="p">,</span> <span class="n">exps</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">"ij"</span><span class="p">)</span>
+<span class="n">S</span> <span class="o">=</span> <span class="n">Sij</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+<span class="n">T</span> <span class="o">=</span> <span class="n">Tij</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+<span class="n">V</span> <span class="o">=</span> <span class="n">Vij</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
 <span class="n">h</span> <span class="o">=</span> <span class="n">T</span> <span class="o">+</span> <span class="n">V</span>
-<span class="c1"># Calculate two-electron integrals</span>
-<span class="n">A</span><span class="p">,</span><span class="n">B</span><span class="p">,</span><span class="n">C</span><span class="p">,</span><span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">exps</span><span class="p">,</span><span class="n">exps</span><span class="p">,</span><span class="n">exps</span><span class="p">,</span><span class="n">exps</span><span class="p">,</span><span class="n">indexing</span><span class="o">=</span><span class="s1">'ij'</span><span class="p">)</span>
-<span class="n">G</span> <span class="o">=</span> <span class="n">Gijkl</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="n">B</span><span class="p">,</span><span class="n">C</span><span class="p">,</span><span class="n">D</span><span class="p">)</span>
 
-<span class="c1"># Initial guess (starting orbital)</span>
+<span class="c1"># Zwei-Elektronen-Integrale</span>
+<span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">exps</span><span class="p">,</span> <span class="n">exps</span><span class="p">,</span> <span class="n">exps</span><span class="p">,</span> <span class="n">exps</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">"ij"</span><span class="p">)</span>
+<span class="n">G</span> <span class="o">=</span> <span class="n">Gijkl</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="das-scf-verfahren">
+<h3>Das SCF-Verfahren<a class="headerlink" href="#das-scf-verfahren" title="Permalink to this heading">#</a></h3>
+<p>Die Integrale berechnen wir nur einmal. In jedem Iterationsschritt bilden wir
+mit den aktuellen reellen Koeffizienten die Matrix des Hartree-Potentials</p>
+<div class="math notranslate nohighlight">
+\[
+J_{\mu\nu}=\sum_{\gamma,\delta}(\mu\nu|\gamma\delta)c_\gamma c_\delta
+\]</div>
+<p>und lösen das verallgemeinerte Eigenwertproblem
+<span class="math notranslate nohighlight">\((\mathbf h+\mathbf J)\mathbf c=\varepsilon\mathbf S\mathbf c\)</span>.
+Die erste Spalte der von <code class="docutils literal notranslate"><span class="pre">eigh</span></code> gelieferten Eigenvektormatrix gehört zum
+kleinsten Eigenwert und erfüllt bereits <span class="math notranslate nohighlight">\(\mathbf c^\mathrm{T}\mathbf S\mathbf c=1\)</span>.</p>
+<p>Für die Gesamtenergie</p>
+<div class="math notranslate nohighlight">
+\[
+E=2\mathbf c^\mathrm{T}\mathbf h\mathbf c+
+\mathbf c^\mathrm{T}\mathbf J[\mathbf c]\mathbf c
+\]</div>
+<p>berechnen wir <span class="math notranslate nohighlight">\(\mathbf J\)</span> mit dem neuen Orbital. Diese Matrix verwenden wir im nächsten SCF-Schritt weiter.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">hartree_potential</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"mnkl,k,l-&gt;mn"</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+
+<span class="c1"># Startorbital in der nichtorthogonalen Basis normieren</span>
 <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">ndim</span><span class="p">)</span>
-<span class="n">c</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">S</span> <span class="o">@</span> <span class="n">c</span><span class="p">)</span>
+<span class="n">c</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">c</span> <span class="o">@</span> <span class="n">S</span> <span class="o">@</span> <span class="n">c</span><span class="p">)</span>
+<span class="n">J</span> <span class="o">=</span> <span class="n">hartree_potential</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
 
-<span class="c1">#SCF loop </span>
 <span class="n">Energy_list</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="n">c_list</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="n">max_iter</span> <span class="o">=</span> <span class="mi">20</span>
-<span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iter</span><span class="p">):</span>
-    
-    <span class="n">J</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"mnls,l,s-&gt;mn"</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+<span class="n">tol</span> <span class="o">=</span> <span class="mf">1e-12</span>
+
+<span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_iter</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
     <span class="n">F</span> <span class="o">=</span> <span class="n">h</span> <span class="o">+</span> <span class="n">J</span>
-
     <span class="n">epsilon</span><span class="p">,</span> <span class="n">Cmat</span> <span class="o">=</span> <span class="n">eigh</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">S</span><span class="p">)</span>
-    <span class="n">c_new</span> <span class="o">=</span> <span class="n">Cmat</span><span class="p">[:,</span> <span class="n">epsilon</span><span class="o">.</span><span class="n">argmin</span><span class="p">()]</span>
-    <span class="n">c_new</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">c_new</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">S</span> <span class="o">@</span> <span class="n">c_new</span><span class="p">)</span>
-    
-    <span class="c1"># total Hartree energy</span>
-    <span class="n">E</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">c_new</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">h</span> <span class="o">@</span> <span class="n">c_new</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">c_new</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">J</span> <span class="o">@</span> <span class="n">c_new</span><span class="p">)</span>
-    <span class="n">Energy_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">E</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SCF-Iteration  </span><span class="si">{</span><span class="n">it</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">   E = </span><span class="si">{</span><span class="n">E</span><span class="si">:</span><span class="s2">.10f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="n">c_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">c_new</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
-    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">c_new</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-6</span><span class="p">:</span>
-        <span class="k">break</span>
-    <span class="n">c</span> <span class="o">=</span> <span class="n">c_new</span>
+    <span class="n">c_new</span> <span class="o">=</span> <span class="n">Cmat</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="n">overlap</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">c</span> <span class="o">@</span> <span class="n">S</span> <span class="o">@</span> <span class="n">c_new</span><span class="p">)</span>
 
-<span class="c1"># Plot convergence</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">Energy_list</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s2">"red"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Iteration"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Energy/$E_h$"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">c_new</span>
+    <span class="n">J</span> <span class="o">=</span> <span class="n">hartree_potential</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+    <span class="n">E</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">c</span> <span class="o">@</span> <span class="n">h</span> <span class="o">@</span> <span class="n">c</span><span class="p">)</span> <span class="o">+</span> <span class="n">c</span> <span class="o">@</span> <span class="n">J</span> <span class="o">@</span> <span class="n">c</span>
+    <span class="n">Energy_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">E</span><span class="p">)</span>
+    <span class="n">c_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SCF-Iteration </span><span class="si">{</span><span class="n">it</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">    E = </span><span class="si">{</span><span class="n">E</span><span class="si">:</span><span class="s2">.10f</span><span class="si">}</span><span class="s2"> Hartree"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">overlap</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">:</span>
+        <span class="k">break</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Das SCF-Verfahren ist nicht konvergiert."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>SCF-Iteration  1    E = -2.7754759412 Hartree
+SCF-Iteration  2    E = -2.8532281639 Hartree
+SCF-Iteration  3    E = -2.8596932289 Hartree
+SCF-Iteration  4    E = -2.8602543439 Hartree
+SCF-Iteration  5    E = -2.8603028868 Hartree
+SCF-Iteration  6    E = -2.8603070932 Hartree
+SCF-Iteration  7    E = -2.8603074576 Hartree
+SCF-Iteration  8    E = -2.8603074891 Hartree
+SCF-Iteration  9    E = -2.8603074919 Hartree
+SCF-Iteration 10    E = -2.8603074921 Hartree
+SCF-Iteration 11    E = -2.8603074921 Hartree
+SCF-Iteration 12    E = -2.8603074921 Hartree
+</pre></div>
+</div>
+</div>
+</div>
+<p>Wie im vorangegangenen Kapitel überprüfen wir die Konvergenz anhand des Betrags
+des Überlapps zweier aufeinanderfolgender Orbitale. Damit spielt ein möglicher
+Vorzeichenwechsel des Eigenvektors keine Rolle. Wie ändert sich die Gesamtenergie
+im Verlauf der Iteration?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">steps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">Energy_list</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">steps</span><span class="p">,</span> <span class="n">Energy_list</span><span class="p">,</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"firebrick"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"SCF-Iteration"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Gesamtenergie $E/E_{\mathrm</span><span class="si">{h}</span><span class="s2">}$"</span><span class="p">,</span>
+       <span class="n">xticks</span><span class="o">=</span><span class="n">steps</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>SCF-Iteration   0   E = -2.2112633618
-SCF-Iteration   1   E = -3.1048216670
-SCF-Iteration   2   E = -2.7963403527
-SCF-Iteration   3   E = -2.8798231903
-SCF-Iteration   4   E = -2.8546222368
-SCF-Iteration   5   E = -2.8619859849
-SCF-Iteration   6   E = -2.8598139171
-SCF-Iteration   7   E = -2.8604528015
-SCF-Iteration   8   E = -2.8602647275
-SCF-Iteration   9   E = -2.8603200794
-SCF-Iteration  10   E = -2.8603037875
-SCF-Iteration  11   E = -2.8603085821
-SCF-Iteration  12   E = -2.8603071715
-</pre></div>
-</div>
-<img alt="_images/8b8aa37846835fbbde73e1839bc1f1e73eb5378a9448b5d1cb96551aadd66e45.png" src="_images/8b8aa37846835fbbde73e1839bc1f1e73eb5378a9448b5d1cb96551aadd66e45.png" />
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Gijkl</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(1.1283791670955128)
-</pre></div>
-</div>
+<img alt="_images/17b4c09ea9c97f7380393d7e8ef18d02da4d230dab70236a93793ab643706be0.png" src="_images/17b4c09ea9c97f7380393d7e8ef18d02da4d230dab70236a93793ab643706be0.png" />
 </div>
 </div>
 </section>
-<section id="erganzung-losung-der-gauss-integrale-mit-sympy">
-<h2>Ergänzung: Lösung der Gauss-Integrale mit Sympy<a class="headerlink" href="#erganzung-losung-der-gauss-integrale-mit-sympy" title="Permalink to this heading">#</a></h2>
+<section id="wie-wichtig-ist-die-startdichte">
+<h3>Wie wichtig ist die Startdichte?<a class="headerlink" href="#wie-wichtig-ist-die-startdichte" title="Permalink to this heading">#</a></h3>
+<p>Was geschieht, wenn wir das Startorbital ein wenig ändern? Wir verwenden die
+ersten drei orthonormalen Orbitale <span class="math notranslate nohighlight">\(u_1,u_2,u_3\)</span> aus dem letzten SCF-Schritt und setzen</p>
+<div class="math notranslate nohighlight">
+\[
+\phi^{(0)}(x,y)=\frac{u_1+x\,u_2+y\,u_3}{\sqrt{1+x^2+y^2}}\,.
+\]</div>
+<p>Jeder Punkt <span class="math notranslate nohighlight">\((x,y)\)</span> legt damit eine Startdichte <span class="math notranslate nohighlight">\(|\phi^{(0)}|^2\)</span> fest.
+Wir schreiben die Koeffizienten des Startorbitals in den Vektor <span class="math notranslate nohighlight">\(\mathbf d\)</span>.
+Vor der Normierung sind die ersten drei Einträge <span class="math notranslate nohighlight">\(1\)</span>, <span class="math notranslate nohighlight">\(x\)</span> und <span class="math notranslate nohighlight">\(y\)</span>.
+Die übrigen zwölf sind anfangs null.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="kn">import</span> <span class="n">oo</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">initial_orbital</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">ndim</span><span class="p">)</span>
+    <span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span>
+    <span class="n">d</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">y</span>
+    <span class="k">return</span> <span class="n">d</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">y</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Für <span class="math notranslate nohighlight">\(x=y=0\)</span> starten wir also mit dem selbstkonsistenten Orbital <span class="math notranslate nohighlight">\(u_1\)</span>.
+Bei der Iteration dürfen sich alle 15 Koeffizienten ändern. Da die Orbitale
+<span class="math notranslate nohighlight">\(u_i\)</span> orthonormal sind, ist die Überlappsmatrix in dieser Basis die Einheitsmatrix.
+Wir transformieren die Integrale einmal in diese Basis.</p>
+<p>Beim <strong>SCF-Verfahren</strong> wählen wir wie zuvor das Orbital zum kleinsten
+Eigenwert. Die Funktion gibt die Zahl der Schritte und die Gesamtenergie
+<span class="math notranslate nohighlight">\(E=\mathbf d^\mathrm{T}(\mathbf h+\mathbf F)\mathbf d\)</span> zurück.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Wir wählen die Vorzeichen so, dass die Orbitale am Kern positiv sind.</span>
+<span class="n">U</span> <span class="o">=</span> <span class="n">Cmat</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ndim</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">sum</span><span class="p">(</span><span class="n">U</span><span class="p">[:,</span> <span class="n">i</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">U</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">U</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span>
 
-<span class="n">alpha</span><span class="p">,</span> <span class="n">beta</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'alpha beta'</span><span class="p">,</span> <span class="n">real</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">positive</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
-<span class="n">r</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'r'</span><span class="p">,</span> <span class="n">real</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">positive</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+<span class="c1"># Transformation der Integrale in die Basis der Orbitale u_i</span>
+<span class="n">h_u</span> <span class="o">=</span> <span class="n">U</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">h</span> <span class="o">@</span> <span class="n">U</span>
+<span class="n">G_u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"ijkl,ia,jb,kc,ld-&gt;abcd"</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">U</span><span class="p">,</span> <span class="n">U</span><span class="p">,</span> <span class="n">U</span><span class="p">,</span> <span class="n">U</span><span class="p">,</span> <span class="n">optimize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">hartree_matrix</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>
+    <span class="c1"># Die beiden Matrixprodukte summieren über die letzten beiden Indizes von G_u.</span>
+    <span class="n">J</span> <span class="o">=</span> <span class="p">(</span><span class="n">G_u</span> <span class="o">@</span> <span class="n">d</span><span class="p">)</span> <span class="o">@</span> <span class="n">d</span>
+    <span class="k">return</span> <span class="n">h_u</span> <span class="o">+</span> <span class="n">J</span>
 
-<span class="n">psi_mu</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">alpha</span> <span class="o">*</span> <span class="n">r</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">psi_nu</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">beta</span> <span class="o">*</span> <span class="n">r</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">scf</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">60</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">F</span> <span class="o">=</span> <span class="n">hartree_matrix</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+        <span class="n">epsilon</span><span class="p">,</span> <span class="n">orbitals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
+        <span class="n">d_new</span> <span class="o">=</span> <span class="n">orbitals</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
 
-<span class="n">S</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">sp</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">psi_mu</span><span class="o">*</span><span class="n">psi_nu</span><span class="o">*</span><span class="n">r</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">oo</span><span class="p">))</span>
+        <span class="n">overlap</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">d</span> <span class="o">@</span> <span class="n">d_new</span><span class="p">)</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">d_new</span>
+        <span class="k">if</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">overlap</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">:</span>
+            <span class="n">F</span> <span class="o">=</span> <span class="n">hartree_matrix</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+            <span class="n">E</span> <span class="o">=</span> <span class="n">d</span> <span class="o">@</span> <span class="p">(</span><span class="n">h_u</span> <span class="o">+</span> <span class="n">F</span><span class="p">)</span> <span class="o">@</span> <span class="n">d</span>
+            <span class="k">return</span> <span class="n">step</span><span class="p">,</span> <span class="n">E</span>
 
-<span class="n">S</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">simplify</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Overlap integral = </span><span class="si">{</span><span class="n">S</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Beim SCF-Verfahren liefert uns <code class="docutils literal notranslate"><span class="pre">eigh</span></code> in jedem Schritt einen normierten
+Eigenvektor und den zugehörigen Eigenwert. Beim <strong>Newton-Verfahren</strong> bestimmen
+wir die 15 Koeffizienten <span class="math notranslate nohighlight">\(d_1,\ldots,d_{15}\)</span> und die Orbitalenergie <span class="math notranslate nohighlight">\(\varepsilon\)</span>
+gleichzeitig. Welche 16 Gleichungen müssen diese 16 Unbekannten erfüllen?</p>
+<p>In der orthonormalen Basis der Orbitale <span class="math notranslate nohighlight">\(u_i\)</span> lautet die <span class="math notranslate nohighlight">\(i\)</span>-te Zeile
+der Hartree-Gleichung</p>
+<div class="math notranslate nohighlight">
+\[
+\sum_{j=1}^{15} F_{ij}[\mathbf d]\,d_j = \varepsilon d_i\,,
+\qquad i=1,\ldots,15\,.
+\]</div>
+<p>Diese 15 Gleichungen sind nichtlinear, da die Hartree-Matrix über das
+Hartree-Potential selbst von <span class="math notranslate nohighlight">\(\mathbf d\)</span> abhängt. Die <strong>16. Gleichung</strong>
+liefert die Normierungsbedingung <span class="math notranslate nohighlight">\(\sum_{i=1}^{15} d_i^2=1\)</span>.</p>
+<p>Wir bringen alle Terme auf die linke Seite und fassen die 16 Ausdrücke zu
+einem Vektor <span class="math notranslate nohighlight">\(\mathbf R\)</span> zusammen. Gesucht ist also eine Nullstelle von
+<span class="math notranslate nohighlight">\(\mathbf R\)</span>, d. h.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\mathbf R(\mathbf d,\varepsilon)=
+\begin{pmatrix}
+\mathbf F[\mathbf d]\,\mathbf d-\varepsilon\mathbf d\\[2pt]
+(\mathbf d^\mathrm{T}\mathbf d-1)/2
+\end{pmatrix}=\mathbf 0\,.
+\end{split}\]</div>
+<p>Der Faktor <span class="math notranslate nohighlight">\(1/2\)</span> in der letzten Zeile ändert die Nullstellen nicht.
+Damit ist die Ableitung dieser Zeile nach <span class="math notranslate nohighlight">\(d_i\)</span> einfach <span class="math notranslate nohighlight">\(d_i\)</span>.</p>
+<p>Für das normierte Startorbital wählen wir <span class="math notranslate nohighlight">\(\varepsilon^{(0)}=
+\mathbf d^{(0)\,\mathrm T}\mathbf F[\mathbf d^{(0)}]\,\mathbf d^{(0)}\)</span>.
+In jedem Newton-Schritt bestimmen wir die Korrektur <span class="math notranslate nohighlight">\(\Delta\)</span> der Koeffizienten
+und der Orbitalenergie so, dass <span class="math notranslate nohighlight">\(\mathbf R\)</span> nach der Korrektur in erster Ordnung
+verschwindet. Mit der Jacobi-Matrix <span class="math notranslate nohighlight">\(\mathbf A\)</span> von <span class="math notranslate nohighlight">\(\mathbf R\)</span> ergibt sich
+<span class="math notranslate nohighlight">\(\mathbf R+\mathbf A\,\Delta=\mathbf 0\)</span>, also <span class="math notranslate nohighlight">\(\mathbf A\,\Delta=-\mathbf R\)</span>.
+So können wir auch stationäre Lösungen mit höherer Energie finden.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">newton</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">60</span><span class="p">):</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="n">hartree_matrix</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+    <span class="n">eps</span> <span class="o">=</span> <span class="n">d</span> <span class="o">@</span> <span class="n">F</span> <span class="o">@</span> <span class="n">d</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">ndim</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">ndim</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">ndim</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
 
-<span class="n">N</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">sp</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">psi_mu</span><span class="o">*</span><span class="n">psi_mu</span><span class="o">*</span><span class="n">r</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">oo</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Norm = </span><span class="si">{</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">N</span><span class="p">))</span><span class="o">.</span><span class="n">simplify</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="c1"># Hartree-Gleichung und Normierungsbedingung</span>
+        <span class="n">R</span><span class="p">[:</span><span class="n">ndim</span><span class="p">]</span> <span class="o">=</span> <span class="n">F</span> <span class="o">@</span> <span class="n">d</span> <span class="o">-</span> <span class="n">eps</span> <span class="o">*</span> <span class="n">d</span>
+        <span class="n">R</span><span class="p">[</span><span class="n">ndim</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">d</span> <span class="o">@</span> <span class="n">d</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">T</span><span class="p">(</span><span class="n">psi</span><span class="p">):</span>
-    <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="n">psi</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">2</span><span class="o">/</span><span class="n">r</span><span class="p">)</span><span class="o">*</span><span class="n">psi</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">r</span><span class="p">))</span><span class="o">/</span><span class="mi">2</span>
-<span class="n">T</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">sp</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">r</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">psi_mu</span><span class="o">*</span><span class="n">T</span><span class="p">(</span><span class="n">psi_nu</span><span class="p">),</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">oo</span><span class="p">))</span><span class="o">.</span><span class="n">simplify</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Kinetic energy = </span><span class="si">{</span><span class="n">T</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">R</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-9</span><span class="p">:</span>
+            <span class="n">E</span> <span class="o">=</span> <span class="n">d</span> <span class="o">@</span> <span class="p">(</span><span class="n">h_u</span> <span class="o">+</span> <span class="n">F</span><span class="p">)</span> <span class="o">@</span> <span class="n">d</span>
+            <span class="k">return</span> <span class="n">step</span><span class="p">,</span> <span class="n">E</span>
+        <span class="k">if</span> <span class="n">step</span> <span class="o">==</span> <span class="n">limit</span><span class="p">:</span>
+            <span class="k">break</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">V</span><span class="p">(</span><span class="n">psi</span><span class="p">):</span>
-    <span class="k">return</span> <span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="o">/</span><span class="n">r</span><span class="p">)</span><span class="o">*</span><span class="n">psi</span>
-<span class="n">V</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">sp</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">r</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">psi_mu</span><span class="o">*</span><span class="n">V</span><span class="p">(</span><span class="n">psi_nu</span><span class="p">),</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">oo</span><span class="p">))</span><span class="o">.</span><span class="n">simplify</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Nuclear attraction = </span><span class="si">{</span><span class="n">V</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="c1"># Jacobi-Matrix und Newton-Korrektur</span>
+        <span class="c1"># Für K vertauschen wir den zweiten und dritten Index von G_u.</span>
+        <span class="n">K</span> <span class="o">=</span> <span class="p">(</span><span class="n">G_u</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">@</span> <span class="n">d</span><span class="p">)</span> <span class="o">@</span> <span class="n">d</span>
+        <span class="n">A</span><span class="p">[:</span><span class="n">ndim</span><span class="p">,</span> <span class="p">:</span><span class="n">ndim</span><span class="p">]</span> <span class="o">=</span> <span class="n">F</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">K</span> <span class="o">-</span> <span class="n">eps</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">ndim</span><span class="p">)</span>
+        <span class="n">A</span><span class="p">[:</span><span class="n">ndim</span><span class="p">,</span> <span class="n">ndim</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">d</span>
+        <span class="n">A</span><span class="p">[</span><span class="n">ndim</span><span class="p">,</span> <span class="p">:</span><span class="n">ndim</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span>
+        <span class="n">delta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="o">-</span><span class="n">R</span><span class="p">)</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">d</span> <span class="o">+</span> <span class="n">delta</span><span class="p">[:</span><span class="n">ndim</span><span class="p">]</span>
+        <span class="n">eps</span> <span class="o">=</span> <span class="n">eps</span> <span class="o">+</span> <span class="n">delta</span><span class="p">[</span><span class="n">ndim</span><span class="p">]</span>
+        <span class="n">F</span> <span class="o">=</span> <span class="n">hartree_matrix</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
 
-<span class="n">r1</span><span class="p">,</span> <span class="n">r2</span><span class="p">,</span> <span class="n">r12</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'r1 r2 r12'</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">alpha</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">gamma</span><span class="p">,</span> <span class="n">delta</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'alpha beta gamma delta'</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'p q'</span><span class="p">,</span> <span class="n">real</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">positive</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
-<span class="n">psi1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">p</span><span class="o">*</span><span class="n">r1</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">psi2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">q</span><span class="o">*</span><span class="n">r2</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<p>Nun gehen wir die Karte Zeile für Zeile durch. Für jeden Punkt <span class="math notranslate nohighlight">\((x,y)\)</span> erzeugen
+wir ein Startorbital. Mit <code class="docutils literal notranslate"><span class="pre">solver</span></code> wählen wir die Funktion, die dieses Orbital
+als Startwert erhält, also <code class="docutils literal notranslate"><span class="pre">scf</span></code> oder <code class="docutils literal notranslate"><span class="pre">newton</span></code>.</p>
+<p>Die Farbe gibt die Zahl der Schritte an. Für die SCF-Iteration verwenden wir das
+Überlappkriterium von oben, für das Newton-Verfahren <span class="math notranslate nohighlight">\(\|\mathbf R\|&lt;10^{-9}\)</span>
+in atomaren Einheiten. Weiße Punkte zeigen an, dass das Verfahren innerhalb
+von 60 Schritten nicht konvergiert ist. Für einen schnellen Test genügt ein kleineres Gitter, z. B. <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">41</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">convergence_map</span><span class="p">(</span><span class="n">solver</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="n">window</span>
+    <span class="n">steps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+    <span class="n">energies</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
 
-<span class="n">integrand</span> <span class="o">=</span> <span class="n">r1</span><span class="o">*</span><span class="n">r2</span><span class="o">*</span><span class="p">(</span><span class="n">psi1</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">psi2</span><span class="p">)</span>
+    <span class="c1"># Abstand der Pixelmitten vom Mittelpunkt der Karte</span>
+    <span class="n">offsets</span> <span class="o">=</span> <span class="n">width</span> <span class="o">*</span> <span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">y0</span> <span class="o">+</span> <span class="n">offsets</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">col</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">x0</span> <span class="o">+</span> <span class="n">offsets</span><span class="p">):</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">initial_orbital</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+            <span class="n">steps</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">],</span> <span class="n">energies</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">solver</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
 
-<span class="c1"># Region A: 0 &lt; r2 &lt; r1  ⇒  r12 ∈ [r1 - r2, r1 + r2]</span>
-<span class="n">I1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="n">integrand</span><span class="p">,</span> <span class="p">(</span><span class="n">r12</span><span class="p">,</span> <span class="n">r1</span> <span class="o">-</span> <span class="n">r2</span><span class="p">,</span> <span class="n">r1</span> <span class="o">+</span> <span class="n">r2</span><span class="p">),</span>
-                               <span class="p">(</span><span class="n">r2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">r1</span><span class="p">),</span>
-                               <span class="p">(</span><span class="n">r1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">oo</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">steps</span><span class="p">,</span> <span class="n">energies</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rectangle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ListedColormap</span>
 
-<span class="c1"># Region B: r1 &lt; r2 &lt; ∞  ⇒  r12 ∈ [r2 - r1, r1 + r2]</span>
-<span class="n">I2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="n">integrand</span><span class="p">,</span> <span class="p">(</span><span class="n">r12</span><span class="p">,</span> <span class="n">r2</span> <span class="o">-</span> <span class="n">r1</span><span class="p">,</span> <span class="n">r1</span> <span class="o">+</span> <span class="n">r2</span><span class="p">),</span>
-                               <span class="p">(</span><span class="n">r2</span><span class="p">,</span> <span class="n">r1</span><span class="p">,</span> <span class="n">oo</span><span class="p">),</span>
-                               <span class="p">(</span><span class="n">r1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">oo</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_map</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">cmap</span><span class="p">,</span> <span class="n">ticks</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">):</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="n">window</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">width</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="n">extent</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">r</span><span class="p">,</span> <span class="n">x</span> <span class="o">+</span> <span class="n">r</span><span class="p">,</span> <span class="n">y</span> <span class="o">-</span> <span class="n">r</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">r</span><span class="p">)</span>
+    <span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">,</span>
+                      <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"$x$"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"$y$"</span><span class="p">)</span>
+    <span class="n">bar</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">orientation</span><span class="o">=</span><span class="s2">"horizontal"</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.055</span><span class="p">)</span>
+    <span class="n">bar</span><span class="o">.</span><span class="n">set_ticks</span><span class="p">(</span><span class="n">ticks</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">)</span>
 
-<span class="n">I</span> <span class="o">=</span> <span class="mi">8</span><span class="o">*</span><span class="n">sp</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">I1</span> <span class="o">+</span> <span class="n">I2</span><span class="p">)</span>
-<span class="n">I_simplified</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
-<span class="n">eri</span> <span class="o">=</span> <span class="n">I_simplified</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">p</span><span class="p">:</span> <span class="n">alpha</span><span class="o">+</span><span class="n">beta</span><span class="p">,</span> <span class="n">q</span><span class="p">:</span> <span class="n">gamma</span><span class="o">+</span><span class="n">delta</span><span class="p">})</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Electron repulsion = </span><span class="si">{</span><span class="n">eri</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_newton_steps</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">window</span><span class="p">):</span>
+    <span class="n">cmap</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="s2">"inferno"</span><span class="p">,</span> <span class="mi">22</span><span class="p">)</span>
+    <span class="n">ticks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">22</span><span class="p">]</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"5"</span><span class="p">,</span> <span class="s2">"10"</span><span class="p">,</span> <span class="s2">"15"</span><span class="p">,</span> <span class="s2">"19"</span><span class="p">,</span> <span class="s2">"≥22"</span><span class="p">]</span>
+    <span class="n">draw_map</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="s2">"Newton-Schritte"</span><span class="p">,</span> <span class="n">cmap</span><span class="p">,</span> <span class="n">ticks</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">22.5</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_overview</span><span class="p">(</span><span class="n">scf_steps</span><span class="p">,</span> <span class="n">newton_steps</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">zoom_region</span><span class="p">):</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">8.4</span><span class="p">,</span> <span class="mf">4.65</span><span class="p">),</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">135</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+    <span class="n">max_steps</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nanmax</span><span class="p">(</span><span class="n">scf_steps</span><span class="p">)))</span>
+    <span class="n">ticks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">max_steps</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ticks</span><span class="p">]</span>
+    <span class="n">labels</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"≤6"</span>
+    <span class="n">cmap</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="s2">"viridis_r"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ticks</span><span class="p">))</span>
+    <span class="n">draw_map</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">scf_steps</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="s2">"SCF-Schritte"</span><span class="p">,</span> <span class="n">cmap</span><span class="p">,</span> <span class="n">ticks</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">,</span> <span class="n">max_steps</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">plot_newton_steps</span><span class="p">(</span><span class="n">right</span><span class="p">,</span> <span class="n">newton_steps</span><span class="p">,</span> <span class="n">window</span><span class="p">)</span>
+
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="n">zoom_region</span>
+    <span class="n">corner</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">y</span> <span class="o">-</span> <span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">right</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">Rectangle</span><span class="p">(</span><span class="n">corner</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.3</span><span class="p">))</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_zoom</span><span class="p">(</span><span class="n">steps</span><span class="p">,</span> <span class="n">energies</span><span class="p">,</span> <span class="n">window</span><span class="p">):</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">8.4</span><span class="p">,</span> <span class="mf">4.65</span><span class="p">),</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">135</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+    <span class="n">plot_newton_steps</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">window</span><span class="p">)</span>
+
+    <span class="c1"># Jeder stationären Energie eine Farbe zuordnen</span>
+    <span class="n">energies</span> <span class="o">=</span> <span class="n">energies</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+    <span class="n">levels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">energies</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">energies</span><span class="p">)])</span>
+    <span class="n">colors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">energies</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">energy</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">levels</span><span class="p">):</span>
+        <span class="n">colors</span><span class="p">[</span><span class="n">energies</span> <span class="o">==</span> <span class="n">energy</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span>
+
+    <span class="n">cmap</span> <span class="o">=</span> <span class="n">ListedColormap</span><span class="p">([</span><span class="s2">"#172354"</span><span class="p">,</span> <span class="s2">"#18aaa7"</span><span class="p">,</span> <span class="s2">"#ffd15a"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">levels</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="n">cmap</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="s2">"viridis"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">levels</span><span class="p">))</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">energy</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">energy</span> <span class="ow">in</span> <span class="n">levels</span><span class="p">]</span>
+    <span class="n">draw_map</span><span class="p">(</span><span class="n">right</span><span class="p">,</span> <span class="n">colors</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"Gesamtenergie $E/E_{\mathrm</span><span class="si">{h}</span><span class="s2">}$"</span><span class="p">,</span> <span class="n">cmap</span><span class="p">,</span>
+             <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">levels</span><span class="p">)),</span> <span class="n">labels</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">levels</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">overview</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>              <span class="c1"># Mittelpunkt (x, y) und Seitenlänge</span>
+<span class="n">zoom_region</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.45</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.45</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">)</span>
+<span class="n">n</span> <span class="o">=</span> <span class="mi">181</span>
+
+<span class="n">k_scf</span><span class="p">,</span> <span class="n">E_scf</span> <span class="o">=</span> <span class="n">convergence_map</span><span class="p">(</span><span class="n">scf</span><span class="p">,</span> <span class="n">overview</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="n">k_newton</span><span class="p">,</span> <span class="n">E_newton</span> <span class="o">=</span> <span class="n">convergence_map</span><span class="p">(</span><span class="n">newton</span><span class="p">,</span> <span class="n">overview</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="n">plot_overview</span><span class="p">(</span><span class="n">k_scf</span><span class="p">,</span> <span class="n">k_newton</span><span class="p">,</span> <span class="n">overview</span><span class="p">,</span> <span class="n">zoom_region</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Overlap integral = pi**(5/2)/(alpha + beta)**(3/2)
-Norm = 2**(3/4)*alpha**(3/4)/pi**(5/4)
-Kinetic energy = 3*pi**(3/2)*alpha*beta/(alpha + beta)**(5/2)
-Nuclear attraction = -4*pi**2/(alpha + beta)
-Electron repulsion = 2*pi**(5/2)/((alpha + beta)*(delta + gamma)*sqrt(alpha + beta + delta + gamma))
+<img alt="_images/b49284ed504cdb0066474f65eade69833a929cba60a8ab1389eba58efd205c3d.png" src="_images/b49284ed504cdb0066474f65eade69833a929cba60a8ab1389eba58efd205c3d.png" />
+</div>
+</div>
+<p>Alle <span class="math notranslate nohighlight">\(181^2=32\,761\)</span> Startorbitale führen beim SCF-Verfahren zur selben
+Grundzustandsenergie von <span class="math notranslate nohighlight">\(-2{,}86030749\,E_{\mathrm h}\)</span>. Woher kommen die
+hellen, fein verzweigten Streifen beim Newton-Verfahren? Wir vergrößern den
+weiß umrandeten Ausschnitt. Links sehen wir wieder die Zahl der Schritte,
+rechts die erreichte Gesamtenergie.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">k_zoom</span><span class="p">,</span> <span class="n">E_zoom</span> <span class="o">=</span> <span class="n">convergence_map</span><span class="p">(</span><span class="n">newton</span><span class="p">,</span> <span class="n">zoom_region</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">321</span><span class="p">)</span>
+<span class="n">plot_zoom</span><span class="p">(</span><span class="n">k_zoom</span><span class="p">,</span> <span class="n">E_zoom</span><span class="p">,</span> <span class="n">zoom_region</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<img alt="_images/2ad562ac0bf8180cb2b0e9612122cd549266e2b7e3bf018312e1b4b2e0f62fb2.png" src="_images/2ad562ac0bf8180cb2b0e9612122cd549266e2b7e3bf018312e1b4b2e0f62fb2.png" />
 </div>
+</div>
+<p>An den Grenzen der <strong>Einzugsgebiete</strong> können fast identische Startdichten zu
+verschiedenen stationären Lösungen führen. Dort braucht das Newton-Verfahren
+oft besonders viele Schritte.</p>
+<p><strong>Sind alle drei Lösungen Minima?</strong> Das Newton-Verfahren verlangt nur, dass die
+erste Variation der Energie unter der Normierungsbedingung verschwindet.
+Nur der <span class="math notranslate nohighlight">\(1s^2\)</span>-Grundzustand (dunkelblau) ist ein <strong>Minimum</strong>. Die beiden anderen
+Lösungen haben den Charakter der doppelt angeregten Konfigurationen <span class="math notranslate nohighlight">\(2s^2\)</span>
+(türkis) und <span class="math notranslate nohighlight">\(3s^2\)</span> (gold). Beide sind <strong>Sattelpunkte</strong>. Bei normerhaltenden
+Variationen zeigt die Energie für <span class="math notranslate nohighlight">\(2s^2\)</span> in einer Richtung negative Krümmung,
+für <span class="math notranslate nohighlight">\(3s^2\)</span> in zwei unabhängigen Richtungen.</p>
+<p>Die Energie der goldenen Lösung ist hier positiv, weil unsere Gaußbasis das
+räumlich ausgedehnte <span class="math notranslate nohighlight">\(3s\)</span>-Orbital nur unzureichend beschreibt.</p>
+</section>
 </section>
 </section>
 
@@ -757,8 +1011,11 @@ Electron repulsion = 2*pi**(5/2)/((alpha + beta)*(delta + gamma)*sqrt(alpha + be
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hartreesche-scf-methode-fur-helium">Hartreesche SCF-Methode für Helium</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#erganzung-losung-der-gauss-integrale-mit-sympy">Ergänzung: Lösung der Gauss-Integrale mit Sympy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hartreesche-scf-methode-fur-helium">Hartreesche SCF-Methode für Helium</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#das-scf-verfahren">Das SCF-Verfahren</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wie-wichtig-ist-die-startdichte">Wie wichtig ist die Startdichte?</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
