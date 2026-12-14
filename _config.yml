@@ -1,5 +1,6 @@
 title: Quantenchemie
 author: Roland Mitric
+logo: figures/helium_energy/gesamtenergie_logo.png
 
 exclude_patterns:
   - _build
@@ -36,9 +37,13 @@ thebe:
   kernel_name: python3
 
 sphinx:
+  recursive_update: true
   local_extensions:
     asset_metadata: scripts
   config:
+    html_theme_options:
+      logo:
+        text: Quantenchemie
     html_js_files:
       - https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js
     html_css_files:
