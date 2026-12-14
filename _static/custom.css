@@ -1,3 +1,32 @@
+/* Frame the lower part of the helium fractal above the book title. */
+.bd-sidebar-primary {
+  --book-logo-size: clamp(4.5rem, 12vh, 6.5rem);
+}
+
+.bd-sidebar-primary .navbar-brand .logo__image {
+  width: var(--book-logo-size);
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center bottom;
+  border-radius: 50%;
+}
+
+/* Keep the home link visible when the theme scrolls to the active chapter. */
+@media (min-width: 960px) and (min-height: 40rem) {
+  .bd-sidebar-primary {
+    scroll-padding-top: calc(var(--book-logo-size) + 4.5rem);
+  }
+
+  .bd-sidebar-primary .sidebar-primary-item:has(> .navbar-brand) {
+    position: sticky;
+    top: -1rem; /* Match the sidebar padding so links scroll fully behind the logo. */
+    z-index: 1;
+    margin-inline: -1rem;
+    background: var(--pst-color-background);
+    border-bottom: 1px solid var(--pst-color-border);
+  }
+}
+
 /* custom.css — wider right ToC, slim left nav, max text width (Safari-safe) */
 @media (min-width: 992px) {
   /* make sure both sidebars are visible */
