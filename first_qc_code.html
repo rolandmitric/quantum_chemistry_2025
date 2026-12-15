@@ -665,7 +665,10 @@ im Verlauf der Iteration?</p>
 </section>
 <section id="wie-wichtig-ist-die-startdichte">
 <h3>Wie wichtig ist die Startdichte?<a class="headerlink" href="#wie-wichtig-ist-die-startdichte" title="Permalink to this heading">#</a></h3>
-<p>Was geschieht, wenn wir das Startorbital ein wenig ändern? Wir verwenden die
+<p>Wir untersuchen im Folgenden das Konvergenzverhalten des SCF-Verfahrens in Abhängigkeit von der Startdichte.
+Wie hängt das Ergebnis des SCF-Verfahrens von der Wahl der Startdichte ab?
+Was geschieht, wenn wir das Startorbital ein wenig ändern?</p>
+<p>Wir verwenden die
 ersten drei orthonormalen Orbitale <span class="math notranslate nohighlight">\(u_1,u_2,u_3\)</span> aus dem letzten SCF-Schritt und setzen</p>
 <div class="math notranslate nohighlight">
 \[
@@ -740,40 +743,97 @@ Eigenwert. Die Funktion gibt die Zahl der Schritte und die Gesamtenergie
 </div>
 </div>
 </div>
-<p>Beim SCF-Verfahren liefert uns <code class="docutils literal notranslate"><span class="pre">eigh</span></code> in jedem Schritt einen normierten
-Eigenvektor und den zugehörigen Eigenwert. Beim <strong>Newton-Verfahren</strong> bestimmen
-wir die 15 Koeffizienten <span class="math notranslate nohighlight">\(d_1,\ldots,d_{15}\)</span> und die Orbitalenergie <span class="math notranslate nohighlight">\(\varepsilon\)</span>
-gleichzeitig. Welche 16 Gleichungen müssen diese 16 Unbekannten erfüllen?</p>
-<p>In der orthonormalen Basis der Orbitale <span class="math notranslate nohighlight">\(u_i\)</span> lautet die <span class="math notranslate nohighlight">\(i\)</span>-te Zeile
-der Hartree-Gleichung</p>
+<p>Beim SCF-Verfahren berechnen wir das Hartree-Potential aus dem aktuellen
+Orbital und halten es bei der Diagonalisierung fest. Ändern wir das Orbital,
+so ändert sich aber auch das Potential. Wie können wir diese Änderung schon
+bei der Berechnung des nächsten Orbitals berücksichtigen?</p>
+<p>Betrachten wir dazu das <strong>Newton-Raphson-Verfahren</strong> zunächst für eine
+Funktion <span class="math notranslate nohighlight">\(f(t)\)</span>, deren Nullstelle wir suchen. Ausgehend von einer ersten
+Näherung <span class="math notranslate nohighlight">\(t\)</span> legen wir im Punkt <span class="math notranslate nohighlight">\((t,f(t))\)</span> die Tangente an den Graphen von
+<span class="math notranslate nohighlight">\(f\)</span>. Für <span class="math notranslate nohighlight">\(f'(t)\ne 0\)</span> schneidet sie die <span class="math notranslate nohighlight">\(t\)</span>-Achse an der Stelle <span class="math notranslate nohighlight">\(t+\Delta t\)</span>.
+Die Korrektur <span class="math notranslate nohighlight">\(\Delta t\)</span> finden wir aus der Tangentengleichung</p>
 <div class="math notranslate nohighlight">
 \[
-\sum_{j=1}^{15} F_{ij}[\mathbf d]\,d_j = \varepsilon d_i\,,
-\qquad i=1,\ldots,15\,.
+f(t)+f'(t)\,\Delta t=0
+\qquad\Longrightarrow\qquad
+\Delta t=-\frac{f(t)}{f'(t)}\,.
 \]</div>
-<p>Diese 15 Gleichungen sind nichtlinear, da die Hartree-Matrix über das
-Hartree-Potential selbst von <span class="math notranslate nohighlight">\(\mathbf d\)</span> abhängt. Die <strong>16. Gleichung</strong>
-liefert die Normierungsbedingung <span class="math notranslate nohighlight">\(\sum_{i=1}^{15} d_i^2=1\)</span>.</p>
-<p>Wir bringen alle Terme auf die linke Seite und fassen die 16 Ausdrücke zu
-einem Vektor <span class="math notranslate nohighlight">\(\mathbf R\)</span> zusammen. Gesucht ist also eine Nullstelle von
-<span class="math notranslate nohighlight">\(\mathbf R\)</span>, d. h.</p>
+<p>Die Nullstelle der Tangente ist unsere nächste Näherung für die Nullstelle
+von <span class="math notranslate nohighlight">\(f\)</span>. Wir werten <span class="math notranslate nohighlight">\(f\)</span> an der Stelle <span class="math notranslate nohighlight">\(t+\Delta t\)</span> aus und legen dort wieder
+eine Tangente an, falls der Betrag des Funktionswerts noch zu groß ist.</p>
+<p><strong>Was entspricht bei unserem Heliumatom der Funktion <span class="math notranslate nohighlight">\(f\)</span>?</strong> In der
+orthonormalen Basis der Orbitale <span class="math notranslate nohighlight">\(u_i\)</span> müssen die 15 Koeffizienten <span class="math notranslate nohighlight">\(d_i\)</span>
+und die Orbitalenergie <span class="math notranslate nohighlight">\(\varepsilon\)</span> die Hartree-Gleichung und die
+Normierungsbedingung erfüllen. Zu jeder der 15 Zeilen der Hartree-Gleichung
+gehört eine Komponente des <strong>Residuenvektors</strong> <span class="math notranslate nohighlight">\(\mathbf R\)</span>. Die letzte
+Komponente misst die Abweichung von der Normierung.</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \mathbf R(\mathbf d,\varepsilon)=
 \begin{pmatrix}
 \mathbf F[\mathbf d]\,\mathbf d-\varepsilon\mathbf d\\[2pt]
 (\mathbf d^\mathrm{T}\mathbf d-1)/2
-\end{pmatrix}=\mathbf 0\,.
+\end{pmatrix}\,.
 \end{split}\]</div>
-<p>Der Faktor <span class="math notranslate nohighlight">\(1/2\)</span> in der letzten Zeile ändert die Nullstellen nicht.
-Damit ist die Ableitung dieser Zeile nach <span class="math notranslate nohighlight">\(d_i\)</span> einfach <span class="math notranslate nohighlight">\(d_i\)</span>.</p>
-<p>Für das normierte Startorbital wählen wir <span class="math notranslate nohighlight">\(\varepsilon^{(0)}=
-\mathbf d^{(0)\,\mathrm T}\mathbf F[\mathbf d^{(0)}]\,\mathbf d^{(0)}\)</span>.
-In jedem Newton-Schritt bestimmen wir die Korrektur <span class="math notranslate nohighlight">\(\Delta\)</span> der Koeffizienten
-und der Orbitalenergie so, dass <span class="math notranslate nohighlight">\(\mathbf R\)</span> nach der Korrektur in erster Ordnung
-verschwindet. Mit der Jacobi-Matrix <span class="math notranslate nohighlight">\(\mathbf A\)</span> von <span class="math notranslate nohighlight">\(\mathbf R\)</span> ergibt sich
-<span class="math notranslate nohighlight">\(\mathbf R+\mathbf A\,\Delta=\mathbf 0\)</span>, also <span class="math notranslate nohighlight">\(\mathbf A\,\Delta=-\mathbf R\)</span>.
-So können wir auch stationäre Lösungen mit höherer Energie finden.</p>
+<p>Gesucht ist ein Paar <span class="math notranslate nohighlight">\((\mathbf d,\varepsilon)\)</span>, für das alle
+16 Komponenten von <span class="math notranslate nohighlight">\(\mathbf R\)</span> gleichzeitig verschwinden.</p>
+<p><strong>Wie sieht hier ein Newton-Schritt aus?</strong> Wir korrigieren die Koeffizienten
+um <span class="math notranslate nohighlight">\(\Delta\mathbf d\)</span> und die Orbitalenergie um <span class="math notranslate nohighlight">\(\Delta\varepsilon\)</span>. Der
+Tangente entspricht jetzt die Taylorentwicklung von <span class="math notranslate nohighlight">\(\mathbf R\)</span> bis zur
+ersten Ordnung in diesen Korrekturen</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\mathbf R(\mathbf d+\Delta\mathbf d,\varepsilon+\Delta\varepsilon)
+\approx \mathbf R(\mathbf d,\varepsilon)+\mathbf A
+\begin{pmatrix}\Delta\mathbf d\\ \Delta\varepsilon\end{pmatrix}\,.
+\end{split}\]</div>
+<p>Die <strong>Jacobi-Matrix</strong> <span class="math notranslate nohighlight">\(\mathbf A\)</span> übernimmt die Rolle der Steigung <span class="math notranslate nohighlight">\(f'(t)\)</span>.
+Ihre <span class="math notranslate nohighlight">\(i\)</span>-te Zeile enthält die partiellen Ableitungen von <span class="math notranslate nohighlight">\(R_i\)</span> nach
+<span class="math notranslate nohighlight">\(d_1,\ldots,d_{15}\)</span> und <span class="math notranslate nohighlight">\(\varepsilon\)</span>. Setzen wir die rechte Seite gleich
+null, so erhalten wir ein <em>lineares</em> Gleichungssystem für die Korrekturen</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\underbrace{\begin{pmatrix}
+\mathbf F[\mathbf d]-\varepsilon\mathbf I+2\mathbf K &amp; -\mathbf d\\[2pt]
+\mathbf d^\mathrm T &amp; 0
+\end{pmatrix}}_{\mathbf A}
+\begin{pmatrix}\Delta\mathbf d\\ \Delta\varepsilon\end{pmatrix}
+=-\mathbf R(\mathbf d,\varepsilon)\,.
+\end{split}\]</div>
+<p><strong>Wo steckt nun die Änderung des Hartree-Potentials?</strong> Schreiben wir dazu
+die <span class="math notranslate nohighlight">\(i\)</span>-te Komponente von <span class="math notranslate nohighlight">\(\mathbf R\)</span> für <span class="math notranslate nohighlight">\(i=1,\ldots,15\)</span> aus</p>
+<div class="math notranslate nohighlight">
+\[
+R_i=\sum_j\underbrace{\left(h_{ij}+\sum_{kl}(ij|kl)\,d_k d_l\right)}_{F_{ij}[\mathbf d]}d_j
+-\varepsilon d_i\,.
+\]</div>
+<p>Hielten wir die Klammer beim Ableiten nach <span class="math notranslate nohighlight">\(d_m\)</span> fest, erhielten wir nur
+<span class="math notranslate nohighlight">\(F_{im}-\varepsilon\delta_{im}\)</span>. Nach der Produktregel müssen wir auch
+die beiden Faktoren <span class="math notranslate nohighlight">\(d_k\)</span> und <span class="math notranslate nohighlight">\(d_l\)</span> in der Klammer ableiten. Wegen
+<span class="math notranslate nohighlight">\((ij|kl)=(ij|lk)\)</span> liefern sie zwei gleiche Beiträge. Genau dieser Zusatzterm
+<span class="math notranslate nohighlight">\(2\mathbf K\)</span> mit <span class="math notranslate nohighlight">\(K_{im}=\sum_{jl}(ij|ml)\,d_j d_l\)</span> beschreibt, wie die
+Änderung des Hartree-Potentials in den Newton-Schritt eingeht.</p>
+<p>Die letzte Spalte von <span class="math notranslate nohighlight">\(\mathbf A\)</span> erhalten wir durch Ableiten nach
+<span class="math notranslate nohighlight">\(\varepsilon\)</span>. Die letzte Zeile folgt aus der Normierungsbedingung. Dank des
+Faktors <span class="math notranslate nohighlight">\(1/2\)</span> ist die Ableitung von <span class="math notranslate nohighlight">\(R_{16}\)</span> nach <span class="math notranslate nohighlight">\(d_i\)</span> gerade <span class="math notranslate nohighlight">\(d_i\)</span>. Für ein
+normiertes Orbital folgt also <span class="math notranslate nohighlight">\(\mathbf d^\mathrm T\Delta\mathbf d=0\)</span>. Die Korrektur
+steht senkrecht auf <span class="math notranslate nohighlight">\(\mathbf d\)</span> und erhält die Norm in erster Ordnung.</p>
+<p>Wir starten mit dem normierten Orbital <span class="math notranslate nohighlight">\(\mathbf d^{(0)}\)</span> und der
+Orbitalenergie <span class="math notranslate nohighlight">\(\varepsilon^{(0)}=\mathbf d^{(0)\,\mathrm T}\mathbf F[\mathbf d^{(0)}]\,\mathbf d^{(0)}\)</span>.
+In jedem Schritt lösen wir das lineare Gleichungssystem mit <code class="docutils literal notranslate"><span class="pre">np.linalg.solve(A,</span> <span class="pre">-R)</span></code>
+und addieren die Korrekturen zu <span class="math notranslate nohighlight">\(\mathbf d\)</span> und <span class="math notranslate nohighlight">\(\varepsilon\)</span>. Erst wenn wir
+die Hartree-Matrix mit dem neuen Orbital berechnen, können wir prüfen, wie
+gut die neuen Werte die nichtlinearen Gleichungen erfüllen.</p>
+<p>Für <span class="math notranslate nohighlight">\(x=0{,}2\)</span> und <span class="math notranslate nohighlight">\(y=0\)</span> erhalten wir vom Start bis zum vierten Newton-Schritt
+für die Norm <span class="math notranslate nohighlight">\(\|\mathbf R\|\)</span> in atomaren Einheiten die Werte</p>
+<div class="math notranslate nohighlight">
+\[
+0{,}150\;\longrightarrow\;0{,}0289\;\longrightarrow\;8{,}60\cdot10^{-4}
+\;\longrightarrow\;5{,}14\cdot10^{-7}\;\longrightarrow\;8{,}42\cdot10^{-14}\,.
+\]</div>
+<p>In keinem dieser Schritte wählen wir den kleinsten Eigenwert aus. Je nach
+Startorbital kann das Newton-Verfahren daher auch zu einer stationären
+Lösung mit höherer Gesamtenergie führen.</p>
 <div class="cell tag_hide-input docutils container">
 <details class="admonition hide above-input">
 <summary aria-label="Toggle hidden content">
