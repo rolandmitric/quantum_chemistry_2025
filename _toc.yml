@@ -14,6 +14,7 @@ chapters:
   - file: molekuelorbitale.ipynb
   - file: hartree_equation.ipynb
   - file: first_qc_code.ipynb
+  - file: hartree_minimization.ipynb
   - file: spin.ipynb
   - file: bras_kets_etc.ipynb
   - file: spin_and_rotations.ipynb
