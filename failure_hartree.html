@@ -68,8 +68,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Ausblick: Molekülorbitale" href="molekuelorbitale.html" />
-    <link rel="prev" title="Elektronenkorrelation" href="correlation_hylleraas.html" />
+    <link rel="next" title="Spin: Einführung" href="spin.html" />
+    <link rel="prev" title="Direkte Minimierung der Hartree-Energie und Konvergenz" href="hartree_minimization.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -235,12 +235,12 @@
 <li class="toctree-l1"><a class="reference internal" href="hookes_atom.html">Das Hooke-Atom: ein exakt lösbares Zweielektronenproblem</a></li>
 <li class="toctree-l1"><a class="reference internal" href="helium_atom.html">Das Helium-Atom</a></li>
 <li class="toctree-l1"><a class="reference internal" href="correlation_hylleraas.html">Elektronenkorrelation</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Das Pauli-Prinzip – von Helium zu Lithium</a></li>
 <li class="toctree-l1"><a class="reference internal" href="molekuelorbitale.html">Ausblick: Molekülorbitale</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hartree_equation.html">Optimales Hartree-Produkt und Hartree-Gleichung</a></li>
 
 <li class="toctree-l1"><a class="reference internal" href="first_qc_code.html">Erstes Quantenchemieprogramm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hartree_minimization.html">Direkte Minimierung der Hartree-Energie und Konvergenz</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Das Pauli-Prinzip – von Helium zu Lithium</a></li>
 <li class="toctree-l1"><a class="reference internal" href="spin.html">Spin: Einführung</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bras_kets_etc.html">Spin: Formalismus</a></li>
 <li class="toctree-l1"><a class="reference internal" href="spin_and_rotations.html">Spin &amp; Rotationen</a></li>
@@ -550,7 +550,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="das-pauli-prinzip-von-helium-zu-lithium">
 <h1>Das Pauli-Prinzip – von Helium zu Lithium<a class="headerlink" href="#das-pauli-prinzip-von-helium-zu-lithium" title="Permalink to this heading">#</a></h1>
-<p>Wir haben am Beispiel des Helium-Atoms gesehen, dass man im Prinzip eine Wellenfunktion für die beiden Elektronen konstruieren kann, indem man sie in dasselbe räumliche Orbital setzt. Dann haben wir so lange an der Wellenfunktion gebastelt, bis wir mit zehn <a class="reference internal" href="correlation_hylleraas.html"><span class="std std-doc">Hylleraas-Funktionen</span></a> die Grundzustandsenergie auf etwa <span class="math notranslate nohighlight">\(0{,}00012\,E_{\mathrm h}\)</span> genau berechnen konnten!</p>
+<p>Im <a class="reference internal" href="first_qc_code.html"><span class="std std-doc">ersten Quantenchemieprogramm</span></a> und bei der <a class="reference internal" href="hartree_minimization.html"><span class="std std-doc">direkten Minimierung der Hartree-Energie</span></a> haben wir für die beiden Elektronen des Heliumatoms dasselbe räumliche Orbital verwendet. Wie weit wir die Energie noch verbessern können, wenn wir den Abstand der Elektronen ausdrücklich berücksichtigen, wissen wir schon aus der Rechnung mit zehn <a class="reference internal" href="correlation_hylleraas.html"><span class="std std-doc">Hylleraas-Funktionen</span></a>. Damit kamen wir der Grundzustandsenergie bis auf etwa <span class="math notranslate nohighlight">\(0{,}00012\,E_{\mathrm h}\)</span> nahe!</p>
 <p>Wenn wir uns nun im Periodensystem um einen einzigen Platz weiterbewegen gelangen wir zum Lithium-Atom. Die Kernladung wächst dabei von zwei auf drei und die Anzahl der Elektronen erhöht sich auch von zwei auf drei. Der Kern zieht die Elektronen also noch stärker an. Der naheliegendste Gedanke wäre, auch das dritte Elektron in das gleiche räumliche Orbital zu setzen so dass wir den Grundzustand auf ähnliche Weise konstruieren könnten wie beim Helium-Atom. Der Ansatz für die Wellenfunktion wäre also in diesem Fall der folgende:</p>
 <div class="math notranslate nohighlight">
 \[
@@ -960,8 +960,8 @@ c_1=c_2=c_7=c_8=0,\qquad c_5=-c_3,\qquad c_6=-c_4.
 <h2>5. Beeinflusst der Spin die Energie des Heliumatoms?<a class="headerlink" href="#beeinflusst-der-spin-die-energie-des-heliumatoms" title="Permalink to this heading">#</a></h2>
 <p>Beim Heliumatom haben wir die Energie des Grundzustands berechnet, bevor wir überhaupt den Spin eingeführt haben. Als wir die Spinfunktion nachträglich ergänzt haben, blieb die Energie unverändert. Können wir daraus schließen, dass der Spin für die Energie keine Rolle spielt?</p>
 <p>Für <span class="math notranslate nohighlight">\(1s^2\)</span> fehlt uns der Vergleich. Beide Elektronen besetzen dasselbe räumliche Orbital und nur das Singulett ist erlaubt. Regen wir nun eines der beiden Elektronen in das <span class="math notranslate nohighlight">\(2s\)</span>-Orbital an. Für die Konfiguration <span class="math notranslate nohighlight">\(1s\,2s\)</span> sind sowohl das <a class="reference internal" href="spin_two_electrons.html"><span class="std std-doc">Singulett als auch das Triplett</span></a> erlaubt. <strong>Haben beide dieselbe Energie?</strong></p>
-<p>Bei der <a class="reference internal" href="hartree_minimization.html"><span class="std std-doc">Minimierung der Hartree-Energie</span></a> werden wir mit dem Newton-Verfahren drei stationäre Lösungen mit dem Charakter <span class="math notranslate nohighlight">\(1s^2\)</span>, <span class="math notranslate nohighlight">\(2s^2\)</span> und <span class="math notranslate nohighlight">\(3s^2\)</span> finden. Warum fehlt eine Lösung mit einem Elektron im <span class="math notranslate nohighlight">\(1s\)</span>- und einem im <span class="math notranslate nohighlight">\(2s\)</span>-Orbital?</p>
-<p>Im Hartree-Produkt für Helium variieren wir für <strong>beide</strong> Elektronen dasselbe Orbital <span class="math notranslate nohighlight">\(\phi\)</span>. Selbst wenn wir <span class="math notranslate nohighlight">\(\phi=c_a a+c_b b\)</span> aus zwei verschiedenen Orbitalen bilden, erhalten wir</p>
+<p>Erinnern wir uns an unsere <a class="reference internal" href="hartree_minimization.html"><span class="std std-doc">Minimierung der Hartree-Energie</span></a>. Das Newton-Verfahren lieferte uns drei stationäre Lösungen mit dem Charakter <span class="math notranslate nohighlight">\(1s^2\)</span>, <span class="math notranslate nohighlight">\(2s^2\)</span> und <span class="math notranslate nohighlight">\(3s^2\)</span>. Warum haben wir keine Lösung mit einem Elektron im <span class="math notranslate nohighlight">\(1s\)</span>- und einem im <span class="math notranslate nohighlight">\(2s\)</span>-Orbital gefunden?</p>
+<p>Wir hatten für <strong>beide</strong> Elektronen dasselbe Orbital <span class="math notranslate nohighlight">\(\phi\)</span> variiert. Selbst wenn wir <span class="math notranslate nohighlight">\(\phi=c_a a+c_b b\)</span> aus zwei verschiedenen Orbitalen bilden, erhalten wir</p>
 <div class="math notranslate nohighlight">
 \[
 \phi(1)\phi(2)=c_a^2\,a(1)a(2)+c_b^2\,b(1)b(2)
@@ -1094,7 +1094,7 @@ E_{\mathrm T}&amp;=h_{aa}+h_{bb}+J_{ab}-K_{ab}.
 </section>
 <section id="wie-grosz-ist-die-aufspaltung-in-unserer-gauszbasis">
 <h2>6. Wie groß ist die Aufspaltung in unserer Gaußbasis?<a class="headerlink" href="#wie-grosz-ist-die-aufspaltung-in-unserer-gauszbasis" title="Permalink to this heading">#</a></h2>
-<p>Wir greifen unserem <a class="reference internal" href="first_qc_code.html"><span class="std std-doc">ersten Quantenchemieprogramm</span></a> vor und verwenden dieselben 15 Gaußfunktionen. Wir berechnen alle Integrale hier, damit sich die folgenden Zellen unabhängig vom ersten Teil ausführen lassen. Den Faktor <span class="math notranslate nohighlight">\(Z\)</span> im Kernpotential halten wir separat. So können wir dasselbe Programm anschließend für Lithium verwenden.</p>
+<p>Wir übernehmen die 15 Gaußfunktionen und die Integrale aus unserem <a class="reference internal" href="first_qc_code.html"><span class="std std-doc">ersten Quantenchemieprogramm</span></a>. Wir berechnen sie hier noch einmal, damit sich die folgenden Zellen unabhängig vom ersten Teil ausführen lassen. Den Faktor <span class="math notranslate nohighlight">\(Z\)</span> im Kernpotential halten wir separat. So können wir dasselbe Programm anschließend für Lithium verwenden.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -1114,7 +1114,7 @@ E_{\mathrm T}&amp;=h_{aa}+h_{bb}+J_{ab}-K_{ab}.
 </div>
 </div>
 </div>
-<p>Wir lösen die <a class="reference internal" href="hartree_equation.html"><span class="std std-doc">Hartree-Gleichung</span></a> für ein <strong>Zweielektronensystem</strong> und behalten die ersten beiden Orbitale der letzten Diagonalisierung. Die beiden Spalten von <code class="docutils literal notranslate"><span class="pre">Cmat</span></code> stammen aus demselben effektiven Hamiltonoperator und sind im Skalarprodukt mit <span class="math notranslate nohighlight">\(\mathbf S\)</span> orthonormal. Das zweite Orbital ist also nicht die separat optimierte <span class="math notranslate nohighlight">\(2s^2\)</span>-Lösung der Newton-Rechnung.</p>
+<p>Wir lösen wieder die <a class="reference internal" href="hartree_equation.html"><span class="std std-doc">Hartree-Gleichung</span></a> für ein <strong>Zweielektronensystem</strong>. Diesmal behalten wir auch das zweite Orbital der letzten Diagonalisierung. Die beiden Spalten von <code class="docutils literal notranslate"><span class="pre">Cmat</span></code> stammen aus demselben effektiven Hamiltonoperator und sind im Skalarprodukt mit <span class="math notranslate nohighlight">\(\mathbf S\)</span> orthonormal. Das zweite Orbital ist also nicht die separat optimierte <span class="math notranslate nohighlight">\(2s^2\)</span>-Lösung der Newton-Rechnung.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">hartree_orbitale</span><span class="p">(</span><span class="n">Z</span><span class="p">):</span>
@@ -1223,7 +1223,7 @@ Aufspaltung       0.05806202 Eh
 </div>
 </div>
 </div>
-<p>Für <span class="math notranslate nohighlight">\(1s^2\)</span> erhalten wir dieselbe Energie, die wir später im ersten Quantenchemieprogramm berechnen werden. Für <span class="math notranslate nohighlight">\(1s\,2s\)</span> ist <span class="math notranslate nohighlight">\(K_{ab}\)</span> positiv. Das Triplett liegt also tiefer. Wie gut stimmt der Abstand mit dem Spektrum überein? Dazu rechnen wir die Differenz der Gesamtenergien in Wellenzahlen um.</p>
+<p>Für <span class="math notranslate nohighlight">\(1s^2\)</span> erhalten wir zur Kontrolle dieselbe Energie wie in der früheren Hartree-Rechnung. Für <span class="math notranslate nohighlight">\(1s\,2s\)</span> ist <span class="math notranslate nohighlight">\(K_{ab}\)</span> positiv. Das Triplett liegt also tiefer. Wie gut stimmt der Abstand mit dem Spektrum überein? Dazu rechnen wir die Differenz der Gesamtenergien in Wellenzahlen um.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">physical_constants</span>
@@ -1355,6 +1355,7 @@ I_1^{\mathrm{SD}}(\mathrm{Li})
 <p>Wie würde sich die Ionisierungsenergie ändern, wenn wir die Energie des neutralen Lithium-Atoms bei gleichbleibender Energie von <span class="math notranslate nohighlight">\(\mathrm{Li}^+\)</span> weiter senken könnten? Welchen Spielraum haben wir dafür nach dem Variationsprinzip?</p>
 <p>Jetzt liegt unsere Energie um etwa <span class="math notranslate nohighlight">\(0{,}1134\,E_{\mathrm h}\)</span> <strong>oberhalb</strong> der Grundzustandsenergie. Der Hamiltonoperator für das neutrale Lithiumatom ist derselbe wie zu Beginn. Geändert hat sich, über welche Funktionen wir variieren dürfen.</p>
 <p>Damit haben wir eine konkrete Aufgabe für das <a class="reference internal" href="hartree_fock.html"><span class="std std-doc">Kapitel über Hartree-Fock</span></a>. Bisher haben wir die Orbitale des Ions <span class="math notranslate nohighlight">\(\mathrm{Li}^+\)</span> einfach übernommen. Wie weit können wir die Energie des neutralen Atoms noch senken, wenn wir die Orbitale der Slater-Determinante selbst variieren und dabei ihre Orthonormalität erhalten? Das ist das Variationsproblem der <strong>Hartree-Fock-Methode</strong>.</p>
+<p>Im <a class="reference internal" href="spin.html"><span class="std std-doc">nächsten Kapitel</span></a> gehen wir zunächst der Frage nach, was sich hinter den beiden Zuständen <span class="math notranslate nohighlight">\(\alpha\)</span> und <span class="math notranslate nohighlight">\(\beta\)</span> verbirgt. Wie lässt sich der Spin eines Elektrons messen?</p>
 </section>
 </section>
 </section>
@@ -1390,20 +1391,20 @@ I_1^{\mathrm{SD}}(\mathrm{Li})
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="correlation_hylleraas.html"
+       href="hartree_minimization.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Elektronenkorrelation</p>
+        <p class="prev-next-title">Direkte Minimierung der Hartree-Energie und Konvergenz</p>
       </div>
     </a>
     <a class="right-next"
-       href="molekuelorbitale.html"
+       href="spin.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Ausblick: Molekülorbitale</p>
+        <p class="prev-next-title">Spin: Einführung</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
