@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Das Versagen der Hartree-Methode und der Weg zum Pauli-Prinzip &#8212; Quantenchemie</title>
+    <title>Das Pauli-Prinzip – von Helium zu Lithium &#8212; Quantenchemie</title>
   
   
   
@@ -235,7 +235,7 @@
 <li class="toctree-l1"><a class="reference internal" href="hookes_atom.html">Das Hooke-Atom: ein exakt lösbares Zweielektronenproblem</a></li>
 <li class="toctree-l1"><a class="reference internal" href="helium_atom.html">Das Helium-Atom</a></li>
 <li class="toctree-l1"><a class="reference internal" href="correlation_hylleraas.html">Elektronenkorrelation</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Das Versagen der Hartree-Methode und der Weg zum Pauli-Prinzip</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Das Pauli-Prinzip – von Helium zu Lithium</a></li>
 <li class="toctree-l1"><a class="reference internal" href="molekuelorbitale.html">Ausblick: Molekülorbitale</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hartree_equation.html">Optimales Hartree-Produkt und Hartree-Gleichung</a></li>
 
@@ -498,7 +498,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Das Versagen der Hartree-Methode und der Weg zum Pauli-Prinzip</h1>
+    <h1>Das Pauli-Prinzip – von Helium zu Lithium</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -508,12 +508,35 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#das-versagen-der-hartree-methode-beim-lithiumatom">Das Versagen der Hartree-Methode beim Lithiumatom</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#helium-und-lithium-dieselbe-symmetrie-unterschiedlicher-erfolg">Helium und Lithium: dieselbe Symmetrie, unterschiedlicher Erfolg</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ein-gemeinsames-prinzip-muss-auch-fur-helium-gelten">Ein gemeinsames Prinzip muss auch für Helium gelten</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ein-zusatzliches-diskretes-label-spin">Ein zusätzliches diskretes Label: Spin</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wieder-lithium-zwei-elektronen-passen-hinein-drei-nicht">Wieder Lithium: Zwei Elektronen passen hinein, drei nicht</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#das-pauli-prinzip">Das Pauli-Prinzip</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wie-viel-energie-kostet-es-ein-elektron-zu-entfernen">1. Wie viel Energie kostet es, ein Elektron zu entfernen?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#die-vorhersage-fur-helium-und-lithium">Die Vorhersage für Helium und Lithium</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vergleich-mit-den-experimentellen-ionisierungsenergien-von-wasserstoff-bis-argon">Vergleich mit den experimentellen Ionisierungsenergien von Wasserstoff bis Argon</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#was-verraten-uns-die-gesamtenergien">Was verraten uns die Gesamtenergien?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uber-welche-funktionen-durfen-wir-variieren">Über welche Funktionen dürfen wir variieren?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#was-andert-sich-wenn-wir-zwei-elektronen-vertauschen">2. Was ändert sich, wenn wir zwei Elektronen vertauschen?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#was-fehlt-in-der-beschreibung-eines-elektrons">3. Was fehlt in der Beschreibung eines Elektrons?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zwei-elektronen-im-selben-raumlichen-orbital">Zwei Elektronen im selben räumlichen Orbital</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#drei-elektronen-im-selben-raumlichen-orbital">Drei Elektronen im selben räumlichen Orbital</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#das-pauli-prinzip">4. Das Pauli-Prinzip</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beeinflusst-der-spin-die-energie-des-heliumatoms">5. Beeinflusst der Spin die Energie des Heliumatoms?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zwei-raumliche-zustande-aus-denselben-orbitalen">Zwei räumliche Zustände aus denselben Orbitalen</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worin-unterscheiden-sich-die-beiden-energieerwartungswerte">Worin unterscheiden sich die beiden Energieerwartungswerte?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wie-grosz-ist-die-aufspaltung-in-unserer-gauszbasis">6. Wie groß ist die Aufspaltung in unserer Gaußbasis?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wo-wechselt-die-wellenfunktion-ihr-vorzeichen">Wo wechselt die Wellenfunktion ihr Vorzeichen?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#die-austauschenergie-aus-unseren-integralen">Die Austauschenergie aus unseren Integralen</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#noch-einmal-lithium-eine-zulassige-versuchsfunktion">7. Noch einmal Lithium – eine zulässige Versuchsfunktion</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#was-tragen-die-drei-paare-zur-energie-bei">Was tragen die drei Paare zur Energie bei?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wie-leicht-lasst-sich-lithium-nun-ionisieren">Wie leicht lässt sich Lithium nun ionisieren?</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -525,212 +548,814 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="das-versagen-der-hartree-methode-und-der-weg-zum-pauli-prinzip">
-<h1>Das Versagen der Hartree-Methode und der Weg zum Pauli-Prinzip<a class="headerlink" href="#das-versagen-der-hartree-methode-und-der-weg-zum-pauli-prinzip" title="Permalink to this heading">#</a></h1>
-<section id="das-versagen-der-hartree-methode-beim-lithiumatom">
-<h2>Das Versagen der Hartree-Methode beim Lithiumatom<a class="headerlink" href="#das-versagen-der-hartree-methode-beim-lithiumatom" title="Permalink to this heading">#</a></h2>
-<p>Nach der erfolgreichen Behandlung des Heliumatoms im Hartree-Ansatz liegt es nahe,
-die Methode auf das Lithiumatom anzuwenden und damit vielleicht bereits erste
-Strukturmerkmale des Periodensystems zu erklären. Wir werden jedoch sehen, dass die
-Hartree-Methode bei Lithium komplett versagt!</p>
-<p>Wie wir sehen werden, ist der Grund  <strong>fundamental</strong> und lässt sich nicht durch einfache Anpassungen der Hartree-Wellenfunktion beheben!</p>
-<p>Um das Versagen zu verdeutlichen, wenden wir zunächst die gleiche Methode an wie beim Heliumatom:
-Wir setzen also alle drei Elektronen in dasselbe
-räumliche Orbital und schreiben die Wellenfunktion als Produkt dieser Orbitale:</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="das-pauli-prinzip-von-helium-zu-lithium">
+<h1>Das Pauli-Prinzip – von Helium zu Lithium<a class="headerlink" href="#das-pauli-prinzip-von-helium-zu-lithium" title="Permalink to this heading">#</a></h1>
+<p>Wir haben am Beispiel des Helium-Atoms gesehen, dass man im Prinzip eine Wellenfunktion für die beiden Elektronen konstruieren kann, indem man sie in dasselbe räumliche Orbital setzt. Dann haben wir so lange an der Wellenfunktion gebastelt, bis wir mit zehn <a class="reference internal" href="correlation_hylleraas.html"><span class="std std-doc">Hylleraas-Funktionen</span></a> die Grundzustandsenergie auf etwa <span class="math notranslate nohighlight">\(0{,}00012\,E_{\mathrm h}\)</span> genau berechnen konnten!</p>
+<p>Wenn wir uns nun im Periodensystem um einen einzigen Platz weiterbewegen gelangen wir zum Lithium-Atom. Die Kernladung wächst dabei von zwei auf drei und die Anzahl der Elektronen erhöht sich auch von zwei auf drei. Der Kern zieht die Elektronen also noch stärker an. Der naheliegendste Gedanke wäre, auch das dritte Elektron in das gleiche räumliche Orbital zu setzen so dass wir den Grundzustand auf ähnliche Weise konstruieren könnten wie beim Helium-Atom. Der Ansatz für die Wellenfunktion wäre also in diesem Fall der folgende:</p>
 <div class="math notranslate nohighlight">
 \[
-\Psi(\mathbf r_1,\mathbf r_2,\mathbf r_3)
-= \phi_{1s}(\mathbf r_1)\,
-\phi_{1s}(\mathbf r_2)\,
-\phi_{1s}(\mathbf r_3).
+\Psi(\mathbf{r}_1, \mathbf{r}_2, \mathbf{r}_3) = \phi(\mathbf{r}_1)\phi(\mathbf{r}_2)\phi(\mathbf{r}_3)
 \]</div>
-<p>Es liegt nahe als ersten Ansatz das Lithiumatom ebenfalls mit einer wasserstoffartigen <span class="math notranslate nohighlight">\(1s\)</span>-Funktion zu beschreiben. Diese Funktion hat die Form</p>
+<p>Im Allgemeinen könnte man es versuchen, die Wellenfunktion für ein N-Elektronen-Atom als Produkt von N identischen räumlichen Orbitalen zu konstruieren:</p>
 <div class="math notranslate nohighlight">
 \[
-\phi_{1s}(\mathbf r)
-= \left(\frac{Z^3}{\pi}\right)^{1/2}\, e^{-Z r},
-\qquad r = |\mathbf r|.
+\Psi(\mathbf{r}_1, \mathbf{r}_2, \dots, \mathbf{r}_N) = \phi(\mathbf{r}_1)\phi(\mathbf{r}_2)\dots\phi(\mathbf{r}_N)
 \]</div>
-<p>Der elektronische Hamiltonoperator für nun drei Elektronen lautet in atomaren Einheiten</p>
+<p>Wir untersuchen im folgenden, ob dieser Ansatz für das Lithium-Atom tatsächlich funktioniert.</p>
+<section id="wie-viel-energie-kostet-es-ein-elektron-zu-entfernen">
+<h2>1. Wie viel Energie kostet es, ein Elektron zu entfernen?<a class="headerlink" href="#wie-viel-energie-kostet-es-ein-elektron-zu-entfernen" title="Permalink to this heading">#</a></h2>
+<p>Der Lithiumkern zieht die Elektronen stärker an als der Heliumkern. Andererseits wird jedes Elektron im Lithium-Atom von zwei anderen Elektronen abgestoßen, im Helium-Atom nur von einem. Lässt sich ein Elektron leichter aus dem Helium-Atom oder aus dem Lithium-Atom entfernen?</p>
+<p>Um das herauszufinden, berechnen wir zunächst die <strong>erste Ionisierungsenergie</strong>. Wir bringen ein Elektron so weit vom Atom weg, dass es mit dem zurückbleibenden Ion nicht mehr wechselwirkt. Bezeichnen wir die Grundzustandsenergie eines Atoms oder Ions mit <span class="math notranslate nohighlight">\(N\)</span> Elektronen und der Kernladungszahl <span class="math notranslate nohighlight">\(Z\)</span> mit <span class="math notranslate nohighlight">\(E_0(N,Z)\)</span>, so gilt</p>
 <div class="math notranslate nohighlight">
 \[
-\hat H
-= \sum_{i=1}^3\left(
--\frac12 \nabla_i^2
- - \frac{Z}{r_i}
-\right)
-+
-\sum_{i&lt;j} \frac{1}{r_{ij}}.
+I_1(Z)=E_0(Z-1,Z)-E_0(Z,Z).
 \]</div>
-<p>Für die wasserstoffartige <span class="math notranslate nohighlight">\(1s\)</span>-Funktion kennen wir bereits den Erwartungswert des
-Einelektronenoperators:</p>
+<p>Bei der Ionisierung bleibt die <strong>Kernladung</strong> unverändert. Für Lithium müssen wir also <span class="math notranslate nohighlight">\(E_0(2,3)\)</span> und <span class="math notranslate nohighlight">\(E_0(3,3)\)</span> berechnen. Das Ion <span class="math notranslate nohighlight">\(\mathrm{Li}^+\)</span> hat genauso viele Elektronen wie das Helium-Atom.</p>
+<p>Für <span class="math notranslate nohighlight">\(N\)</span> Elektronen und die Kernladungszahl <span class="math notranslate nohighlight">\(Z\)</span> lautet unser Hamiltonoperator</p>
 <div class="math notranslate nohighlight">
 \[
-\langle \hat h \rangle_{1s}
-=
-\left\langle
--\frac12\nabla^2 - \frac{Z}{r}
-\right\rangle_{1s}
-= -\frac{Z^2}{2}.
+\hat H=\sum_{i=1}^{N}\left(-\frac12\nabla_i^2-\frac{Z}{r_i}\right)
+       +\sum_{i&lt;j}\frac{1}{r_{ij}}.
 \]</div>
-<p>Damit ergibt sich für drei Elektronen im selben Orbital der Erwartungswert des Einelektronenanteils der Gesamtenergie:</p>
+<p>Wir verwenden wieder das normierte <span class="math notranslate nohighlight">\(1s\)</span>-Orbital mit dem variablen Exponenten <span class="math notranslate nohighlight">\(\zeta\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[
-E_{\text{1-el}}
-= 3\left(-\frac{Z^2}{2}\right)
-= -\frac{3Z^2}{2}.
+\phi_\zeta(\mathbf r)=\left(\frac{\zeta^3}{\pi}\right)^{1/2}e^{-\zeta r}
 \]</div>
-<p>Die Coulomb-Wechselwirkung zweier Elektronen im selben Orbital beträgt wie bei Heliumatom berechnet:</p>
+<p>und bilden das räumliche Produkt <span class="math notranslate nohighlight">\(\Phi_N=\phi_\zeta(\mathbf r_1)\cdots\phi_\zeta(\mathbf r_N)\)</span>. Die beiden benötigten Integrale kennen wir schon von Helium. Jedes Elektron trägt <span class="math notranslate nohighlight">\(\zeta^2/2-Z\zeta\)</span> zur Einteilchenenergie bei. Für <strong>jedes Paar</strong> kommt das Coulomb-Integral <span class="math notranslate nohighlight">\(5\zeta/8\)</span> hinzu.</p>
+<p>Wie viele Paare gibt es bei Lithium? Wir können die Elektronen <span class="math notranslate nohighlight">\(1\)</span> und <span class="math notranslate nohighlight">\(2\)</span>, <span class="math notranslate nohighlight">\(1\)</span> und <span class="math notranslate nohighlight">\(3\)</span> sowie <span class="math notranslate nohighlight">\(2\)</span> und <span class="math notranslate nohighlight">\(3\)</span> kombinieren. Damit erhalten wir</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+E_{\mathrm{He}}(\zeta)&amp;=2\left(\frac{\zeta^2}{2}-2\zeta\right)+\frac58\zeta,\\
+E_{\mathrm{Li}}(\zeta)&amp;=3\left(\frac{\zeta^2}{2}-3\zeta\right)+3\frac58\zeta.
+\end{aligned}
+\end{split}\]</div>
+<p>Die optimale Wahl von <span class="math notranslate nohighlight">\(\zeta\)</span> ergibt sich aus der Minimierung der Energie <span class="math notranslate nohighlight">\(E_{\mathrm{Li}}(\zeta)\)</span>. Wir variieren <span class="math notranslate nohighlight">\(\zeta\)</span> und lassen die Kernladung unverändert.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="n">zeta</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="s2">"zeta"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">product_energy</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">Z</span><span class="p">):</span>
+    <span class="n">paare</span> <span class="o">=</span> <span class="n">N</span> <span class="o">*</span> <span class="p">(</span><span class="n">N</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="n">N</span> <span class="o">*</span> <span class="p">(</span><span class="n">zeta</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">Z</span><span class="o">*</span><span class="n">zeta</span><span class="p">)</span> <span class="o">+</span> <span class="n">paare</span> <span class="o">*</span> <span class="mi">5</span><span class="o">*</span><span class="n">zeta</span> <span class="o">/</span> <span class="mi">8</span>
+
+<span class="n">E_He</span> <span class="o">=</span> <span class="n">product_energy</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">E_Li</span> <span class="o">=</span> <span class="n">product_energy</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">atom</span><span class="p">,</span> <span class="n">Z</span><span class="p">,</span> <span class="n">E</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"He"</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">E_He</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Li"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">E_Li</span><span class="p">)]:</span>
+    <span class="n">z_opt</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">E</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">zeta</span><span class="p">),</span> <span class="n">zeta</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">atom</span><span class="si">}</span><span class="s2">    E(ζ = Z) = </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">E</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span><span class="w"> </span><span class="n">Z</span><span class="p">))</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2"> Eh"</span>
+          <span class="sa">f</span><span class="s2">"    ζ_opt = </span><span class="si">{</span><span class="n">z_opt</span><span class="si">}</span><span class="s2">    E_min = </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">E</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span><span class="w"> </span><span class="n">z_opt</span><span class="p">))</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2"> Eh"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>He    E(ζ = Z) =  -2.750000 Eh    ζ_opt = 27/16    E_min =  -2.847656 Eh
+Li    E(ζ = Z) =  -7.875000 Eh    ζ_opt = 19/8    E_min =  -8.460938 Eh
+</pre></div>
+</div>
+</div>
+</div>
+<section id="die-vorhersage-fur-helium-und-lithium">
+<h3>Die Vorhersage für Helium und Lithium<a class="headerlink" href="#die-vorhersage-fur-helium-und-lithium" title="Permalink to this heading">#</a></h3>
+<p>Für <span class="math notranslate nohighlight">\(\mathrm{Li}^+\)</span> setzen wir in der Heliumrechnung einfach <span class="math notranslate nohighlight">\(Z=3\)</span>. Das verbleibende Elektronenpaar kann sich nach der Ionisierung näher am Kern aufhalten. Deshalb optimieren wir den Exponenten <span class="math notranslate nohighlight">\(\zeta\)</span> für das Atom und sein Ion <strong>getrennt</strong>.</p>
+<p>Wir können uns die Rechnung gleich für alle Atome des Periodensystems überlegen. Bei <span class="math notranslate nohighlight">\(N\)</span> Elektronen gibt es <span class="math notranslate nohighlight">\(N(N-1)/2\)</span> Paare. Wenn wir ohne Pauli-Prinzip alle Elektronen in dasselbe <span class="math notranslate nohighlight">\(1s\)</span>-Orbital setzen, erhalten wir in atomaren Einheiten</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+E(N,Z;\zeta)
+&amp;=N\left(\frac{\zeta^2}{2}-Z\zeta\right)
+  +\frac{N(N-1)}{2}\,\frac{5\zeta}{8},\\
+\frac{\partial E}{\partial\zeta}
+&amp;=N\left(\zeta-Z+\frac{5}{16}(N-1)\right).
+\end{aligned}
+\end{split}\]</div>
+<p>Damit folgen für <span class="math notranslate nohighlight">\(N\geq 1\)</span> der optimale Exponent und die zugehörige Energie</p>
 <div class="math notranslate nohighlight">
 \[
-J = \left\langle \frac{1}{r_{12}} \right\rangle_{1s,1s}
-= \frac{5}{8} Z.
+\zeta_{\mathrm{opt}}(N,Z)=Z-\frac{5}{16}(N-1),\qquad
+E_{\min}(N,Z)=-\frac{N}{2}\left[Z-\frac{5}{16}(N-1)\right]^2.
 \]</div>
-<p>Im Lithiumfall gibt es aber drei mögliche Elektronenpaare, sodass</p>
+<p>Beim Übergang von <span class="math notranslate nohighlight">\(\mathrm{Li}\)</span> zu <span class="math notranslate nohighlight">\(\mathrm{Li}^+\)</span> wächst der Exponent von <span class="math notranslate nohighlight">\(19/8\)</span> auf <span class="math notranslate nohighlight">\(43/16\)</span>. Wir setzen den jeweiligen Exponenten in unsere Funktion <code class="docutils literal notranslate"><span class="pre">product_energy</span></code> ein und berechnen die Energiedifferenz. Für den Vergleich mit spektroskopischen Daten rechnen wir Hartree in Elektronenvolt um.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">physical_constants</span>
+
+<span class="n">hartree_in_eV</span> <span class="o">=</span> <span class="n">physical_constants</span><span class="p">[</span><span class="s2">"Hartree energy in eV"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">product_minimum</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">Z</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">N</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>                         <span class="c1"># Bei H⁺ bleibt nur der Kern übrig.</span>
+        <span class="k">return</span> <span class="n">sp</span><span class="o">.</span><span class="n">S</span><span class="o">.</span><span class="n">Zero</span>
+    <span class="n">z_opt</span> <span class="o">=</span> <span class="n">Z</span> <span class="o">-</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">N</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">product_energy</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">Z</span><span class="p">)</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span> <span class="n">z_opt</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ionization_energy</span><span class="p">(</span><span class="n">Z</span><span class="p">):</span>
+    <span class="n">atom</span> <span class="o">=</span> <span class="n">product_minimum</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">Z</span><span class="p">)</span>
+    <span class="n">ion</span> <span class="o">=</span> <span class="n">product_minimum</span><span class="p">(</span><span class="n">Z</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">Z</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">ion</span> <span class="o">-</span> <span class="n">atom</span><span class="p">)</span> <span class="o">*</span> <span class="n">hartree_in_eV</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Atom     E(Atom) / Eh     E(Ion) / Eh     I₁ / eV"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">Z</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"H"</span><span class="p">,</span> <span class="s2">"He"</span><span class="p">,</span> <span class="s2">"Li"</span><span class="p">],</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="n">atom</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">product_minimum</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">Z</span><span class="p">))</span>
+    <span class="n">ion</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">product_minimum</span><span class="p">(</span><span class="n">Z</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">Z</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">atom</span><span class="si">:</span><span class="s2">16.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">ion</span><span class="si">:</span><span class="s2">15.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">ionization_energy</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span><span class="si">:</span><span class="s2">11.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Atom     E(Atom) / Eh     E(Ion) / Eh     I₁ / eV
+H          -0.500000        0.000000       13.61
+He         -2.847656       -2.000000       23.07
+Li         -8.460938       -7.222656       33.70
+</pre></div>
+</div>
+</div>
+</div>
+<p>Nach unserer Rechnung müssten wir bei Lithium rund <span class="math notranslate nohighlight">\(10{,}63\,\mathrm{eV}\)</span> <strong>mehr</strong> aufwenden als bei Helium. Wie geht es weiter, wenn wir die Kernladung und die Elektronenzahl jeweils um eins erhöhen?</p>
+<p>Setzen wir für das Ion <span class="math notranslate nohighlight">\(N=Z-1\)</span> und für das neutrale Atom <span class="math notranslate nohighlight">\(N=Z\)</span> in <span class="math notranslate nohighlight">\(E_{\min}\)</span> ein und bilden die Differenz, erhalten wir</p>
 <div class="math notranslate nohighlight">
 \[
-E_{\text{ee}}
-= 3J
-= 3 \cdot \frac{5}{8} Z
-= \frac{15}{8} Z.
+\boxed{I_1^{\mathrm{Produkt}}(Z)=
+\frac{11Z^2+145Z+100}{512}\,E_{\mathrm h}.}
 \]</div>
-<p>Die Gesamtenergie hat somit den folgenden Wert</p>
+<p>Bei jedem Schritt im Periodensystem wächst die vorhergesagte Ionisierungsenergie.</p>
+</section>
+<section id="vergleich-mit-den-experimentellen-ionisierungsenergien-von-wasserstoff-bis-argon">
+<h3>Vergleich mit den experimentellen Ionisierungsenergien von Wasserstoff bis Argon<a class="headerlink" href="#vergleich-mit-den-experimentellen-ionisierungsenergien-von-wasserstoff-bis-argon" title="Permalink to this heading">#</a></h3>
+<p>Die folgenden Referenzwerte in eV stammen aus der <a class="reference external" href="https://physics.nist.gov/cgi-bin/ASD/ie.pl?at_num_out=on&amp;amp;e_out=0&amp;amp;el_name_out=on&amp;amp;format=0&amp;amp;level_out=on&amp;amp;order=0&amp;amp;shells_out=on&amp;amp;spectra=H-Zn+I&amp;amp;submit=Retrieve+Data&amp;amp;units=1">NIST Atomic Spectra Database, neutrale Atome im Grundzustand</a>. Wir tragen zunächst beide Kurven im selben Maßstab auf. Darunter betrachten wir die NIST-Werte noch einmal mit vergrößerter Energieskala.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">elemente</span> <span class="o">=</span> <span class="s2">"H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar"</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="n">I_nist</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+    <span class="mf">13.598435</span><span class="p">,</span> <span class="mf">24.587389</span><span class="p">,</span>                                          <span class="c1"># H bis He</span>
+     <span class="mf">5.391715</span><span class="p">,</span>  <span class="mf">9.322699</span><span class="p">,</span>  <span class="mf">8.298019</span><span class="p">,</span> <span class="mf">11.260288</span><span class="p">,</span>                    <span class="c1"># Li bis C</span>
+    <span class="mf">14.534130</span><span class="p">,</span> <span class="mf">13.618055</span><span class="p">,</span> <span class="mf">17.422820</span><span class="p">,</span> <span class="mf">21.564541</span><span class="p">,</span>                    <span class="c1"># N bis Ne</span>
+     <span class="mf">5.139077</span><span class="p">,</span>  <span class="mf">7.646236</span><span class="p">,</span>  <span class="mf">5.985769</span><span class="p">,</span>  <span class="mf">8.151680</span><span class="p">,</span>                    <span class="c1"># Na bis Si</span>
+    <span class="mf">10.486686</span><span class="p">,</span> <span class="mf">10.360017</span><span class="p">,</span> <span class="mf">12.967633</span><span class="p">,</span> <span class="mf">15.759612</span>                     <span class="c1"># P bis Ar</span>
+<span class="p">])</span>
+<span class="n">kernladungen</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">elemente</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">I_produkt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">ionization_energy</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span> <span class="k">for</span> <span class="n">Z</span> <span class="ow">in</span> <span class="n">kernladungen</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">oben</span><span class="p">,</span> <span class="n">unten</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+
+<span class="n">oben</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kernladungen</span><span class="p">,</span> <span class="n">I_produkt</span><span class="p">,</span> <span class="s2">"s-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#b34819"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">mfc</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">mew</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span>
+          <span class="n">label</span><span class="o">=</span><span class="s2">"Produkt aus N gleichen 1s-Orbitalen"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="p">(</span><span class="n">oben</span><span class="p">,</span> <span class="n">unten</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kernladungen</span><span class="p">,</span> <span class="n">I_nist</span><span class="p">,</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#086c78"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"NIST"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$I_1$ in eV"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">18.4</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+
+<span class="n">oben</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Erste Ionisierungsenergie ohne Pauli-Prinzip und im Experiment"</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">355</span><span class="p">))</span>
+<span class="n">oben</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">unten</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Erste Ionisierungsenergien nach NIST"</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">29</span><span class="p">),</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Kernladungszahl Z"</span><span class="p">)</span>
+<span class="n">unten</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="n">kernladungen</span><span class="p">,</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">el</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">Z</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">Z</span><span class="p">,</span> <span class="n">el</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">elemente</span><span class="p">,</span> <span class="mi">1</span><span class="p">)])</span>
+<span class="k">for</span> <span class="n">Z</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">18</span><span class="p">]:</span>
+    <span class="n">wert</span> <span class="o">=</span> <span class="n">I_nist</span><span class="p">[</span><span class="n">Z</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">dy</span> <span class="o">=</span> <span class="o">-</span><span class="mi">17</span> <span class="k">if</span> <span class="n">Z</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span> <span class="k">else</span> <span class="mi">9</span>
+    <span class="n">unten</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">wert</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">","</span><span class="p">),</span> <span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">wert</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dy</span><span class="p">),</span>
+                   <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#074d58"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/3df43f8aa95f8a58658e61383631a8821f8f533ffe09f56d30d19c9a2e6213d7.png" src="_images/3df43f8aa95f8a58658e61383631a8821f8f533ffe09f56d30d19c9a2e6213d7.png" />
+</div>
+</div>
+<p><strong>Lithium lässt sich viel leichter ionisieren als Helium.</strong> Unser Produktansatz sagt einen Anstieg von <span class="math notranslate nohighlight">\(23{,}07\)</span> auf <span class="math notranslate nohighlight">\(33{,}70\,\mathrm{eV}\)</span> voraus. Im Experiment fällt die erste Ionisierungsenergie von <span class="math notranslate nohighlight">\(24{,}59\)</span> auf <span class="math notranslate nohighlight">\(5{,}39\,\mathrm{eV}\)</span>. Bei Neon und Natrium wiederholt sich der Einbruch. Selbst die kleineren Unregelmäßigkeiten im Verlauf der Ionisierungsenergien wiederholen sich. Siehe dazu die Übergänge von Be zu B und von N zu O mit den entsprechenden Übergängen in der nächsten Periode!</p>
+<p>Die Abstoßung zwischen allen Elektronenpaaren haben wir berücksichtigt. Trotzdem fehlt in unserem Produktansatz jede Spur der Periodizität. Warum lässt sich aus dem Lithium-Atom ein Elektron so leicht entfernen, obwohl sein Kern stärker geladen ist als der von Helium?</p>
+</section>
+<section id="was-verraten-uns-die-gesamtenergien">
+<h3>Was verraten uns die Gesamtenergien?<a class="headerlink" href="#was-verraten-uns-die-gesamtenergien" title="Permalink to this heading">#</a></h3>
+<p>Was sagt uns die viel zu große Ionisierungsenergie von Lithium über die Qualität unserer Wellenfunktion? Wir haben die Differenz zweier Näherungsenergien gebildet. Selbst wenn beide Energien obere Schranken für die jeweiligen Grundzustandsenergien wären, könnte ihre Differenz zu groß oder zu klein sein.</p>
+<p>Schauen wir uns deshalb die <strong>Gesamtenergien</strong> der neutralen Atome Helium und Lithium einzeln an.</p>
+<p>Für Helium finden wir den vertrauten Wert <span class="math notranslate nohighlight">\(\zeta_{\mathrm{opt}}=27/16\)</span>. Bei Lithium liegt das Minimum bei</p>
 <div class="math notranslate nohighlight">
 \[
-E(Z)
-= -\frac{3Z^2}{2} + \frac{15}{8} Z.
+\zeta_{\mathrm{opt}}=\frac{19}{8},\qquad
+E_{\mathrm{Li}}\!\left(\frac{19}{8}\right)=-\frac{1083}{128}\,E_{\mathrm h}
+=-8{,}4609375\,E_{\mathrm h}.
 \]</div>
-<p>Für Lithium <span class="math notranslate nohighlight">\(Z=3\)</span> erhält man den Wert</p>
+<p>Wir tragen die Differenz <span class="math notranslate nohighlight">\(E(\zeta)-E_\mathrm{ref}\)</span> auf. Auf welcher Seite der Nulllinie müsste die Kurve nach dem Variationsprinzip liegen?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">E_ref_He</span> <span class="o">=</span> <span class="o">-</span><span class="mf">2.90372438</span>
+<span class="n">E_ref_Li</span> <span class="o">=</span> <span class="o">-</span><span class="mf">7.47806032391</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+<span class="n">daten</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"Helium"</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">E_He</span><span class="p">,</span> <span class="n">E_ref_He</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Lithium"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">E_Li</span><span class="p">,</span> <span class="n">E_ref_Li</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">atom</span><span class="p">,</span> <span class="n">Z</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">ref</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">daten</span><span class="p">):</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">lambdify</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span> <span class="n">E</span> <span class="o">-</span> <span class="n">ref</span><span class="p">,</span> <span class="s2">"numpy"</span><span class="p">)</span>
+    <span class="n">z0</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">E</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">zeta</span><span class="p">),</span> <span class="n">zeta</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">z0</span> <span class="o">-</span> <span class="mf">0.94</span><span class="p">,</span> <span class="n">z0</span> <span class="o">+</span> <span class="mf">0.94</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#394757"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">f</span><span class="p">(</span><span class="n">z</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#086c78"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.6</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">f</span><span class="p">(</span><span class="n">Z</span><span class="p">),</span> <span class="s2">"s"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#3e507c"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$\zeta=Z$"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">z0</span><span class="p">,</span> <span class="n">f</span><span class="p">(</span><span class="n">z0</span><span class="p">),</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#b34819"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Minimum"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="p">(</span><span class="n">z0</span><span class="p">)</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2">"</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">","</span><span class="p">),</span> <span class="p">(</span><span class="n">z0</span><span class="p">,</span> <span class="n">f</span><span class="p">(</span><span class="n">z0</span><span class="p">)),</span>
+                <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">=</span><span class="s2">"#923713"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">atom</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Orbitalexponent $\zeta$"</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">1.12</span><span class="p">,</span> <span class="mf">1.12</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.15</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$(E - E_{\mathrm</span><span class="si">{ref}</span><span class="s2">})\,/\,E_{\mathrm</span><span class="si">{h}</span><span class="s2">}$"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper center"</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/32b8065f709ff652f51f9256578469aac20777044d042d916229eb87bf9ee6e3.png" src="_images/32b8065f709ff652f51f9256578469aac20777044d042d916229eb87bf9ee6e3.png" />
+</div>
+</div>
+<p>Das Minimum liegt bei Helium um <span class="math notranslate nohighlight">\(0{,}0561\,E_{\mathrm h}\)</span> über der gestrichelten Linie. Bei Lithium liegt bereits der erste Versuch mit <span class="math notranslate nohighlight">\(\zeta=3\)</span> um <span class="math notranslate nohighlight">\(0{,}397\,E_{\mathrm h}\)</span> darunter. Durch die Optimierung entfernen wir uns noch weiter von der Referenzenergie. Die Abweichung beträgt jetzt fast ein ganzes Hartree!</p>
+<p><strong>Es sieht so aus, als hätten wir beim Anwenden des Variationsprinzips eine Voraussetzung übersehen.</strong></p>
+</section>
+<section id="uber-welche-funktionen-durfen-wir-variieren">
+<h3>Über welche Funktionen dürfen wir variieren?<a class="headerlink" href="#uber-welche-funktionen-durfen-wir-variieren" title="Permalink to this heading">#</a></h3>
+<p>Erinnern wir uns an den Beweis des <a class="reference internal" href="variational_principle.html"><span class="std std-doc">Variationsprinzips</span></a>. Im Fall eines diskreten Spektrums haben wir die normierte Versuchsfunktion in einer vollständigen Orthonormalbasis aus Eigenfunktionen entwickelt,</p>
 <div class="math notranslate nohighlight">
 \[
-E(3)
-= -\frac{27}{2} + \frac{45}{8}
-= -\frac{63}{8}
-= -7.875\ \text{Hartree}.
+\Psi_{\mathrm{test}}=\sum_i c_i\Psi_i
+\quad\Longrightarrow\quad
+E[\Psi_{\mathrm{test}}]=\sum_i |c_i|^2 E_i
+\ge E_0\underbrace{\sum_i |c_i|^2}_{=1}.
 \]</div>
-<p>Diesen Wert kann man direkt mit dem experimentellen Wert vergleichen. Die experimentell bestimmte Gesamtbindungsenergie des Lithiumatoms ergibt sich aus der Summe seiner drei aufeinanderfolgenden Ionisierungsenergien. Man erhält den experimentellen Wert für die Gesamtenergie des Lithiumatoms:</p>
+<p><strong>Vollständig in welchem Raum?</strong> Wenn <span class="math notranslate nohighlight">\(E_0\)</span> die Grundzustandsenergie des Lithiumatoms sein soll, dann müssen die <span class="math notranslate nohighlight">\(\Psi_i\)</span> die zulässigen Zustände von drei Elektronen aufspannen. Die erste Gleichung setzt voraus, dass unsere Versuchsfunktion zu diesem Raum gehört.</p>
+<p>Wir haben unser Produkt sorgfältig normiert. Ob es sich überhaupt zu einem Zustand dreier Elektronen ergänzen lässt, haben wir noch nie gefragt. Welche Eigenschaft der Elektronen haben wir bisher außer Acht gelassen?</p>
+</section>
+</section>
+<section id="was-andert-sich-wenn-wir-zwei-elektronen-vertauschen">
+<h2>2. Was ändert sich, wenn wir zwei Elektronen vertauschen?<a class="headerlink" href="#was-andert-sich-wenn-wir-zwei-elektronen-vertauschen" title="Permalink to this heading">#</a></h2>
+<p>Wir haben den Elektronen Namen bzw. Nummern gegeben, um die Ableitungen und Abstände auseinanderhalten zu können. Welche der beiden Nummern wir zuerst vergeben, hat für das Atom keine Bedeutung.</p>
+<p>Betrachten wir zunächst nur die Ortskoordinaten. Der Operator <span class="math notranslate nohighlight">\(\hat P_{12}^{\mathrm{Ort}}\)</span> vertauscht die Argumente einer Funktion,</p>
 <div class="math notranslate nohighlight">
 \[
-E_0(\mathrm{Li})=-(I_1+I_2+I_3)\approx-7.478\,E_{\mathrm h}.
+(\hat P_{12}^{\mathrm{Ort}}\Phi)(\mathbf r_1,\mathbf r_2)
+=\Phi(\mathbf r_2,\mathbf r_1).
 \]</div>
-<p>Die hierfür benötigten Ionisierungsenergien sind in der <a class="reference external" href="https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html">NIST Atomic Spectra Database</a> zusammengestellt.</p>
-<p>Zum Vergleich fassen wir die Werte in einer kleinen Tabelle zusammen:</p>
+<p>Dabei tauschen die beiden kinetischen Energien und die beiden Kernanziehungsterme ihre Rollen. Der Abstand <span class="math notranslate nohighlight">\(r_{12}\)</span> bleibt unverändert. Damit gilt</p>
+<div class="math notranslate nohighlight">
+\[
+[\hat H,\hat P_{12}^{\mathrm{Ort}}]=0,\qquad
+(\hat P_{12}^{\mathrm{Ort}})^2=\hat 1.
+\]</div>
+<p>Wir sehen also, dass der Operator der die Ortskoordinaten der beiden Elektronen vertauscht, mit dem Hamiltonoperator kommutiert.
+Es existieren also gemeinsame Eigenfunktionen von Hamiltonoperator und Vertauschungsoperator. Der Vertauschungsoperator hat die Eigenschaft, dass zweimaliges Vertauschen die ursprüngliche Funktion zurückliefert. Daraus folgt, dass die Eigenwerte des Vertauschungsoperators nur <span class="math notranslate nohighlight">\(+1\)</span> oder <span class="math notranslate nohighlight">\(-1\)</span> sein können und die Eigenfunktionen entweder symmetrisch oder antisymmetrisch unter Vertauschen der Elektronen sind:</p>
+<div class="math notranslate nohighlight">
+\[
+\hat P_{12}^{\mathrm{Ort}}\Phi(\mathbf r_1,\mathbf r_2)
+=\pm\Phi(\mathbf r_1,\mathbf r_2),
+\]</div>
+<p>wobei das Pluszeichen für symmetrische und das Minuszeichen für antisymmetrische Funktionen steht.</p>
+<p><strong>Hilft uns das, den Unterschied zwischen Helium und Lithium zu verstehen?</strong> Schauen wir uns noch einmal die beiden Produkte an, mit denen wir die Ionisierungsenergien berechnet haben. Schreiben wir kurz <span class="math notranslate nohighlight">\(\phi(i)=\phi_\zeta(\mathbf r_i)\)</span>, so lauten sie</p>
+<div class="math notranslate nohighlight">
+\[
+\Phi_2=\phi(1)\phi(2),\qquad
+\Phi_3=\phi(1)\phi(2)\phi(3).
+\]</div>
+<p>Vertauschen wir zwei Ortskoordinaten, so vertauschen wir lediglich zwei Faktoren im Produkt. Beide Funktionen haben also den Eigenwert <span class="math notranslate nohighlight">\(+1\)</span>. Mit der Forderung nach einer symmetrischen Ortsfunktion allein können wir unser Lithiumprodukt demnach nicht ausschließen. Es scheint auch so als ob der symmetrische Ansatz nur beim Helium funktioniert und bei allen anderen Atomen völlig falsche Ionisierungsenergien liefern würde. Kann es eigentlich sein, dass die Elektronen in Wirklichkeit die antisymmetrische Wellenfunktionen verlangen?</p>
+<p>Was passiert, wenn wir versuchsweise eine <strong>antisymmetrische Ortsfunktion</strong> verlangen? Dazu bilden wir die Differenz <span class="math notranslate nohighlight">\(\Phi-\hat P_{12}^{\mathrm{Ort}}\Phi\)</span>. Vertauschen wir <span class="math notranslate nohighlight">\(1\)</span> und <span class="math notranslate nohighlight">\(2\)</span> noch einmal, so tauschen die beiden Terme ihre Plätze und die Differenz wechselt ihr Vorzeichen. Probieren wir das mit unseren beiden Produkten aus.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\Phi_2-\hat P_{12}^{\mathrm{Ort}}\Phi_2
+&amp;=\phi(1)\phi(2)-\phi(2)\phi(1)=0,\\
+\Phi_3-\hat P_{12}^{\mathrm{Ort}}\Phi_3
+&amp;=\big[\phi(1)\phi(2)-\phi(2)\phi(1)\big]\phi(3)=0.
+\end{aligned}
+\end{split}\]</div>
+<p>Damit hätten wir zwar die Dreifachbesetzung des <span class="math notranslate nohighlight">\(1s\)</span>-Orbitals bei Lithium ausgeschlossen, aber auch die Doppelbesetzung bei Helium!</p>
+<p><strong>Wenn die vollständige Wellenfunktion beim Vertauschen zweier Elektronen ihr Vorzeichen wechseln soll, woher kann dann das Minuszeichen beim Helium kommen?</strong></p>
+</section>
+<section id="was-fehlt-in-der-beschreibung-eines-elektrons">
+<h2>3. Was fehlt in der Beschreibung eines Elektrons?<a class="headerlink" href="#was-fehlt-in-der-beschreibung-eines-elektrons" title="Permalink to this heading">#</a></h2>
+<p>Stellen wir uns einmal vor, jedes Elektron hätte außer seinem Ort im Raum noch eine Art <strong>inneren Schalter</strong> mit zwei Stellungen. Die beiden zugehörigen Zustände nennen wir einfach <span class="math notranslate nohighlight">\(\alpha\)</span> und <span class="math notranslate nohighlight">\(\beta\)</span>. Was sie physikalisch bedeuten, lassen wir vorläufig offen.</p>
+<p>Wie beschreiben wir einen solchen Schalter quantenmechanisch? Wir wählen <span class="math notranslate nohighlight">\(\alpha\)</span> und <span class="math notranslate nohighlight">\(\beta\)</span> als zwei orthonormale <strong>Basiszustände</strong>. Nach dem Superpositionsprinzip können wir daraus beliebige Linearkombinationen bilden. Ein normierter innerer Zustand hat also die Form</p>
+<div class="math notranslate nohighlight">
+\[
+\chi=c_\alpha\alpha+c_\beta\beta,\qquad
+|c_\alpha|^2+|c_\beta|^2=1.
+\]</div>
+<p>Wie viele innere Zustände gibt es also? Schon <span class="math notranslate nohighlight">\((\alpha+\beta)/\sqrt{2}\)</span> ist ein weiterer möglicher Zustand. Die beiden Schalterstellungen stehen für die <strong>zwei linear unabhängigen Zustände</strong>, aus denen wir alle anderen aufbauen können.</p>
+<p>Reicht diese einfache Annahme aus, um zu verstehen, warum wir zwei Elektronen in dasselbe räumliche Orbital setzen können, drei aber nicht?</p>
+<section id="zwei-elektronen-im-selben-raumlichen-orbital">
+<h3>Zwei Elektronen im selben räumlichen Orbital<a class="headerlink" href="#zwei-elektronen-im-selben-raumlichen-orbital" title="Permalink to this heading">#</a></h3>
+<p>Für zwei Elektronen gibt es vier Möglichkeiten, die beiden Schalter einzustellen. Als Basis für den inneren Teil der Wellenfunktion erhalten wir die vier Produkte</p>
+<div class="math notranslate nohighlight">
+\[
+\alpha\alpha,\qquad \alpha\beta,\qquad \beta\alpha,\qquad \beta\beta.
+\]</div>
+<p>Dabei schreiben wir <span class="math notranslate nohighlight">\(\alpha\beta\)</span> als Abkürzung für <span class="math notranslate nohighlight">\(\alpha(1)\beta(2)\)</span>. Was passiert mit diesen vier Produkten, wenn wir die Elektronen vertauschen?</p>
+<p><span class="math notranslate nohighlight">\(\alpha\alpha\)</span> und <span class="math notranslate nohighlight">\(\beta\beta\)</span> bleiben unverändert. Die beiden anderen Produkte tauschen ihre Plätze. <strong>Wie bekommen wir nun das gesuchte Minuszeichen?</strong> Bilden wir die Differenz der beiden gemischten Produkte, so erhalten wir nach der Vertauschung</p>
+<div class="math notranslate nohighlight">
+\[
+\beta\alpha-\alpha\beta=-(\alpha\beta-\beta\alpha).
+\]</div>
+<p>Da <span class="math notranslate nohighlight">\(\alpha\beta\)</span> und <span class="math notranslate nohighlight">\(\beta\alpha\)</span> orthogonal und normiert sind, müssen wir die Differenz noch durch <span class="math notranslate nohighlight">\(\sqrt{2}\)</span> teilen. Für den normierten antisymmetrischen inneren Zustand erhalten wir</p>
+<div class="math notranslate nohighlight">
+\[
+\chi_-=\frac{\alpha(1)\beta(2)-\beta(1)\alpha(2)}{\sqrt{2}}.
+\]</div>
+<p>Können wir jetzt noch sagen, welches Elektron sich im Zustand <span class="math notranslate nohighlight">\(\alpha\)</span> befindet? In <span class="math notranslate nohighlight">\(\chi_-\)</span> kommen beide Zuordnungen mit gleichem Gewicht und entgegengesetztem Vorzeichen vor.</p>
+<p>Damit können wir unsere symmetrische Ortsfunktion <span class="math notranslate nohighlight">\(\Phi_+\)</span> für Helium beibehalten. Beim Vertauschen der Elektronen vertauschen wir sowohl ihre Orte als auch die beiden Stellen im inneren Zustand. Für die vollständige Wellenfunktion ergibt sich also</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\Psi_{\mathrm{He}}(1,2)&amp;=\Phi_+(\mathbf r_1,\mathbf r_2)\,\chi_-(1,2),\\
+\Psi_{\mathrm{He}}(2,1)&amp;=\Phi_+(\mathbf r_2,\mathbf r_1)\,\chi_-(2,1)
+=-\Psi_{\mathrm{He}}(1,2).
+\end{aligned}
+\end{split}\]</div>
+<p><strong>Müssen wir die Energie des Heliumatoms neu berechnen?</strong> Unser Hamiltonoperator wirkt nur auf die Ortskoordinaten. Da <span class="math notranslate nohighlight">\(\alpha\beta\)</span> und <span class="math notranslate nohighlight">\(\beta\alpha\)</span> orthogonal sind, fallen die gemischten Terme weg. Vom inneren Zustand <span class="math notranslate nohighlight">\(\chi_-\)</span> bleibt im Erwartungswert nur die Summe der Betragsquadrate der beiden Koeffizienten übrig.</p>
+<div class="math notranslate nohighlight">
+\[
+E[\Psi_{\mathrm{He}}]
+=\left(\int d^3r_1\,d^3r_2\,\Phi_+^*\hat H\Phi_+\right)
+\underbrace{\left(\left|\frac{1}{\sqrt{2}}\right|^2+
+\left|-\frac{1}{\sqrt{2}}\right|^2\right)}_{=1}.
+\]</div>
+<p>Wir können also sowohl das Hartree-Produkt als auch unsere beste Hylleraas-Funktion mit demselben inneren Zustand <span class="math notranslate nohighlight">\(\chi_-\)</span> kombinieren. Alle bisher berechneten räumlichen Erwartungswerte bleiben erhalten.</p>
+</section>
+<section id="drei-elektronen-im-selben-raumlichen-orbital">
+<h3>Drei Elektronen im selben räumlichen Orbital<a class="headerlink" href="#drei-elektronen-im-selben-raumlichen-orbital" title="Permalink to this heading">#</a></h3>
+<p>Probieren wir dasselbe mit Lithium. Unser räumliches Produkt <span class="math notranslate nohighlight">\(1s^3\)</span> ist unter jeder Vertauschung symmetrisch. Der innere Zustand müsste daher bei <strong>jeder</strong> Vertauschung zweier Elektronen sein Vorzeichen wechseln.</p>
+<p>Können wir die Koeffizienten der acht Basiszustände so wählen, dass uns das gelingt? Wir beginnen mit der allgemeinsten Linearkombination</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\chi(1,2,3)={}&amp;
+ c_1\,\alpha\alpha\alpha+c_2\,\alpha\alpha\beta
++c_3\,\alpha\beta\alpha+c_4\,\alpha\beta\beta\\
+&amp;+c_5\,\beta\alpha\alpha+c_6\,\beta\alpha\beta
++c_7\,\beta\beta\alpha+c_8\,\beta\beta\beta.
+\end{aligned}
+\end{split}\]</div>
+<p><strong>Vertauschen wir zunächst die Elektronen <span class="math notranslate nohighlight">\(1\)</span> und <span class="math notranslate nohighlight">\(2\)</span>.</strong> Die vier Produkte, die mit <span class="math notranslate nohighlight">\(\alpha\alpha\)</span> oder <span class="math notranslate nohighlight">\(\beta\beta\)</span> beginnen, bleiben unverändert. Die übrigen Produkte tauschen paarweise ihre Plätze. Da die acht Basiszustände linear unabhängig sind, können wir in der Gleichung <span class="math notranslate nohighlight">\(\chi(2,1,3)=-\chi(1,2,3)\)</span> die Koeffizienten direkt vergleichen. Wir erhalten</p>
+<div class="math notranslate nohighlight">
+\[
+c_1=c_2=c_7=c_8=0,\qquad c_5=-c_3,\qquad c_6=-c_4.
+\]</div>
+<p>Setzen wir diese Beziehungen ein, so bleiben nur noch zwei freie Koeffizienten übrig.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\chi(1,2,3)
+&amp;=c_3(\alpha\beta\alpha-\beta\alpha\alpha)
+ +c_4(\alpha\beta\beta-\beta\alpha\beta)\\
+&amp;=\underbrace{[\alpha(1)\beta(2)-\beta(1)\alpha(2)]}_{\sqrt{2}\,\chi_-(1,2)}
+  [c_3\alpha(3)+c_4\beta(3)].
+\end{aligned}
+\end{split}\]</div>
+<p>Hier erkennen wir die antisymmetrische Kombination wieder, die wir für Helium gefunden haben. Können wir den Zustand des dritten Elektrons noch so wählen, dass auch <span class="math notranslate nohighlight">\(\chi(1,3,2)=-\chi(1,2,3)\)</span> gilt?</p>
+<p><strong>Vertauschen wir die Elektronen <span class="math notranslate nohighlight">\(2\)</span> und <span class="math notranslate nohighlight">\(3\)</span>.</strong> Die Produkte <span class="math notranslate nohighlight">\(\beta\alpha\alpha\)</span> und <span class="math notranslate nohighlight">\(\alpha\beta\beta\)</span> bleiben dabei unverändert. Sie haben also nach der Vertauschung immer noch die Koeffizienten <span class="math notranslate nohighlight">\(-c_3\)</span> und <span class="math notranslate nohighlight">\(c_4\)</span>. Der Vergleich mit <span class="math notranslate nohighlight">\(-\chi(1,2,3)\)</span> liefert daher</p>
+<div class="math notranslate nohighlight">
+\[
+-c_3=c_3,\qquad c_4=-c_4.
+\]</div>
+<p>Also gilt auch <span class="math notranslate nohighlight">\(c_3=c_4=0\)</span>. <strong>Es gibt keine von null verschiedene Linearkombination der acht Basiszustände, die bei jeder Vertauschung ihr Vorzeichen wechselt.</strong></p>
+<p>Damit löst sich der Widerspruch zum Variationsprinzip auf. Es gibt keinen inneren Zustand, der unser Lithiumprodukt zu einer vollständig antisymmetrischen Wellenfunktion ergänzt. Der Energieerwartungswert dieses Produkts liefert also keine obere Schranke für die Grundzustandsenergie von Lithium.</p>
+</section>
+</section>
+<section id="das-pauli-prinzip">
+<h2>4. Das Pauli-Prinzip<a class="headerlink" href="#das-pauli-prinzip" title="Permalink to this heading">#</a></h2>
+<p>Bisher haben wir versuchsweise verlangt, dass die vollständige Wellenfunktion beim Vertauschen zweier Elektronen ihr Vorzeichen wechselt. Wir formulieren diese Forderung jetzt als <strong>physikalisches Postulat</strong> der nichtrelativistischen Quantenmechanik. Dabei fassen wir den Ort und die Angabe zum inneren Zustand von Elektron <span class="math notranslate nohighlight">\(i\)</span> unter dem gemeinsamen Symbol <span class="math notranslate nohighlight">\(x_i\)</span> zusammen.</p>
+<blockquote>
+<div><p>Die vollständige Wellenfunktion eines Systems von Elektronen wechselt bei der Vertauschung zweier beliebiger Elektronen ihr Vorzeichen.</p>
+</div></blockquote>
+<div class="math notranslate nohighlight">
+\[
+\boxed{\hat P_{ij}\Psi(x_1,\ldots,x_N)=-\Psi(x_1,\ldots,x_N)}
+\qquad (i\ne j).
+\]</div>
+<p>Dabei vertauscht <span class="math notranslate nohighlight">\(\hat P_{ij}\)</span> die vollständigen Koordinaten <span class="math notranslate nohighlight">\(x_i\)</span> und <span class="math notranslate nohighlight">\(x_j\)</span>. Für zwei Elektronen lässt die Vertauschungssymmetrie des Hamiltonoperators beide Vorzeichen zu. Auch die Ununterscheidbarkeit ist mit beiden Vorzeichen verträglich, denn beide lassen <span class="math notranslate nohighlight">\(|\Psi|^2\)</span> unverändert. <strong>Welches Vorzeichen für Elektronen gilt, ist eine zusätzliche physikalische Aussage.</strong></p>
+<p>Den inneren Freiheitsgrad des Elektrons, den wir uns als Schalter vorgestellt haben, nennen wir <strong>Spin</strong>. Welche physikalischen Größen wir mit den beiden Zuständen <span class="math notranslate nohighlight">\(\alpha\)</span> und <span class="math notranslate nohighlight">\(\beta\)</span> verbinden können, untersuchen wir im <a class="reference internal" href="spin.html"><span class="std std-doc">Kapitel über den Spin</span></a>. Den antisymmetrischen inneren Zustand der beiden Elektronen im Heliumatom nennen wir <strong>Singulett</strong> und schreiben dafür <span class="math notranslate nohighlight">\(\chi_{\mathrm S}=\chi_-\)</span>.</p>
+<p>Das Produkt eines räumlichen Orbitals mit einer Spinfunktion heißt <strong>Spinorbital</strong>. Zu <span class="math notranslate nohighlight">\(\phi_{1s}\)</span> gehören die beiden unabhängigen Spinorbitale</p>
+<div class="math notranslate nohighlight">
+\[
+(\phi_{1s}\alpha)(x_i)=\phi_{1s}(\mathbf r_i)\,\alpha(i),\qquad
+(\phi_{1s}\beta)(x_i)=\phi_{1s}(\mathbf r_i)\,\beta(i).
+\]</div>
+<p>Ein Spinorbital kann höchstens einfach besetzt sein. Für ein räumliches Orbital folgt daraus die Höchstbesetzung zwei.</p>
+<p>Für Lithium brauchen wir also ein weiteres räumliches Orbital. Welches energetisch am günstigsten ist, entscheidet der Hamiltonoperator. Im Orbitalbild des Lithiumgrundzustands erhalten wir <span class="math notranslate nohighlight">\(1s^2\,2s\)</span>.</p>
+<p><strong>Eine Frage bleibt offen.</strong> Wenn die Summe über den Spin bei der Energieberechnung einfach eins ergibt, kann dann der Spin überhaupt einen Einfluss auf die Energie haben?</p>
+</section>
+<section id="beeinflusst-der-spin-die-energie-des-heliumatoms">
+<h2>5. Beeinflusst der Spin die Energie des Heliumatoms?<a class="headerlink" href="#beeinflusst-der-spin-die-energie-des-heliumatoms" title="Permalink to this heading">#</a></h2>
+<p>Beim Heliumatom haben wir die Energie des Grundzustands berechnet, bevor wir überhaupt den Spin eingeführt haben. Als wir die Spinfunktion nachträglich ergänzt haben, blieb die Energie unverändert. Können wir daraus schließen, dass der Spin für die Energie keine Rolle spielt?</p>
+<p>Für <span class="math notranslate nohighlight">\(1s^2\)</span> fehlt uns der Vergleich. Beide Elektronen besetzen dasselbe räumliche Orbital und nur das Singulett ist erlaubt. Regen wir nun eines der beiden Elektronen in das <span class="math notranslate nohighlight">\(2s\)</span>-Orbital an. Für die Konfiguration <span class="math notranslate nohighlight">\(1s\,2s\)</span> sind sowohl das <a class="reference internal" href="spin_two_electrons.html"><span class="std std-doc">Singulett als auch das Triplett</span></a> erlaubt. <strong>Haben beide dieselbe Energie?</strong></p>
+<p>Bei der <a class="reference internal" href="hartree_minimization.html"><span class="std std-doc">Minimierung der Hartree-Energie</span></a> werden wir mit dem Newton-Verfahren drei stationäre Lösungen mit dem Charakter <span class="math notranslate nohighlight">\(1s^2\)</span>, <span class="math notranslate nohighlight">\(2s^2\)</span> und <span class="math notranslate nohighlight">\(3s^2\)</span> finden. Warum fehlt eine Lösung mit einem Elektron im <span class="math notranslate nohighlight">\(1s\)</span>- und einem im <span class="math notranslate nohighlight">\(2s\)</span>-Orbital?</p>
+<p>Im Hartree-Produkt für Helium variieren wir für <strong>beide</strong> Elektronen dasselbe Orbital <span class="math notranslate nohighlight">\(\phi\)</span>. Selbst wenn wir <span class="math notranslate nohighlight">\(\phi=c_a a+c_b b\)</span> aus zwei verschiedenen Orbitalen bilden, erhalten wir</p>
+<div class="math notranslate nohighlight">
+\[
+\phi(1)\phi(2)=c_a^2\,a(1)a(2)+c_b^2\,b(1)b(2)
++c_a c_b\,[a(1)b(2)+b(1)a(2)].
+\]</div>
+<p>Wie müssten wir <span class="math notranslate nohighlight">\(c_a\)</span> und <span class="math notranslate nohighlight">\(c_b\)</span> wählen, um nur den letzten Term zu behalten? Das geht nicht. Sobald beide quadratischen Terme verschwinden, ist auch <span class="math notranslate nohighlight">\(c_a c_b=0\)</span>. Keine Änderung der Startdichte kann diese Einschränkung unseres Ansatzes aufheben.</p>
+<p>In der <a class="reference external" href="https://physics.nist.gov/PhysRefData/Handbook/Tables/heliumtable5.htm">NIST-Tabelle für neutrales Helium</a> finden wir für <span class="math notranslate nohighlight">\(1s\,2s\)</span> sogar <strong>zwei</strong> verschiedene Energien.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>Modell / Beschreibung</p></th>
-<th class="head"><p>Energie (Hartree)</p></th>
+<tr class="row-odd"><th class="head text-left"><p>Konfiguration</p></th>
+<th class="head text-left"><p>Zustand</p></th>
+<th class="head text-right"><p>Termwert in <span class="math notranslate nohighlight">\(\mathrm{cm}^{-1}\)</span></p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><strong>Falsches Hartree-Produkt</strong> (alle 3 e⁻ im selben (1s))</p></td>
-<td><p><strong>–7.875</strong></p></td>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(1s^2\)</span></p></td>
+<td class="text-left"><p>Singulett</p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Reales Lithiumatom</strong> (experimentell)</p></td>
-<td><p><strong>≈ –7.478</strong></p></td>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(1s\,2s\)</span></p></td>
+<td class="text-left"><p>Triplett</p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(159\,855{,}9745\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(1s\,2s\)</span></p></td>
+<td class="text-left"><p>Singulett</p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(166\,277{,}4403\)</span></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Auffällig ist, dass unser Hartree-Produkt sogar eine <strong>niedrigere Energie</strong> liefert als der experimentell bestimmte Grundzustand des Lithiumatoms! Wie ist das mit dem Variationsprinzip vereinbar?</p>
-<p>Offenbar haben wir bei der Wahl unserer Versuchswellenfunktion eine grundlegende physikalische Bedingung übersehen. Nicht jede mathematisch mögliche Funktion beschreibt einen zulässigen Zustand dreier Elektronen. Während der Produktansatz bei Helium noch eine brauchbare Beschreibung liefert, wird diese fehlende Einschränkung bei Lithium sichtbar.</p>
-<p>Um sie zu verstehen, müssen wir eine bisher unbeachtete Frage stellen: <strong>Was darf sich am Zustand eines Atoms ändern, wenn wir zwei seiner ununterscheidbaren Elektronen vertauschen?</strong></p>
+<p><strong>Wie kann ein Hamiltonoperator, in dem gar kein Spin vorkommt, ein Singulett von einem Triplett unterscheiden?</strong></p>
+<section id="zwei-raumliche-zustande-aus-denselben-orbitalen">
+<h3>Zwei räumliche Zustände aus denselben Orbitalen<a class="headerlink" href="#zwei-raumliche-zustande-aus-denselben-orbitalen" title="Permalink to this heading">#</a></h3>
+<p>Für die Konfiguration <span class="math notranslate nohighlight">\(1s\,2s\)</span> wählen wir zwei reelle, orthonormale Orbitale <span class="math notranslate nohighlight">\(a\)</span> und <span class="math notranslate nohighlight">\(b\)</span>. Schreiben wir kurz <span class="math notranslate nohighlight">\(a(1)=a(\mathbf r_1)\)</span>, so erhalten wir durch Addition und Subtraktion der beiden Produkte die normierten Ortsfunktionen</p>
+<div class="math notranslate nohighlight">
+\[
+\Phi_+(1,2)=\frac{a(1)b(2)+b(1)a(2)}{\sqrt{2}},\qquad
+\Phi_-(1,2)=\frac{a(1)b(2)-b(1)a(2)}{\sqrt{2}}.
+\]</div>
+<p>Vertauschen wir die beiden Elektronen, so vertauschen wir sowohl ihre Orte als auch ihre Spinzustände. Für die vollständige Vertauschung gilt</p>
+<div class="math notranslate nohighlight">
+\[
+\hat P_{12}=\hat P_{12}^{\mathrm{Ort}}\hat P_{12}^{\mathrm{Spin}}.
+\]</div>
+<p>Das Produkt der beiden Eigenwerte muss <span class="math notranslate nohighlight">\(-1\)</span> sein. Damit steht fest, welche Funktionen zusammengehören.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Ortsfunktion</p></th>
+<th class="head text-left"><p>Spinfunktion</p></th>
+<th class="head text-center"><p>Eigenwert von <span class="math notranslate nohighlight">\(\hat P_{12}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\Phi_+\)</span>, symmetrisch</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\chi_{\mathrm S}=(\alpha\beta-\beta\alpha)/\sqrt2\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\((+1)(-1)=-1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\Phi_-\)</span>, antisymmetrisch</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\alpha\alpha\)</span>, <span class="math notranslate nohighlight">\((\alpha\beta+\beta\alpha)/\sqrt2\)</span> oder <span class="math notranslate nohighlight">\(\beta\beta\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\((-1)(+1)=-1\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Bei <span class="math notranslate nohighlight">\(a=b\)</span> verschwindet schon die Differenz <span class="math notranslate nohighlight">\(a(1)b(2)-b(1)a(2)\)</span>. Für <span class="math notranslate nohighlight">\(1s^2\)</span> bleibt also nur das Singulett. Für <span class="math notranslate nohighlight">\(1s\,2s\)</span> sind beide Möglichkeiten erlaubt.</p>
 </section>
-<section id="helium-und-lithium-dieselbe-symmetrie-unterschiedlicher-erfolg">
-<h2>Helium und Lithium: dieselbe Symmetrie, unterschiedlicher Erfolg<a class="headerlink" href="#helium-und-lithium-dieselbe-symmetrie-unterschiedlicher-erfolg" title="Permalink to this heading">#</a></h2>
-<p>Betrachten wir zunächst noch einmal unsere räumliche Wellenfunktion für Helium:</p>
+<section id="worin-unterscheiden-sich-die-beiden-energieerwartungswerte">
+<h3>Worin unterscheiden sich die beiden Energieerwartungswerte?<a class="headerlink" href="#worin-unterscheiden-sich-die-beiden-energieerwartungswerte" title="Permalink to this heading">#</a></h3>
+<p>Für das Singulett und das Triplett schreiben wir die vollständigen antisymmetrischen Wellenfunktionen in der Form</p>
 <div class="math notranslate nohighlight">
 \[
-\Phi_{\mathrm{He}}(\mathbf r_1,\mathbf r_2)
-=\phi_{1s}(\mathbf r_1)\phi_{1s}(\mathbf r_2).
+\Psi_{\mathrm S}=\Phi_+\chi_{\mathrm S},\qquad
+\Psi_{\mathrm T}=\Phi_-\chi_{\mathrm T}.
 \]</div>
-<p>Sie ist offensichtlich <strong>symmetrisch</strong> unter Vertauschung der beiden Elektronenkoordinaten:</p>
-<div class="math notranslate nohighlight">
-\[
-\Phi_{\mathrm{He}}(\mathbf r_2,\mathbf r_1)
-=\Phi_{\mathrm{He}}(\mathbf r_1,\mathbf r_2).
-\]</div>
-<p>Auch unser Lithium-Produkt ist unter jeder Vertauschung zweier Elektronenkoordinaten symmetrisch. Doch während das Produkt bei Helium eine brauchbare Näherung liefert, führt es bei Lithium zu einer physikalisch unzulässigen Energie.</p>
-<p><strong>Vielleicht liegt das Problem gerade in der angenommenen Symmetrie: Muss die vollständige Wellenfunktion von Elektronen tatsächlich antisymmetrisch sein?</strong> Dann müsste sie bei jeder Vertauschung zweier Elektronen ihr Vorzeichen wechseln. Ein solcher gemeinsamer Vorzeichenwechsel verändert keine Messwahrscheinlichkeit und wäre daher mit der Ununterscheidbarkeit der Elektronen vereinbar.</p>
-<p>Wir verfolgen diese Vermutung nun als möglichen allgemeinen Grundsatz.</p>
-</section>
-<section id="ein-gemeinsames-prinzip-muss-auch-fur-helium-gelten">
-<h2>Ein gemeinsames Prinzip muss auch für Helium gelten<a class="headerlink" href="#ein-gemeinsames-prinzip-muss-auch-fur-helium-gelten" title="Permalink to this heading">#</a></h2>
-<p>Wenn Antisymmetrie eine grundlegende Eigenschaft von Elektronen ist, darf sie nicht erst beim dritten Elektron einsetzen. <strong>Auch die vollständige Helium-Wellenfunktion muss dann antisymmetrisch sein!</strong> Wie lässt sich das mit unserem erfolgreichen symmetrischen räumlichen Ansatz vereinbaren?</p>
-<p>Ein bloßes Antisymmetrisieren des räumlichen Produkts hilft nicht:</p>
-<div class="math notranslate nohighlight">
-\[
-\phi_{1s}(\mathbf r_1)\phi_{1s}(\mathbf r_2)
--\phi_{1s}(\mathbf r_2)\phi_{1s}(\mathbf r_1)=0.
-\]</div>
-<p>Wir erhalten die Nullfunktion, also keinen normierbaren Zustand. Wir wollen jedoch die Beschreibung beider Elektronen im selben räumlichen Orbital beibehalten.</p>
-<p>Der Ausweg besteht darin, die bisherige Beschreibung zu erweitern: <strong>Vielleicht ist ein Elektron durch seine Ortskoordinate noch nicht vollständig beschrieben?</strong> Besitzt es zusätzlich eine innere, diskrete Zustandsvariable, können wir den symmetrischen räumlichen Faktor mit einem antisymmetrischen inneren Faktor kombinieren. Die vollständige Wellenfunktion wäre dann antisymmetrisch, obwohl ihr räumlicher Teil symmetrisch bleibt!</p>
-</section>
-<section id="ein-zusatzliches-diskretes-label-spin">
-<h2>Ein zusätzliches diskretes Label: Spin<a class="headerlink" href="#ein-zusatzliches-diskretes-label-spin" title="Permalink to this heading">#</a></h2>
-<p>Wir ergänzen die Ortskoordinate jedes Elektrons um ein diskretes Label <span class="math notranslate nohighlight">\(\sigma\)</span>, das zwei Werte annehmen kann. Über die physikalische Interpretation dieses Labels machen wir uns vorerst keine tieferen Gedanken. Für den zugehörigen inneren Zustandsraum wählen wir zwei orthonormale Basisfunktionen <span class="math notranslate nohighlight">\(\alpha\)</span> und <span class="math notranslate nohighlight">\(\beta\)</span>. Mit den vollständigen Koordinaten</p>
-<div class="math notranslate nohighlight">
-\[
-x_1=(\mathbf r_1,\sigma_1),\qquad x_2=(\mathbf r_2,\sigma_2)
-\]</div>
-<p>können wir nun die folgende Helium-Wellenfunktion bilden:</p>
-<div class="math notranslate nohighlight">
-\[
-\boxed{
-\Psi_{\mathrm{He}}(x_1,x_2)
-=\underbrace{\phi_{1s}(\mathbf r_1)\phi_{1s}(\mathbf r_2)}_{\text{symmetrischer räumlicher Faktor}}
-\underbrace{\frac{\alpha(\sigma_1)\beta(\sigma_2)-\beta(\sigma_1)\alpha(\sigma_2)}{\sqrt2}}_{\text{antisymmetrischer innerer Faktor}}.
-}
-\]</div>
-<p>Vertauschen wir die Elektronen, müssen wir <strong>sowohl ihre Ortskoordinaten als auch ihre diskreten Labels</strong> vertauschen. Der räumliche Faktor bleibt unverändert, während der innere Faktor sein Vorzeichen wechselt. Damit gilt</p>
-<div class="math notranslate nohighlight">
-\[
-\Psi_{\mathrm{He}}(x_2,x_1)=-\Psi_{\mathrm{He}}(x_1,x_2).
-\]</div>
-<p>So erfüllt Helium denselben vorgeschlagenen Grundsatz wie Lithium, ohne dass wir den erfolgreichen räumlichen Produktansatz aufgeben müssen. Da der nicht-relativistische Hamiltonoperator keinerlei Abhängigkeit vom inneren Label <span class="math notranslate nohighlight">\(\sigma\)</span> hat, verändert der normierte innere Faktor dessen Energieerwartungswert nicht.</p>
-<p>Diese zusätzliche innere Eigenschaft ist der <strong>Elektronenspin</strong>. Seine beiden Basiszustände werden üblicherweise mit <span class="math notranslate nohighlight">\(\alpha\)</span> und <span class="math notranslate nohighlight">\(\beta\)</span> bezeichnet. Der hier konstruierte antisymmetrische Zweielektronen-Spinzustand heißt <strong>Singulett</strong>.</p>
-<p>Das Produkt einer räumlichen Orbitalfunktion mit einer Spinfunktion heißt <strong>Spinorbital</strong>. Zu unserem <span class="math notranslate nohighlight">\(1s\)</span>-Orbital gehören damit zwei unabhängige Spinorbitale:</p>
-<div class="math notranslate nohighlight">
-\[
-\chi_{1s\alpha}(x)=\phi_{1s}(\mathbf r)\alpha(\sigma),\qquad
-\chi_{1s\beta}(x)=\phi_{1s}(\mathbf r)\beta(\sigma).
-\]</div>
-<p>Auch eine verbesserte, korrelierte symmetrische räumliche Helium-Grundzustandsfunktion kann mit demselben antisymmetrischen Spinanteil kombiniert werden. Bevor wir uns Lithium zuwenden, bemerken wir, dass sich die obere Wellenfunktion auch in der Form einer Determinante schreiben lässt:</p>
+<p>Für <span class="math notranslate nohighlight">\(\chi_{\mathrm T}\)</span> können wir jede der drei Triplettfunktionen aus der Tabelle wählen. Unser Hamiltonoperator <span class="math notranslate nohighlight">\(\hat H=\hat h(1)+\hat h(2)+1/r_{12}\)</span> wirkt nur auf die Ortskoordinaten. Da die Spinfunktionen normiert sind, erhalten wir wie beim Heliumgrundzustand</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-\Psi_{\mathrm{He}}(x_1,x_2)=\frac{1}{\sqrt{2}}
-\det\begin{pmatrix}
-\chi_{1s\alpha}(x_1)&amp;\chi_{1s\beta}(x_1)\\
-\chi_{1s\alpha}(x_2)&amp;\chi_{1s\beta}(x_2)
-\end{pmatrix}.
+\begin{aligned}
+E_{\mathrm S}&amp;=\langle\Psi_{\mathrm S}|\hat H|\Psi_{\mathrm S}\rangle
+=\langle\Phi_+|\hat H|\Phi_+\rangle,\\
+E_{\mathrm T}&amp;=\langle\Psi_{\mathrm T}|\hat H|\Psi_{\mathrm T}\rangle
+=\langle\Phi_-|\hat H|\Phi_-\rangle.
+\end{aligned}
 \end{split}\]</div>
-<p>Die Detarminanten haben die Eigenschaft, dass sie automatisch antisymmetrisch unter Vertauschung zweier Elektronenkoordinaten sind. Dies stellt sicher, dass die Wellenfunktion die Forderung der Antisymmetrie erfüllt.</p>
-</section>
-<section id="wieder-lithium-zwei-elektronen-passen-hinein-drei-nicht">
-<h2>Wieder Lithium: Zwei Elektronen passen hinein, drei nicht<a class="headerlink" href="#wieder-lithium-zwei-elektronen-passen-hinein-drei-nicht" title="Permalink to this heading">#</a></h2>
-<p>Für das räumliche <span class="math notranslate nohighlight">\(1s\)</span>-Orbital stehen nur zwei linear unabhängige Spinorbitale zur Verfügung: <span class="math notranslate nohighlight">\(1s\alpha\)</span> und <span class="math notranslate nohighlight">\(1s\beta\)</span>. Drei Elektronen können daraus keinen nicht verschwindenden vollständig antisymmetrischen Zustand bilden. In einer Determinante wären die drei Spalten linear abhängig.</p>
-<p>Das dritte Elektron muss daher ein weiteres räumliches Orbital besetzen. Im Grundzustands-Orbitalbild von Lithium ergibt sich <span class="math notranslate nohighlight">\(1s^2 2s\)</span>, beispielsweise mit</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\Psi_{\mathrm{Li}}(x_1,x_2,x_3)
-=\frac{1}{\sqrt{3!}}
-\det\begin{pmatrix}
-\chi_{1s\alpha}(x_1)&amp;\chi_{1s\beta}(x_1)&amp;\chi_{2s\alpha}(x_1)\\
-\chi_{1s\alpha}(x_2)&amp;\chi_{1s\beta}(x_2)&amp;\chi_{2s\alpha}(x_2)\\
-\chi_{1s\alpha}(x_3)&amp;\chi_{1s\beta}(x_3)&amp;\chi_{2s\alpha}(x_3)
-\end{pmatrix}.
-\end{split}\]</div>
-<p>Die Spinorbitale seien orthonormal. Diese einzelne Determinante ist eine Näherung an den wechselwirkenden Grundzustand. Antisymmetrie allein bestimmt außerdem nicht die energetische Reihenfolge der räumlichen Orbitale.</p>
-<p><strong>Das Ausschlussprinzip folgt nun als Konsequenz:</strong> Ein Spinorbital kann höchstens einfach besetzt sein. Ein räumliches Orbital kann deshalb höchstens zwei Elektronen aufnehmen.</p>
-</section>
-<section id="das-pauli-prinzip">
-<h2>Das Pauli-Prinzip<a class="headerlink" href="#das-pauli-prinzip" title="Permalink to this heading">#</a></h2>
-<p>Der Vergleich von Helium und Lithium hat uns zu einem gemeinsamen Prinzip geführt: Die vollständige elektronische Wellenfunktion soll antisymmetrisch sein. Der symmetrische räumliche Helium-Ansatz widerspricht diesem Prinzip nicht, sobald wir den zusätzlichen Spinanteil berücksichtigen. Mit zwei unabhängigen Spinzuständen ist die Besetzung <span class="math notranslate nohighlight">\(1s^2\)</span> möglich, während <span class="math notranslate nohighlight">\(1s^3\)</span> ausgeschlossen bleibt.</p>
-<p>Die allgemeine Forderung lautet</p>
+<p><strong>Spielt das Vorzeichen schon bei der kinetischen Energie und der Anziehung durch den Kern eine Rolle?</strong> Setzen wir die beiden Ortsfunktionen ein und schreiben <span class="math notranslate nohighlight">\(h_{pq}=\langle p|\hat h|q\rangle\)</span>, so ergibt sich für das erste Elektron</p>
 <div class="math notranslate nohighlight">
 \[
-P_{ij}\Psi(x_1,\ldots,x_N)=-\Psi(x_1,\ldots,x_N),
+\langle\Phi_\pm|\hat h(1)|\Phi_\pm\rangle
+=\frac12\left(
+h_{aa}+h_{bb}
+\pm h_{ab}\underbrace{\langle b|a\rangle}_{0}
+\pm h_{ba}\underbrace{\langle a|b\rangle}_{0}
+\right).
 \]</div>
-<p>wobei <span class="math notranslate nohighlight">\(P_{ij}\)</span> sämtliche Koordinaten der Elektronen <span class="math notranslate nohighlight">\(i\)</span> und <span class="math notranslate nohighlight">\(j\)</span> vertauscht. Sie wird hier als physikalisches Postulat für Elektronen eingeführt.</p>
+<p>Die gemischten Terme verschwinden bei der Integration über den Ort des zweiten Elektrons. Für <span class="math notranslate nohighlight">\(\hat h(2)\)</span> erhalten wir dasselbe Ergebnis. Die Summe aus kinetischer Energie und Kernanziehung beträgt also in beiden Zuständen <span class="math notranslate nohighlight">\(h_{aa}+h_{bb}\)</span>.</p>
+<p><strong>Was ändert sich bei der Elektronenabstoßung?</strong> Hier müssen wir die gemeinsame Wahrscheinlichkeitsdichte der beiden Elektronen mit <span class="math notranslate nohighlight">\(1/r_{12}\)</span> gewichten. Für unsere reellen Orbitale gilt</p>
+<div class="math notranslate nohighlight">
+\[
+|\Phi_\pm(1,2)|^2
+=\frac12\left[a^2(1)b^2(2)+b^2(1)a^2(2)\right]
+\pm a(1)b(1)a(2)b(2).
+\]</div>
+<p>Die beiden Quadrate liefern nach Vertauschen der Integrationsvariablen denselben Beitrag. Im gemischten Term verknüpft <span class="math notranslate nohighlight">\(1/r_{12}\)</span> die beiden Ortskoordinaten. Deshalb können wir das Integral nicht mehr in zwei Überlappungsintegrale zerlegen. Wir führen für die beiden Beiträge das <strong>Coulomb-Integral</strong> <span class="math notranslate nohighlight">\(J_{ab}\)</span> und das <strong>Austauschintegral</strong> <span class="math notranslate nohighlight">\(K_{ab}\)</span> ein.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+J_{ab}&amp;=\iint \frac{a^2(1)b^2(2)}{r_{12}}\,d^3r_1\,d^3r_2,\\
+K_{ab}&amp;=\iint \frac{a(1)b(1)a(2)b(2)}{r_{12}}\,d^3r_1\,d^3r_2.
+\end{aligned}
+\end{split}\]</div>
+<p>Der Erwartungswert der Elektronenabstoßung hängt also vom Vorzeichen ab.</p>
+<div class="math notranslate nohighlight">
+\[
+\langle\Phi_\pm|r_{12}^{-1}|\Phi_\pm\rangle
+=\iint\frac{|\Phi_\pm(1,2)|^2}{r_{12}}\,d^3r_1\,d^3r_2
+=J_{ab}\pm K_{ab}.
+\]</div>
+<p>Damit ergeben sich für dieselben festgehaltenen Orbitale <span class="math notranslate nohighlight">\(a\)</span> und <span class="math notranslate nohighlight">\(b\)</span> die Energieerwartungswerte</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+E_{\mathrm S}&amp;=h_{aa}+h_{bb}+J_{ab}+K_{ab},\\
+E_{\mathrm T}&amp;=h_{aa}+h_{bb}+J_{ab}-K_{ab}.
+\end{aligned}
+\qquad
+\boxed{E_{\mathrm S}-E_{\mathrm T}=2K_{ab}.}
+\end{split}\]</div>
+<p>Der Spin beeinflusst die Energie also <strong>indirekt über das Pauli-Prinzip</strong>. Es legt fest, welche Ortsfunktion zu welcher Spinfunktion gehört. Der gesamte Energieunterschied ergibt sich hier aus dem gemischten Term in <span class="math notranslate nohighlight">\(|\Phi_\pm|^2\)</span>.</p>
+</section>
+</section>
+<section id="wie-grosz-ist-die-aufspaltung-in-unserer-gauszbasis">
+<h2>6. Wie groß ist die Aufspaltung in unserer Gaußbasis?<a class="headerlink" href="#wie-grosz-ist-die-aufspaltung-in-unserer-gauszbasis" title="Permalink to this heading">#</a></h2>
+<p>Wir greifen unserem <a class="reference internal" href="first_qc_code.html"><span class="std std-doc">ersten Quantenchemieprogramm</span></a> vor und verwenden dieselben 15 Gaußfunktionen. Wir berechnen alle Integrale hier, damit sich die folgenden Zellen unabhängig vom ersten Teil ausführen lassen. Den Faktor <span class="math notranslate nohighlight">\(Z\)</span> im Kernpotential halten wir separat. So können wir dasselbe Programm anschließend für Lithium verwenden.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">eigh</span>
+
+<span class="n">exps</span> <span class="o">=</span> <span class="mf">0.05</span> <span class="o">*</span> <span class="mf">4.0</span><span class="o">**</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">exps</span><span class="p">,</span> <span class="n">exps</span><span class="p">)</span>
+<span class="n">S</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">))</span><span class="o">**</span><span class="mf">1.5</span>
+<span class="n">T</span> <span class="o">=</span> <span class="mi">3</span><span class="o">*</span><span class="n">A</span><span class="o">*</span><span class="n">B</span> <span class="o">/</span> <span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">)</span> <span class="o">*</span> <span class="n">S</span>
+<span class="n">V</span> <span class="o">=</span> <span class="o">-</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">)</span>                  <span class="c1"># Kernpotential für Z = 1</span>
+
+<span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">exps</span><span class="p">,</span> <span class="n">exps</span><span class="p">,</span> <span class="n">exps</span><span class="p">,</span> <span class="n">exps</span><span class="p">)</span>
+<span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">,</span> <span class="n">C</span> <span class="o">+</span> <span class="n">D</span>
+<span class="n">G</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mf">2.5</span> <span class="o">/</span> <span class="p">(</span><span class="n">p</span><span class="o">*</span><span class="n">q</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">p</span> <span class="o">+</span> <span class="n">q</span><span class="p">))</span>   <span class="c1"># G[μ,ν,κ,λ] = (μν|κλ)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Wir lösen die <a class="reference internal" href="hartree_equation.html"><span class="std std-doc">Hartree-Gleichung</span></a> für ein <strong>Zweielektronensystem</strong> und behalten die ersten beiden Orbitale der letzten Diagonalisierung. Die beiden Spalten von <code class="docutils literal notranslate"><span class="pre">Cmat</span></code> stammen aus demselben effektiven Hamiltonoperator und sind im Skalarprodukt mit <span class="math notranslate nohighlight">\(\mathbf S\)</span> orthonormal. Das zweite Orbital ist also nicht die separat optimierte <span class="math notranslate nohighlight">\(2s^2\)</span>-Lösung der Newton-Rechnung.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">hartree_orbitale</span><span class="p">(</span><span class="n">Z</span><span class="p">):</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">T</span> <span class="o">+</span> <span class="n">Z</span><span class="o">*</span><span class="n">V</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">exps</span><span class="p">))</span>
+    <span class="n">c</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">c</span> <span class="o">@</span> <span class="n">S</span> <span class="o">@</span> <span class="n">c</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">):</span>
+        <span class="n">J</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"mnkl,k,l-&gt;mn"</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+        <span class="n">eps</span><span class="p">,</span> <span class="n">Cmat</span> <span class="o">=</span> <span class="n">eigh</span><span class="p">(</span><span class="n">h</span> <span class="o">+</span> <span class="n">J</span><span class="p">,</span> <span class="n">S</span><span class="p">)</span>
+        <span class="n">c_neu</span> <span class="o">=</span> <span class="n">Cmat</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="mi">1</span> <span class="o">-</span> <span class="nb">abs</span><span class="p">(</span><span class="n">c</span> <span class="o">@</span> <span class="n">S</span> <span class="o">@</span> <span class="n">c_neu</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span><span class="p">:</span>
+            <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">Cmat</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">orbital</span> <span class="ow">in</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">orbital</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>        <span class="c1"># positives Vorzeichen am Kern</span>
+                    <span class="n">orbital</span> <span class="o">*=</span> <span class="o">-</span><span class="mi">1</span>
+            <span class="k">return</span> <span class="n">h</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">c_neu</span>
+    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Die Hartree-Rechnung ist nicht konvergiert."</span><span class="p">)</span>
+
+<span class="n">h</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">hartree_orbitale</span><span class="p">(</span><span class="n">Z</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">C_ab</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Überlappungsmatrix der beiden Orbitale"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">C_ab</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">S</span> <span class="o">@</span> <span class="n">C_ab</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Überlappungsmatrix der beiden Orbitale
+[[1. 0.]
+ [0. 1.]]
+</pre></div>
+</div>
+</div>
+</div>
+<section id="wo-wechselt-die-wellenfunktion-ihr-vorzeichen">
+<h3>Wo wechselt die Wellenfunktion ihr Vorzeichen?<a class="headerlink" href="#wo-wechselt-die-wellenfunktion-ihr-vorzeichen" title="Permalink to this heading">#</a></h3>
+<p>Wir stellen die beiden Ortsfunktionen in der <span class="math notranslate nohighlight">\((r_1,r_2)\)</span>-Ebene dar. Für unsere kugelsymmetrischen Orbitale ist es zweckmäßig, die radialen Funktionen <span class="math notranslate nohighlight">\(u_a(r)=\sqrt{4\pi}\,r\,a(r)\)</span> und <span class="math notranslate nohighlight">\(u_b(r)=\sqrt{4\pi}\,r\,b(r)\)</span> zu verwenden. Die Farbskala zeigt die <strong>Amplitude</strong></p>
+<div class="math notranslate nohighlight">
+\[
+F_\pm(r_1,r_2)
+=\frac{u_a(r_1)u_b(r_2)\pm u_b(r_1)u_a(r_2)}{\sqrt2}.
+\]</div>
+<p>Dann ist <span class="math notranslate nohighlight">\(|F_\pm|^2\,dr_1\,dr_2\)</span> die Wahrscheinlichkeit, beide Kernabstände in den angegebenen Intervallen zu finden. Welcher geometrischen Operation im Bild entspricht die Vertauschung der beiden Radien?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">351</span><span class="p">)</span>
+<span class="n">basis</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">r</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">exps</span><span class="p">))</span>
+<span class="n">ua</span><span class="p">,</span> <span class="n">ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span> <span class="o">*</span> <span class="n">r</span> <span class="o">*</span> <span class="p">(</span><span class="n">basis</span> <span class="o">@</span> <span class="n">C_ab</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+<span class="n">ab</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">ub</span><span class="p">,</span> <span class="n">ua</span><span class="p">)</span>                    <span class="c1"># Spalten für r₁, Zeilen für r₂</span>
+<span class="n">F_plus</span> <span class="o">=</span> <span class="p">(</span><span class="n">ab</span> <span class="o">+</span> <span class="n">ab</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">F_minus</span> <span class="o">=</span> <span class="p">(</span><span class="n">ab</span> <span class="o">-</span> <span class="n">ab</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+<span class="n">grenze</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F_plus</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F_minus</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="n">titel</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Singulett  $F_+$"</span><span class="p">,</span> <span class="s2">"Triplett  $F_-$"</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="p">[</span><span class="n">F_plus</span><span class="p">,</span> <span class="n">F_minus</span><span class="p">],</span> <span class="n">titel</span><span class="p">):</span>
+    <span class="n">bild</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"RdBu_r"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="n">grenze</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">grenze</span><span class="p">,</span>
+                         <span class="n">shading</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#393e46"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s2">"equal"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$r_1\,/\,a_0$"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$r_2\,/\,a_0$"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">bild</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.86</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Amplitude $F_\pm$ in $a_0^{-1}$"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/139306458b083ecc574f8b49815e37ed0d237d974510350e4d9329fb318da274.png" src="_images/139306458b083ecc574f8b49815e37ed0d237d974510350e4d9329fb318da274.png" />
+</div>
+</div>
+<p>Spiegeln wir einen Punkt an der gepunkteten Diagonalen. Links bleibt der Funktionswert gleich, rechts wechselt er das Vorzeichen. Auf der Diagonalen muss deshalb <span class="math notranslate nohighlight">\(F_-(r,r)=0\)</span> gelten. Für die hier verwendeten <span class="math notranslate nohighlight">\(s\)</span>-Orbitale genügen schon gleiche <strong>Kernabstände</strong>. Allgemein erzwingt die räumliche Antisymmetrie eine Nullstelle bei gleichen <strong>Ortsvektoren</strong>.</p>
+<p>Wie würden sich die beiden Bilder verändern, wenn wir statt der Amplituden die Wahrscheinlichkeitsdichten auftrügen? Die Vorzeichen verschwinden. Die Knotenlinie bleibt sichtbar.</p>
+</section>
+<section id="die-austauschenergie-aus-unseren-integralen">
+<h3>Die Austauschenergie aus unseren Integralen<a class="headerlink" href="#die-austauschenergie-aus-unseren-integralen" title="Permalink to this heading">#</a></h3>
+<p>Für beide Zustände verwenden wir dieselben Orbitale <code class="docutils literal notranslate"><span class="pre">a</span></code> und <code class="docutils literal notranslate"><span class="pre">b</span></code>. Die Einteilchenbeiträge <span class="math notranslate nohighlight">\(h_{aa}\)</span> und <span class="math notranslate nohighlight">\(h_{bb}\)</span> berechnen wir mit der Matrix <code class="docutils literal notranslate"><span class="pre">h</span></code>. Im Programm steht <span class="math notranslate nohighlight">\((pq|rs)\)</span> für das Integral über <span class="math notranslate nohighlight">\(p(1)q(1)\,r_{12}^{-1}\,r(2)s(2)\)</span> bei reellen Orbitalen. Das Coulomb-Integral ist also <span class="math notranslate nohighlight">\((aa|bb)\)</span>, das Austauschintegral <span class="math notranslate nohighlight">\((ab|ba)\)</span>. Beim Singulett addieren wir <span class="math notranslate nohighlight">\(K_{ab}\)</span>, beim Triplett ziehen wir es ab.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">integral</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"mnkl,m,n,k,l"</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+
+<span class="n">h_aa</span> <span class="o">=</span> <span class="n">a</span> <span class="o">@</span> <span class="n">h</span> <span class="o">@</span> <span class="n">a</span>
+<span class="n">h_bb</span> <span class="o">=</span> <span class="n">b</span> <span class="o">@</span> <span class="n">h</span> <span class="o">@</span> <span class="n">b</span>
+<span class="n">J_ab</span> <span class="o">=</span> <span class="n">integral</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="n">K_ab</span> <span class="o">=</span> <span class="n">integral</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+
+<span class="n">E_S</span> <span class="o">=</span> <span class="n">h_aa</span> <span class="o">+</span> <span class="n">h_bb</span> <span class="o">+</span> <span class="n">J_ab</span> <span class="o">+</span> <span class="n">K_ab</span>
+<span class="n">E_T</span> <span class="o">=</span> <span class="n">h_aa</span> <span class="o">+</span> <span class="n">h_bb</span> <span class="o">+</span> <span class="n">J_ab</span> <span class="o">-</span> <span class="n">K_ab</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Helium 1s²       </span><span class="si">{</span><span class="mi">2</span><span class="o">*</span><span class="n">h_aa</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">integral</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="si">:</span><span class="s2"> .8f</span><span class="si">}</span><span class="s2"> Eh"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Coulomb-Integral </span><span class="si">{</span><span class="n">J_ab</span><span class="si">:</span><span class="s2"> .8f</span><span class="si">}</span><span class="s2"> Eh"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Austauschintegral </span><span class="si">{</span><span class="n">K_ab</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2"> Eh"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Singulett 1s 2s  </span><span class="si">{</span><span class="n">E_S</span><span class="si">:</span><span class="s2"> .8f</span><span class="si">}</span><span class="s2"> Eh"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Triplett  1s 2s  </span><span class="si">{</span><span class="n">E_T</span><span class="si">:</span><span class="s2"> .8f</span><span class="si">}</span><span class="s2"> Eh"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Aufspaltung      </span><span class="si">{</span><span class="n">E_S</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">E_T</span><span class="si">:</span><span class="s2"> .8f</span><span class="si">}</span><span class="s2"> Eh"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Helium 1s²       -2.86030749 Eh
+Coulomb-Integral  0.30108984 Eh
+Austauschintegral 0.02903101 Eh
+Singulett 1s 2s  -2.06485839 Eh
+Triplett  1s 2s  -2.12292042 Eh
+Aufspaltung       0.05806202 Eh
+</pre></div>
+</div>
+</div>
+</div>
+<p>Für <span class="math notranslate nohighlight">\(1s^2\)</span> erhalten wir dieselbe Energie, die wir später im ersten Quantenchemieprogramm berechnen werden. Für <span class="math notranslate nohighlight">\(1s\,2s\)</span> ist <span class="math notranslate nohighlight">\(K_{ab}\)</span> positiv. Das Triplett liegt also tiefer. Wie gut stimmt der Abstand mit dem Spektrum überein? Dazu rechnen wir die Differenz der Gesamtenergien in Wellenzahlen um.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">physical_constants</span>
+
+<span class="n">hartree_in_cm</span> <span class="o">=</span> <span class="n">physical_constants</span><span class="p">[</span><span class="s2">"hartree-inverse meter relationship"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="mi">100</span>
+<span class="n">delta_modell</span> <span class="o">=</span> <span class="p">(</span><span class="n">E_S</span> <span class="o">-</span> <span class="n">E_T</span><span class="p">)</span> <span class="o">*</span> <span class="n">hartree_in_cm</span>
+<span class="n">delta_exp</span> <span class="o">=</span> <span class="mf">166277.4403</span> <span class="o">-</span> <span class="mf">159855.9745</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Feste Orbitale     </span><span class="si">{</span><span class="n">delta_modell</span><span class="si">:</span><span class="s2">8.1f</span><span class="si">}</span><span class="s2"> cm⁻¹"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Experiment         </span><span class="si">{</span><span class="n">delta_exp</span><span class="si">:</span><span class="s2">8.1f</span><span class="si">}</span><span class="s2"> cm⁻¹"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Feste Orbitale      12743.1 cm⁻¹
+Experiment           6421.5 cm⁻¹
+</pre></div>
+</div>
+</div>
+</div>
+<p>Die Reihenfolge stimmt, aber die berechnete Aufspaltung ist fast doppelt so groß wie die gemessene. Wir haben für beide Zustände dieselben, aus der Grundzustandsrechnung gewonnenen Orbitale festgehalten. Weder haben wir sie für die beiden angeregten Zustände optimiert noch weitere Konfigurationen zugemischt. Optimieren wir die Orbitale für Singulett und Triplett getrennt, so können auch die Einteilchenbeiträge und die Coulomb-Integrale verschieden sein.</p>
+<p><strong>Gedankenexperiment.</strong> Schalten wir bei festgehaltenen Orbitalen die Elektronenabstoßung aus. Dann verschwinden <span class="math notranslate nohighlight">\(J_{ab}\)</span> und <span class="math notranslate nohighlight">\(K_{ab}\)</span>. Singulett und Triplett sind jetzt entartet. Die Knotenlinie der Triplettfunktion und das Verbot von <span class="math notranslate nohighlight">\(1s^3\)</span> bleiben bestehen. Die Antisymmetrie gilt also auch für nichtwechselwirkende Elektronen.</p>
+</section>
+</section>
+<section id="noch-einmal-lithium-eine-zulassige-versuchsfunktion">
+<h2>7. Noch einmal Lithium – eine zulässige Versuchsfunktion<a class="headerlink" href="#noch-einmal-lithium-eine-zulassige-versuchsfunktion" title="Permalink to this heading">#</a></h2>
+<p>Wie konstruieren wir für drei Elektronen eine Funktion, die unter <strong>jeder</strong> Vertauschung das Vorzeichen wechselt? Schauen wir dazu noch einmal auf das Heliumprodukt mit seiner Singulettfunktion. Schreiben wir <span class="math notranslate nohighlight">\(a\alpha\)</span> und <span class="math notranslate nohighlight">\(a\beta\)</span> für die beiden Spinorbitale, dann gilt</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+a(1)a(2)\,\chi_{\mathrm S}(1,2)
+&amp;=\frac{(a\alpha)(x_1)(a\beta)(x_2)-(a\beta)(x_1)(a\alpha)(x_2)}{\sqrt2}\\
+&amp;=\frac{1}{\sqrt{2!}}
+\begin{vmatrix}
+(a\alpha)(x_1)&amp;(a\beta)(x_1)\\
+(a\alpha)(x_2)&amp;(a\beta)(x_2)
+\end{vmatrix}.
+\end{aligned}
+\end{split}\]</div>
+<p>Damit können wir die Regeln für Determinanten nutzen. Vertauschen wir zwei Elektronen, so vertauschen wir zwei <strong>Zeilen</strong>. Die Determinante wechselt ihr Vorzeichen. Besetzen wir dasselbe Spinorbital zweimal, so erhalten wir zwei gleiche <strong>Spalten</strong>. Die Determinante verschwindet.</p>
+<p>Ergänzen wir jetzt für Lithium das Spinorbital <span class="math notranslate nohighlight">\(b\alpha\)</span>. Aus drei orthonormalen Spinorbitalen erhalten wir die normierte <strong>Slater-Determinante</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\Psi_{\mathrm{Li}}(x_1,x_2,x_3)=\frac{1}{\sqrt{3!}}
+\begin{vmatrix}
+(a\alpha)(x_1)&amp;(a\beta)(x_1)&amp;(b\alpha)(x_1)\\
+(a\alpha)(x_2)&amp;(a\beta)(x_2)&amp;(b\alpha)(x_2)\\
+(a\alpha)(x_3)&amp;(a\beta)(x_3)&amp;(b\alpha)(x_3)
+\end{vmatrix}.
+\end{split}\]</div>
+<p>Jede Zeile enthält alle drei Spinorbitale. Wir können also nicht behaupten, Elektron Nummer drei sei das äußere Elektron.</p>
+<section id="was-tragen-die-drei-paare-zur-energie-bei">
+<h3>Was tragen die drei Paare zur Energie bei?<a class="headerlink" href="#was-tragen-die-drei-paare-zur-energie-bei" title="Permalink to this heading">#</a></h3>
+<p>Betrachten wir das Paar aus den Spinorbitalen <span class="math notranslate nohighlight">\(p\omega\)</span> und <span class="math notranslate nohighlight">\(q\eta\)</span>. Dabei stehen <span class="math notranslate nohighlight">\(\omega\)</span> und <span class="math notranslate nohighlight">\(\eta\)</span> jeweils für eine der beiden Spinfunktionen <span class="math notranslate nohighlight">\(\alpha\)</span> und <span class="math notranslate nohighlight">\(\beta\)</span>. In der Determinante tritt das Paar in der antisymmetrischen Kombination auf. Beim Ausmultiplizieren erhalten wir aus den beiden Quadraten das Coulomb-Integral. Die beiden gemischten Terme liefern das Austauschintegral mit einem Minuszeichen. Dabei ergibt die Spinsumme</p>
+<div class="math notranslate nohighlight">
+\[
+J_{pq}-K_{pq}\,\langle\omega|\eta\rangle\langle\eta|\omega\rangle
+=J_{pq}-K_{pq}\,|\langle\omega|\eta\rangle|^2.
+\]</div>
+<p>Für orthogonale Spinfunktionen fällt der Austauschterm weg. In der Dreielektronendeterminante liefert jedes der drei Paare einen solchen Beitrag. Die allgemeine Herleitung folgt im <a class="reference internal" href="hartree_fock.html"><span class="std std-doc">Kapitel über Hartree-Fock</span></a>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Paar</p></th>
+<th class="head text-center"><p>Coulomb-Beitrag</p></th>
+<th class="head text-center"><p>Austauschbeitrag</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(a\alpha,\ a\beta\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(J_{aa}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(a\alpha,\ b\alpha\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(J_{ab}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(-K_{ab}\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(a\beta,\ b\alpha\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(J_{ab}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Insgesamt erhalten wir</p>
+<div class="math notranslate nohighlight">
+\[
+E_{\mathrm{Li}}^{\mathrm{SD}}=
+\underbrace{2h_{aa}+J_{aa}}_{\text{Energie des }1s^2\text{-Rumpfs}}
++h_{bb}+2J_{ab}-K_{ab}.
+\]</div>
+<p>Woher nehmen wir die Orbitale? Stellen wir im Zweielektronenprogramm die Kernladungszahl auf drei, so rechnen wir zunächst das Ion <span class="math notranslate nohighlight">\(\mathrm{Li}^+\)</span>. Wir nehmen sein besetztes Orbital <span class="math notranslate nohighlight">\(a\)</span> und das nächste <span class="math notranslate nohighlight">\(s\)</span>-Orbital <span class="math notranslate nohighlight">\(b\)</span> aus derselben Diagonalisierung. Für das neutrale Atom halten wir beide fest.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">h_Li</span><span class="p">,</span> <span class="n">a_Li</span><span class="p">,</span> <span class="n">b_Li</span> <span class="o">=</span> <span class="n">hartree_orbitale</span><span class="p">(</span><span class="n">Z</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">E_rumpf</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">a_Li</span> <span class="o">@</span> <span class="n">h_Li</span> <span class="o">@</span> <span class="n">a_Li</span><span class="p">)</span> <span class="o">+</span> <span class="n">integral</span><span class="p">(</span><span class="n">a_Li</span><span class="p">,</span> <span class="n">a_Li</span><span class="p">,</span> <span class="n">a_Li</span><span class="p">,</span> <span class="n">a_Li</span><span class="p">)</span>
+<span class="n">J_Li</span> <span class="o">=</span> <span class="n">integral</span><span class="p">(</span><span class="n">a_Li</span><span class="p">,</span> <span class="n">a_Li</span><span class="p">,</span> <span class="n">b_Li</span><span class="p">,</span> <span class="n">b_Li</span><span class="p">)</span>
+<span class="n">K_Li</span> <span class="o">=</span> <span class="n">integral</span><span class="p">(</span><span class="n">a_Li</span><span class="p">,</span> <span class="n">b_Li</span><span class="p">,</span> <span class="n">b_Li</span><span class="p">,</span> <span class="n">a_Li</span><span class="p">)</span>
+<span class="n">E_SD</span> <span class="o">=</span> <span class="n">E_rumpf</span> <span class="o">+</span> <span class="n">b_Li</span> <span class="o">@</span> <span class="n">h_Li</span> <span class="o">@</span> <span class="n">b_Li</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">J_Li</span> <span class="o">-</span> <span class="n">K_Li</span>
+
+<span class="n">E_ref_Li</span> <span class="o">=</span> <span class="o">-</span><span class="mf">7.47806032391</span>               <span class="c1"># Wang et al. (2011), wie in Abschnitt 1</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Li⁺  (zwei Elektronen)      </span><span class="si">{</span><span class="n">E_rumpf</span><span class="si">:</span><span class="s2"> .8f</span><span class="si">}</span><span class="s2"> Eh"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Li   (eine Determinante)    </span><span class="si">{</span><span class="n">E_SD</span><span class="si">:</span><span class="s2"> .8f</span><span class="si">}</span><span class="s2"> Eh"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Li   (Referenz)             </span><span class="si">{</span><span class="n">E_ref_Li</span><span class="si">:</span><span class="s2"> .8f</span><span class="si">}</span><span class="s2"> Eh"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Abstand zur Referenz        </span><span class="si">{</span><span class="n">E_SD</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">E_ref_Li</span><span class="si">:</span><span class="s2">+.8f</span><span class="si">}</span><span class="s2"> Eh"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Li⁺  (zwei Elektronen)      -7.23222972 Eh
+Li   (eine Determinante)    -7.36469438 Eh
+Li   (Referenz)             -7.47806032 Eh
+Abstand zur Referenz        +0.11336594 Eh
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="wie-leicht-lasst-sich-lithium-nun-ionisieren">
+<h3>Wie leicht lässt sich Lithium nun ionisieren?<a class="headerlink" href="#wie-leicht-lasst-sich-lithium-nun-ionisieren" title="Permalink to this heading">#</a></h3>
+<p>Kehren wir zu unserer ersten Frage zurück. Bei der Ionisierung gehen wir jetzt von <span class="math notranslate nohighlight">\(1s^2\,2s\)</span> zu <span class="math notranslate nohighlight">\(1s^2\)</span> über. Da wir das <span class="math notranslate nohighlight">\(1s\)</span>-Orbital festgehalten haben, hebt sich die Energie des Rumpfs in der Differenz genau weg. Mit den gerade berechneten Energien erhalten wir</p>
+<div class="math notranslate nohighlight">
+\[
+I_1^{\mathrm{SD}}(\mathrm{Li})
+= E_{\mathrm{Li}^+}-E_{\mathrm{Li}}^{\mathrm{SD}}
+= -h_{bb}-2J_{ab}+K_{ab}
+\approx 0{,}13246\,E_{\mathrm h}
+\approx 3{,}60\,\mathrm{eV}.
+\]</div>
+<p>Vergleichen Sie das mit den <span class="math notranslate nohighlight">\(33{,}70\,\mathrm{eV}\)</span> aus unserem ersten Versuch und dem experimentellen Wert von <span class="math notranslate nohighlight">\(5{,}39\,\mathrm{eV}\)</span>. <strong>Jetzt lässt sich Lithium wie im Experiment viel leichter ionisieren als Helium.</strong> Das Pauli-Prinzip schließt die dreifache Besetzung des <span class="math notranslate nohighlight">\(1s\)</span>-Orbitals aus. Das räumlich ausgedehntere <span class="math notranslate nohighlight">\(2s\)</span>-Orbital reicht weit über den <span class="math notranslate nohighlight">\(1s^2\)</span>-Rumpf hinaus. Dort schirmen die beiden inneren Elektronen einen großen Teil der Kernladung ab.</p>
+<p>Wie würde sich die Ionisierungsenergie ändern, wenn wir die Energie des neutralen Lithium-Atoms bei gleichbleibender Energie von <span class="math notranslate nohighlight">\(\mathrm{Li}^+\)</span> weiter senken könnten? Welchen Spielraum haben wir dafür nach dem Variationsprinzip?</p>
+<p>Jetzt liegt unsere Energie um etwa <span class="math notranslate nohighlight">\(0{,}1134\,E_{\mathrm h}\)</span> <strong>oberhalb</strong> der Grundzustandsenergie. Der Hamiltonoperator für das neutrale Lithiumatom ist derselbe wie zu Beginn. Geändert hat sich, über welche Funktionen wir variieren dürfen.</p>
+<p>Damit haben wir eine konkrete Aufgabe für das <a class="reference internal" href="hartree_fock.html"><span class="std std-doc">Kapitel über Hartree-Fock</span></a>. Bisher haben wir die Orbitale des Ions <span class="math notranslate nohighlight">\(\mathrm{Li}^+\)</span> einfach übernommen. Wie weit können wir die Energie des neutralen Atoms noch senken, wenn wir die Orbitale der Slater-Determinante selbst variieren und dabei ihre Orthonormalität erhalten? Das ist das Variationsproblem der <strong>Hartree-Fock-Methode</strong>.</p>
+</section>
 </section>
 </section>
 
@@ -743,16 +1368,16 @@ P_{ij}\Psi(x_1,\ldots,x_N)=-\Psi(x_1,\ldots,x_N),
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "python"
+            mode: "theochem2026-3.14"
         },
         kernelOptions: {
-            name: "python3",
+            name: "theochem2026-3.14",
             path: "./."
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'python3'</script>
+    <script>kernelName = 'theochem2026-3.14'</script>
 
                 </article>
               
@@ -800,12 +1425,35 @@ P_{ij}\Psi(x_1,\ldots,x_N)=-\Psi(x_1,\ldots,x_N),
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#das-versagen-der-hartree-methode-beim-lithiumatom">Das Versagen der Hartree-Methode beim Lithiumatom</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#helium-und-lithium-dieselbe-symmetrie-unterschiedlicher-erfolg">Helium und Lithium: dieselbe Symmetrie, unterschiedlicher Erfolg</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ein-gemeinsames-prinzip-muss-auch-fur-helium-gelten">Ein gemeinsames Prinzip muss auch für Helium gelten</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ein-zusatzliches-diskretes-label-spin">Ein zusätzliches diskretes Label: Spin</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wieder-lithium-zwei-elektronen-passen-hinein-drei-nicht">Wieder Lithium: Zwei Elektronen passen hinein, drei nicht</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#das-pauli-prinzip">Das Pauli-Prinzip</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wie-viel-energie-kostet-es-ein-elektron-zu-entfernen">1. Wie viel Energie kostet es, ein Elektron zu entfernen?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#die-vorhersage-fur-helium-und-lithium">Die Vorhersage für Helium und Lithium</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vergleich-mit-den-experimentellen-ionisierungsenergien-von-wasserstoff-bis-argon">Vergleich mit den experimentellen Ionisierungsenergien von Wasserstoff bis Argon</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#was-verraten-uns-die-gesamtenergien">Was verraten uns die Gesamtenergien?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uber-welche-funktionen-durfen-wir-variieren">Über welche Funktionen dürfen wir variieren?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#was-andert-sich-wenn-wir-zwei-elektronen-vertauschen">2. Was ändert sich, wenn wir zwei Elektronen vertauschen?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#was-fehlt-in-der-beschreibung-eines-elektrons">3. Was fehlt in der Beschreibung eines Elektrons?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zwei-elektronen-im-selben-raumlichen-orbital">Zwei Elektronen im selben räumlichen Orbital</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#drei-elektronen-im-selben-raumlichen-orbital">Drei Elektronen im selben räumlichen Orbital</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#das-pauli-prinzip">4. Das Pauli-Prinzip</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beeinflusst-der-spin-die-energie-des-heliumatoms">5. Beeinflusst der Spin die Energie des Heliumatoms?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zwei-raumliche-zustande-aus-denselben-orbitalen">Zwei räumliche Zustände aus denselben Orbitalen</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worin-unterscheiden-sich-die-beiden-energieerwartungswerte">Worin unterscheiden sich die beiden Energieerwartungswerte?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wie-grosz-ist-die-aufspaltung-in-unserer-gauszbasis">6. Wie groß ist die Aufspaltung in unserer Gaußbasis?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wo-wechselt-die-wellenfunktion-ihr-vorzeichen">Wo wechselt die Wellenfunktion ihr Vorzeichen?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#die-austauschenergie-aus-unseren-integralen">Die Austauschenergie aus unseren Integralen</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#noch-einmal-lithium-eine-zulassige-versuchsfunktion">7. Noch einmal Lithium – eine zulässige Versuchsfunktion</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#was-tragen-die-drei-paare-zur-energie-bei">Was tragen die drei Paare zur Energie bei?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wie-leicht-lasst-sich-lithium-nun-ionisieren">Wie leicht lässt sich Lithium nun ionisieren?</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
