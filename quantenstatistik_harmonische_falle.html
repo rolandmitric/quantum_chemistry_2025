@@ -1,0 +1,1162 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Das Pauli-Prinzip und die Quantenstatistik: Bosonen vs. Fermionen &#8212; Quantenchemie</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=fcbad265" />
+    <link rel="stylesheet" type="text/css" href="_static/wide_v2.css?v=bfe64621" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=2b91c5f0"></script>
+    <script src="_static/doctools.js?v=888ff710"></script>
+    <script src="_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'quantenstatistik_harmonische_falle';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Die Slater-Determinante als Vielteilchenwellenfunktion" href="slater_determinanten.html" />
+    <link rel="prev" title="Das Pauli-Prinzip – von Helium zu Lithium" href="failure_hartree.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/gesamtenergie_logo.png" class="logo__image only-light" alt=""/>
+    <img src="_static/gesamtenergie_logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">Quantenchemie</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Quantenchemie — WS 2026
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="variational_principle.html">Das Variationsprinzip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lagrange_multipliers.html">Die Methode der Lagrange-Multiplikatoren</a></li>
+<li class="toctree-l1"><a class="reference internal" href="convergence_variational_principle.html">Über die Konvergenz des linearen Variationsprinzips: Verschachtelungs Satz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="renner_teller_example.html">Beispiel aus der aktuellen Forschung: Das NCN-Molekül und der Renner-Teller-Effekt</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quasiteilchen_correlation.html">Quasiteilchen und Korrelation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hookes_atom.html">Das Hooke-Atom: ein exakt lösbares Zweielektronenproblem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="helium_atom.html">Das Helium-Atom</a></li>
+<li class="toctree-l1"><a class="reference internal" href="correlation_hylleraas.html">Elektronenkorrelation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="molekuelorbitale.html">Ausblick: Molekülorbitale</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hartree_equation.html">Optimales Hartree-Produkt und Hartree-Gleichung</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="first_qc_code.html">Erstes Quantenchemieprogramm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hartree_minimization.html">Direkte Minimierung der Hartree-Energie und Konvergenz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="failure_hartree.html">Das Pauli-Prinzip – von Helium zu Lithium</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Das Pauli-Prinzip und die Quantenstatistik: Bosonen vs. Fermionen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="slater_determinanten.html">Die Slater-Determinante als Vielteilchenwellenfunktion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hartree_fock.html">Die Hartree-Fock-Methode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spin.html">Spin: Einführung</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bras_kets_etc.html">Spin: Formalismus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spin_and_rotations.html">Spin &amp; Rotationen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spin_measurement.html">Spinmessung</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="tensor_product.html">Zusammengesetzte Quantensysteme: Tensorprodukt</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spin_two_electrons.html">Spinzustände eines 2-Elektronensystems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pauli_principle.html">Das Pauli-Prinzip</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/rolandmitric/quantum_chemistry_2025/main?urlpath=lab/tree/./quantenstatistik_harmonische_falle.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Binder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Binder logo" src="_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="initThebeSBT()"
+  class="btn btn-sm btn-launch-thebe dropdown-item"
+  title="Launch Thebe"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-play"></i>
+  </span>
+<span class="btn__text-container">Live Code</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/rolandmitric/quantum_chemistry_2025" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/rolandmitric/quantum_chemistry_2025/edit/main/./quantenstatistik_harmonische_falle.ipynb" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/rolandmitric/quantum_chemistry_2025/issues/new?title=Issue%20on%20page%20%2Fquantenstatistik_harmonische_falle.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/quantenstatistik_harmonische_falle.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Das Pauli-Prinzip und die Quantenstatistik: Bosonen vs. Fermionen</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#symmetrische-und-antisymmetrische-zweiteilchenzustande">1. Symmetrische und antisymmetrische Zweiteilchenzustände</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#die-einteilchendichte">Die Einteilchendichte</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#die-bedingte-wahrscheinlichkeitsdichte">Die bedingte Wahrscheinlichkeitsdichte</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#beide-teilchen-in-derselben-fallenhalfte">Beide Teilchen in derselben Fallenhälfte</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#der-grundzustand-eines-systems-von-n-nichtwechselwirkenden-teilchen">2. Der Grundzustand eines Systems von <span class="math notranslate nohighlight">\(N\)</span> nichtwechselwirkenden Teilchen</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#besetzung-der-einteilchenzustande-und-gesamtenergie">Besetzung der Einteilchenzustände und Gesamtenergie</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#die-einteilchendichte-im-grundzustand">Die Einteilchendichte im Grundzustand</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exkurs-fur-interessierte-ein-pauli-kristall-aus-sechs-fermionen">3. Exkurs für Interessierte – ein Pauli-Kristall aus sechs Fermionen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ausblick-wie-entsteht-ein-bose-einstein-kondensat">4. Ausblick – wie entsteht ein Bose-Einstein-Kondensat?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ein-kuhlversuch-mit-genau-1-000-bosonen">Ein Kühlversuch mit genau 1 000 Bosonen</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematische-erganzung-wie-funktioniert-die-rechnung-bei-fester-teilchenzahl">Mathematische Ergänzung – wie funktioniert die Rechnung bei fester Teilchenzahl?</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="das-pauli-prinzip-und-die-quantenstatistik-bosonen-vs-fermionen">
+<h1>Das Pauli-Prinzip und die Quantenstatistik: Bosonen vs. Fermionen<a class="headerlink" href="#das-pauli-prinzip-und-die-quantenstatistik-bosonen-vs-fermionen" title="Permalink to this heading">#</a></h1>
+<p>Um die Auswirkungen des Pauli-Prinzips auf das Verhalten von Mehrteilchensystemen zu verstehen, betrachten wir zunächst ein einfaches Modell. Wir fangen zwei Teilchen in einer eindimensionalen harmonischen Falle ein. Die beiden Teilchen sollen dabei nicht miteinander wechselwirken.</p>
+<p>Aufgrund der Symmetrie der Falle ist es für jedes der beiden Teilchen gleich wahrscheinlich, sich links oder rechts von der Fallenmitte aufzuhalten.</p>
+<p>Messen wir nun die Orte beider Teilchen gleichzeitig, so stellt sich die Frage, mit welcher Wahrscheinlichkeit wir beide Teilchen auf derselben Seite der Fallenmitte antreffen.</p>
+<p>Da die beiden Teilchen nicht miteinander wechselwirken, liegt die Vermutung nahe, dass ihre Aufenthaltsorte statistisch unabhängig voneinander sind. In diesem Fall müsste die gesuchte Wahrscheinlichkeit genau <span class="math notranslate nohighlight">\(50\,\%\)</span> betragen.</p>
+<section id="symmetrische-und-antisymmetrische-zweiteilchenzustande">
+<h2>1. Symmetrische und antisymmetrische Zweiteilchenzustände<a class="headerlink" href="#symmetrische-und-antisymmetrische-zweiteilchenzustande" title="Permalink to this heading">#</a></h2>
+<p>Für zwei nicht miteinander wechselwirkende Teilchen in einer eindimensionalen harmonischen Falle ist der Hamiltonoperator die Summe der beiden Einteilchenoperatoren. Als Längeneinheit wählen wir die Oszillatorlänge <span class="math notranslate nohighlight">\(\ell=\sqrt{\hbar/(m\omega)}\)</span> und als Energieeinheit <span class="math notranslate nohighlight">\(\hbar\omega\)</span>. Mit <span class="math notranslate nohighlight">\(x\)</span> bezeichnen wir die dimensionslose Ortskoordinate. Dann gilt</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\hat H}{\hbar\omega}=\hat h(1)+\hat h(2),
+\qquad \hat h=-\frac12\frac{d^2}{dx^2}+\frac12x^2.
+\]</div>
+<p>Wir betrachten nun einen Zustand, bei dem ein Teilchen den Grundzustand und das andere den ersten angeregten Zustand des harmonischen Oszillators besetzt. Die zugehörigen Einteilchenwellenfunktionen sind uns bereits bekannt,</p>
+<div class="math notranslate nohighlight">
+\[
+\phi_0(x)=\pi^{-1/4} e^{-x^2/2},\qquad
+\phi_1(x)=\sqrt{2}\,x\,\phi_0(x).
+\]</div>
+<p>Aus diesen beiden Funktionen können wir zunächst zwei verschiedene Produktwellenfunktionen bilden,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\Phi_1(x_1,x_2)&amp;=\phi_1(x_1)\phi_0(x_2),\\
+\Phi_2(x_1,x_2)&amp;=\phi_0(x_1)\phi_1(x_2).
+\end{aligned}
+\end{split}\]</div>
+<p>Beide sind Eigenfunktionen des Hamiltonoperators zur selben Energie</p>
+<div class="math notranslate nohighlight">
+\[
+E=\left(\frac32+\frac12\right)\hbar\omega=2\hbar\omega.
+\]</div>
+<p>Da die beiden Zustände entartet sind, ist auch jede von null verschiedene Linearkombination der beiden Wellenfunktionen eine Eigenfunktion des Hamiltonoperators zur selben Energie.</p>
+<p>Vertauschen wir die beiden Teilchen, so gehen <span class="math notranslate nohighlight">\(\Phi_1\)</span> und <span class="math notranslate nohighlight">\(\Phi_2\)</span> ineinander über. Ihre Summe bleibt bei der Vertauschung unverändert, während ihre Differenz das Vorzeichen wechselt. Auf diese Weise erhalten wir eine <strong>symmetrische</strong> und eine <strong>antisymmetrische Wellenfunktion</strong>. Da die beiden Produktwellenfunktionen orthonormal sind, ergibt sich in normierter Form</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\Psi_\pm(x_1,x_2)
+&amp;=\frac{1}{\sqrt{2}}\left[
+\phi_1(x_1)\phi_0(x_2)
+\pm\phi_0(x_1)\phi_1(x_2)\right]\\
+&amp;=\frac{x_1\pm x_2}{\sqrt{\pi}}\,
+e^{-(x_1^2+x_2^2)/2}.
+\end{aligned}
+\end{split}\]</div>
+<p>In beiden Fällen sind dieselben Einteilchenzustände mit jeweils einem Teilchen besetzt, und die Gesamtenergie ist gleich. Die beiden Wellenfunktionen unterscheiden sich nur im relativen Vorzeichen der beiden Produkte.</p>
+<p>Wir wollen nun untersuchen, wie sich dieses Vorzeichen auf die räumliche Verteilung der beiden Teilchen auswirkt.</p>
+<section id="die-einteilchendichte">
+<h3>Die Einteilchendichte<a class="headerlink" href="#die-einteilchendichte" title="Permalink to this heading">#</a></h3>
+<p>Betrachten wir zunächst die Wahrscheinlichkeit, ein zufällig ausgewähltes Teilchen im Intervall <span class="math notranslate nohighlight">\([x,x+dx]\)</span> anzutreffen, unabhängig davon, wo sich das andere Teilchen befindet. Dazu integrieren wir das Betragsquadrat der Wellenfunktion über alle möglichen Orte des anderen Teilchens.</p>
+<p>Schreiben wir das Betragsquadrat der beiden Wellenfunktionen explizit aus, so erhalten wir</p>
+<div class="math notranslate nohighlight">
+\[
+|\Psi_\pm(x_1,x_2)|^2
+=\frac{1}{\pi}\left(x_1^2+x_2^2\pm 2x_1x_2\right)
+e^{-(x_1^2+x_2^2)}.
+\]</div>
+<p>Die beiden Wahrscheinlichkeitsdichten unterscheiden sich nur im Vorzeichen des gemischten Terms. Halten wir <span class="math notranslate nohighlight">\(x_1\)</span> fest und integrieren über <span class="math notranslate nohighlight">\(x_2\)</span>, so verschwindet gerade dieser Term, weil er eine ungerade Funktion von <span class="math notranslate nohighlight">\(x_2\)</span> ist,</p>
+<div class="math notranslate nohighlight">
+\[
+\int_{-\infty}^{\infty} x_2\,e^{-x_2^2}\,dx_2=0.
+\]</div>
+<p>Für die symmetrische und die antisymmetrische Wellenfunktion ergibt sich also <strong>dieselbe Einteilchendichte</strong>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\rho(x)
+&amp;=\int_{-\infty}^{\infty}|\Psi_\pm(x,x_2)|^2\,dx_2\\
+&amp;=\frac12\left[|\phi_0(x)|^2+|\phi_1(x)|^2\right]\\
+&amp;=\frac{1}{\sqrt{\pi}}\left(x^2+\frac12\right)e^{-x^2}.
+\end{aligned}
+\end{split}\]</div>
+<p>Die Einteilchendichte ist auf eins normiert. Da sie eine gerade Funktion ist, gilt für beide Zustände</p>
+<div class="math notranslate nohighlight">
+\[
+\int_{-\infty}^0\rho(x)\,dx=\int_0^\infty\rho(x)\,dx=\frac12.
+\]</div>
+<p>Damit wissen wir, wie häufig wir ein einzelnes Teilchen in jeder Hälfte der Falle finden. Ob sich beide Teilchen bevorzugt auf derselben Seite aufhalten, lässt sich aus der Einteilchendichte allein noch nicht ablesen.</p>
+</section>
+<section id="die-bedingte-wahrscheinlichkeitsdichte">
+<h3>Die bedingte Wahrscheinlichkeitsdichte<a class="headerlink" href="#die-bedingte-wahrscheinlichkeitsdichte" title="Permalink to this heading">#</a></h3>
+<p>Wären die Orte der beiden Teilchen statistisch unabhängig, so müssten wir für das zweite Teilchen stets dieselbe Ortsverteilung <span class="math notranslate nohighlight">\(\rho(x_2)\)</span> erhalten, gleichgültig, wo wir das erste Teilchen antreffen.</p>
+<p>Um diese Vermutung zu überprüfen, halten wir die erste Koordinate bei <span class="math notranslate nohighlight">\(x_1=a\)</span> fest und betrachten die gemeinsame Wahrscheinlichkeitsdichte <span class="math notranslate nohighlight">\(|\Psi_\pm(a,x_2)|^2\)</span> als Funktion von <span class="math notranslate nohighlight">\(x_2\)</span>.</p>
+<p>Das Integral über diesen Schnitt durch die gemeinsame Wahrscheinlichkeitsdichte ist gerade <span class="math notranslate nohighlight">\(\rho(a)\)</span>. Teilen wir durch diesen Wert, so erhalten wir wie im <a class="reference internal" href="correlation_hylleraas.html"><span class="std std-doc">Hylleraas-Kapitel</span></a> die auf eins normierte <strong>bedingte Wahrscheinlichkeitsdichte</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\rho_\pm(x_2\mid a)
+&amp;=\frac{|\Psi_\pm(a,x_2)|^2}{\rho(a)}\\
+&amp;=\frac{(a\pm x_2)^2}{\sqrt{\pi}\,(a^2+1/2)}\,e^{-x_2^2}.
+\end{aligned}
+\end{split}\]</div>
+<p>Jetzt wirkt sich das relative Vorzeichen unmittelbar auf die Ortsverteilung aus. Für die antisymmetrische Wellenfunktion verschwindet die Dichte am Ort <span class="math notranslate nohighlight">\(x_2=a\)</span>, an dem wir das erste Teilchen gefunden haben. Für die symmetrische Wellenfunktion liegt die Nullstelle bei <span class="math notranslate nohighlight">\(x_2=-a\)</span>, also am Spiegelpunkt auf der anderen Seite der Fallenmitte.</p>
+<p>Für <span class="math notranslate nohighlight">\(x_1=a=0{,}7\)</span> vergleichen wir nun die beiden bedingten Wahrscheinlichkeitsdichten als Funktionen von <span class="math notranslate nohighlight">\(x_2\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearSegmentedColormap</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ipywidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">interact</span><span class="p">,</span> <span class="n">FloatSlider</span><span class="p">,</span> <span class="n">IntSlider</span>
+
+<span class="n">blau</span><span class="p">,</span> <span class="n">rot</span><span class="p">,</span> <span class="n">grau</span> <span class="o">=</span> <span class="s2">"#086878"</span><span class="p">,</span> <span class="s2">"#b54323"</span><span class="p">,</span> <span class="s2">"#48566b"</span>
+<span class="n">dichte</span> <span class="o">=</span> <span class="n">LinearSegmentedColormap</span><span class="o">.</span><span class="n">from_list</span><span class="p">(</span>
+    <span class="s2">"Ortsdichte"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"#f7fafb"</span><span class="p">,</span> <span class="s2">"#abdcd9"</span><span class="p">,</span> <span class="s2">"#258e99"</span><span class="p">,</span> <span class="s2">"#113950"</span><span class="p">]</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">messung</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="mf">0.7</span><span class="p">):</span>
+    <span class="n">x2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">601</span><span class="p">)</span>
+    <span class="n">faktor</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x2</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">))</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x2</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="o">+</span><span class="n">x2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">faktor</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">blau</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"symmetrisch"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x2</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="o">-</span><span class="n">x2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">faktor</span><span class="p">,</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">rot</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"antisymmetrisch"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">grau</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">ort</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">"{,}"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="sa">fr</span><span class="s2">"Ortsverteilung des zweiten Teilchens bei $x_1=</span><span class="si">{</span><span class="n">ort</span><span class="si">}</span><span class="s2">$"</span><span class="p">,</span>
+           <span class="n">xlabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$x_2$"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$\rho_\pm(x_2\mid a)$"</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper center"</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="n">interact</span><span class="p">(</span><span class="n">messung</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="n">FloatSlider</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="nb">min</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+                                <span class="n">description</span><span class="o">=</span><span class="s2">"x₁"</span><span class="p">,</span> <span class="n">continuous_update</span><span class="o">=</span><span class="kc">False</span><span class="p">));</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/6700e5ed366409718a45bb7e287345dd5345f7e505af6aebc433adf685a662e4.png" src="_images/6700e5ed366409718a45bb7e287345dd5345f7e505af6aebc433adf685a662e4.png" />
+</div>
+</div>
+<p>Das erste Teilchen befindet sich rechts von der Fallenmitte. Für die symmetrische Wellenfunktion finden wir das zweite Teilchen mit größerer Wahrscheinlichkeit ebenfalls rechts, für die antisymmetrische dagegen links.</p>
+<p>Verschieben wir mit dem Schieberegler den Ort <span class="math notranslate nohighlight">\(a\)</span> des ersten Teilchens bis zur Fallenmitte. Bei <span class="math notranslate nohighlight">\(a=0\)</span> fallen beide Kurven zusammen. Wegen <span class="math notranslate nohighlight">\(\phi_1(0)=0\)</span> verschwindet eines der beiden Produkte in <span class="math notranslate nohighlight">\(\Psi_\pm(0,x_2)\)</span>. Das relative Vorzeichen spielt dann keine Rolle mehr.</p>
+</section>
+<section id="beide-teilchen-in-derselben-fallenhalfte">
+<h3>Beide Teilchen in derselben Fallenhälfte<a class="headerlink" href="#beide-teilchen-in-derselben-fallenhalfte" title="Permalink to this heading">#</a></h3>
+<p>Kehren wir zu unserer Ausgangsfrage zurück. Beide Teilchen befinden sich auf derselben Seite der Fallenmitte, wenn wir sie entweder <strong>beide rechts</strong> (<span class="math notranslate nohighlight">\(x_1&gt;0\)</span> und <span class="math notranslate nohighlight">\(x_2&gt;0\)</span>) oder <strong>beide links</strong> (<span class="math notranslate nohighlight">\(x_1&lt;0\)</span> und <span class="math notranslate nohighlight">\(x_2&lt;0\)</span>) antreffen.</p>
+<p>Bei einer Spiegelung beider Orte an der Fallenmitte bleibt die gemeinsame Wahrscheinlichkeitsdichte unverändert, denn <span class="math notranslate nohighlight">\(|\Psi_\pm(-x_1,-x_2)|^2=|\Psi_\pm(x_1,x_2)|^2\)</span>. Beide Fälle sind daher gleich wahrscheinlich. Es genügt also, über die rechte Hälfte der Falle zu integrieren und das Ergebnis mit zwei zu multiplizieren.</p>
+<div class="math notranslate nohighlight">
+\[
+P_\pm(\text{gleiche Seite})
+=2\int_0^\infty dx_1\int_0^\infty dx_2\,
+\frac{x_1^2+x_2^2\pm 2x_1x_2}{\pi}\,e^{-x_1^2-x_2^2}.
+\]</div>
+<p>Die ersten beiden Terme ergeben zusammen <span class="math notranslate nohighlight">\(1/2\)</span>. Welchen Beitrag liefert der gemischte Term? Wir lassen SymPy alle drei Fälle berechnen. Für die Vergleichsrechnung mit unterscheidbaren Teilchen mischen wir die beiden Produktzustände zu gleichen Anteilen <strong>inkohärent</strong>. Dabei addieren sich die Wahrscheinlichkeiten und der gemischte Term fehlt.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"u v"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">s</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="s2">"s"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="p">(</span><span class="n">u</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">v</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">s</span><span class="o">*</span><span class="n">u</span><span class="o">*</span><span class="n">v</span><span class="p">)</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">u</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">v</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span>
+<span class="n">P</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">oo</span><span class="p">),</span> <span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">oo</span><span class="p">)))</span>
+
+<span class="k">for</span> <span class="n">art</span><span class="p">,</span> <span class="n">wert</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"Symmetrisch"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Unterscheidbar"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Antisymmetrisch"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)]:</span>
+    <span class="n">ergebnis</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">wert</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">art</span><span class="si">:</span><span class="s2">16</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">ergebnis</span><span class="p">)</span><span class="si">:</span><span class="s2">&gt;12</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">ergebnis</span><span class="p">)</span><span class="si">:</span><span class="s2">6.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Symmetrisch        1/pi + 1/2    81.8%
+Unterscheidbar            1/2    50.0%
+Antisymmetrisch    1/2 - 1/pi    18.2%
+</pre></div>
+</div>
+</div>
+</div>
+<p>Wir erhalten <span class="math notranslate nohighlight">\(P_\pm(\text{gleiche Seite})=1/2\pm 1/\pi\)</span>. Das Vorzeichen verändert die Antwort von <span class="math notranslate nohighlight">\(81{,}8\,\%\)</span> auf <span class="math notranslate nohighlight">\(18{,}2\,\%\)</span>, obwohl beide Einteilchendichten übereinstimmen. Der Unterschied entsteht beim Quadrieren der Summe bzw. Differenz der Amplituden. Dazu brauchen wir keine anziehende oder abstoßende Kraft.</p>
+<p>Betrachten wir nun zwei Elektronen, von denen eines den Grundzustand <span class="math notranslate nohighlight">\(\phi_0\)</span> und das andere den ersten angeregten Zustand <span class="math notranslate nohighlight">\(\phi_1\)</span> des harmonischen Oszillators besetzt. Wie bei der <a class="reference internal" href="failure_hartree.html"><span class="std std-doc"><span class="math notranslate nohighlight">\(1s\,2s\)</span>-Konfiguration des Heliumatoms</span></a> müssen wir berücksichtigen, dass sich die Forderung nach Antisymmetrie auf die <strong>vollständige Wellenfunktion</strong> bezieht, also auf das Produkt aus Orts- und Spinfunktion.</p>
+<p>Im <strong>Singulettzustand</strong> wechselt bereits die Spinfunktion bei der Vertauschung der beiden Elektronen ihr Vorzeichen. Die Ortsfunktion muss daher symmetrisch sein. Mit <span class="math notranslate nohighlight">\(\Psi_+\)</span> finden wir die beiden Elektronen in <span class="math notranslate nohighlight">\(81{,}8\,\%\)</span> der Messungen in derselben Fallenhälfte.</p>
+<p>Im <strong>Triplettzustand</strong> ist die Spinfunktion symmetrisch. Das Minuszeichen muss jetzt von der Ortsfunktion <span class="math notranslate nohighlight">\(\Psi_-\)</span> kommen. Die Wahrscheinlichkeit, beide Elektronen in derselben Fallenhälfte anzutreffen, beträgt dann nur noch <span class="math notranslate nohighlight">\(18{,}2\,\%\)</span>.</p>
+<p>Obwohl der Spin in unserem Hamiltonoperator gar nicht vorkommt, können wir also bei gleicher Besetzung der beiden Orbitale den Singulett- vom Triplettzustand anhand der gemeinsamen Ortsverteilung unterscheiden.</p>
+</section>
+</section>
+<section id="der-grundzustand-eines-systems-von-n-nichtwechselwirkenden-teilchen">
+<h2>2. Der Grundzustand eines Systems von <span class="math notranslate nohighlight">\(N\)</span> nichtwechselwirkenden Teilchen<a class="headerlink" href="#der-grundzustand-eines-systems-von-n-nichtwechselwirkenden-teilchen" title="Permalink to this heading">#</a></h2>
+<p>Bisher haben wir die Besetzung der Einteilchenzustände vorgegeben, um den Einfluss der Symmetrie der Wellenfunktion auf die räumliche Verteilung der beiden Teilchen zu untersuchen.</p>
+<p>Wir erhöhen nun schrittweise die Zahl der Teilchen in unserer harmonischen Falle und betrachten für jede Teilchenzahl den energetisch niedrigsten Zustand, der mit der geforderten Symmetrie der Ortswellenfunktion vereinbar ist.</p>
+<p>Schon bei <strong>zwei Teilchen</strong> ergibt sich ein wesentlicher Unterschied. Fordern wir eine symmetrische Ortswellenfunktion, so können beide Teilchen den Grundzustand des harmonischen Oszillators besetzen. Die zugehörige Wellenfunktion lautet</p>
+<div class="math notranslate nohighlight">
+\[
+\Psi_{\mathrm B}(x_1,x_2)=\phi_0(x_1)\phi_0(x_2).
+\]</div>
+<p>Die Gesamtenergie beträgt dann <span class="math notranslate nohighlight">\(\hbar\omega\)</span>. Die symmetrische Wellenfunktion <span class="math notranslate nohighlight">\(\Psi_+\)</span> aus dem vorangegangenen Abschnitt beschreibt also einen angeregten Zustand.</p>
+<p>Für eine antisymmetrische Ortswellenfunktion ist die doppelte Besetzung von <span class="math notranslate nohighlight">\(\phi_0\)</span> ausgeschlossen. Die beiden Produkte, die wir voneinander subtrahieren müssten, wären identisch. Die niedrigste Energie erreichen wir daher, wenn wir die Orbitale <span class="math notranslate nohighlight">\(\phi_0\)</span> und <span class="math notranslate nohighlight">\(\phi_1\)</span> mit jeweils einem Teilchen besetzen. Die zugehörige Wellenfunktion <span class="math notranslate nohighlight">\(\Psi_-\)</span> mit der Energie <span class="math notranslate nohighlight">\(2\hbar\omega\)</span> kennen wir bereits aus Abschnitt 1.</p>
+<section id="besetzung-der-einteilchenzustande-und-gesamtenergie">
+<h3>Besetzung der Einteilchenzustände und Gesamtenergie<a class="headerlink" href="#besetzung-der-einteilchenzustande-und-gesamtenergie" title="Permalink to this heading">#</a></h3>
+<p>Identische Teilchen, deren vollständige Wellenfunktion beim Vertauschen zweier Teilchen unverändert bleibt, heißen <strong>Bosonen</strong>. Wechselt die Wellenfunktion ihr Vorzeichen, so sprechen wir von <strong>Fermionen</strong>. Die Elektronen, die wir im vorangegangenen Kapitel betrachtet haben, gehören zu den Fermionen.</p>
+<p>Wir nehmen nun an, dass sich alle <span class="math notranslate nohighlight">\(N\)</span> Teilchen im selben inneren Zustand befinden. Dann bleibt dieser Anteil der Wellenfunktion bei jeder Vertauschung unverändert. Die Ortswellenfunktion muss also für Bosonen symmetrisch und für Fermionen antisymmetrisch sein.</p>
+<p>Im Grundzustand besetzen alle <span class="math notranslate nohighlight">\(N\)</span> Bosonen das Orbital <span class="math notranslate nohighlight">\(\phi_0\)</span>. Bei den Fermionen muss jedes weitere Teilchen das nächsthöhere freie Orbital besetzen. Die ersten <span class="math notranslate nohighlight">\(N\)</span> Orbitale <span class="math notranslate nohighlight">\(\phi_0,\ldots,\phi_{N-1}\)</span> sind somit einfach besetzt.</p>
+<p>Die Energie des <span class="math notranslate nohighlight">\(n\)</span>-ten Einteilchenzustands beträgt <span class="math notranslate nohighlight">\(\varepsilon_n=(n+\tfrac12)\hbar\omega\)</span>. Für die Bosonen erhalten wir daher die Grundzustandsenergie</p>
+<div class="math notranslate nohighlight">
+\[
+E_{\mathrm B}(N)=N\varepsilon_0=\frac{N}{2}\hbar\omega.
+\]</div>
+<p>Für die Fermionen summieren wir die Energien der ersten <span class="math notranslate nohighlight">\(N\)</span> Orbitale. Jedes dieser Orbitale trägt die Nullpunktsenergie <span class="math notranslate nohighlight">\(\tfrac12\hbar\omega\)</span> bei. Für die Summe der Quantenzahlen verwenden wir die <strong>Gaußsche Summenformel</strong>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+E_{\mathrm F}(N)
+&amp;=\sum_{n=0}^{N-1}\varepsilon_n
+=\sum_{n=0}^{N-1}\left(n+\frac12\right)\hbar\omega\\
+&amp;=\left(\underbrace{0+1+2+\cdots+(N-1)}_{\displaystyle \frac{N(N-1)}{2}}
++\frac{N}{2}\right)\hbar\omega\\
+&amp;=\frac{N^2}{2}\hbar\omega.
+\end{aligned}
+\end{split}\]</div>
+<p>Verdoppeln wir die Teilchenzahl bei unveränderter Falle, so <strong>verdoppelt</strong> sich die Grundzustandsenergie der Bosonen. Die der Fermionen <strong>vervierfacht</strong> sich.</p>
+<p>Diesen Unterschied verstehen wir unmittelbar, wenn wir ein weiteres Teilchen in die Falle bringen. Ein zusätzliches Boson kann wieder <span class="math notranslate nohighlight">\(\phi_0\)</span> besetzen und erhöht die Gesamtenergie um <span class="math notranslate nohighlight">\(\tfrac12\hbar\omega\)</span>. Für ein weiteres Fermion ist das niedrigste freie Orbital bereits <span class="math notranslate nohighlight">\(\phi_N\)</span>. Die Gesamtenergie steigt daher um</p>
+<div class="math notranslate nohighlight">
+\[
+E_{\mathrm F}(N+1)-E_{\mathrm F}(N)
+=\left(N+\frac12\right)\hbar\omega=\varepsilon_N.
+\]</div>
+<p>Mit jedem weiteren Fermion nimmt der Energieaufwand also um <span class="math notranslate nohighlight">\(\hbar\omega\)</span> zu. Die quadratische Abhängigkeit der Grundzustandsenergie von <span class="math notranslate nohighlight">\(N\)</span> ergibt sich in unserer Falle allein aus dem Pauli-Prinzip und dem gleichmäßigen Abstand der Energieniveaus. Die Teilchen wechselwirken dabei überhaupt nicht miteinander.</p>
+</section>
+<section id="die-einteilchendichte-im-grundzustand">
+<h3>Die Einteilchendichte im Grundzustand<a class="headerlink" href="#die-einteilchendichte-im-grundzustand" title="Permalink to this heading">#</a></h3>
+<p>Für zwei Teilchen hatten wir bei gleicher Besetzung der Orbitale dieselbe Einteilchendichte erhalten. Im Grundzustand unterscheiden sich nun auch die Besetzungen. Wählen wir wieder zufällig eines der <span class="math notranslate nohighlight">\(N\)</span> Teilchen aus, so erhalten wir für seine Ortsverteilung</p>
+<div class="math notranslate nohighlight">
+\[
+\rho_{\mathrm B}(x)=|\phi_0(x)|^2,\qquad
+\rho_{\mathrm F}(x)=\frac{1}{N}\sum_{n=0}^{N-1}|\phi_n(x)|^2.
+\]</div>
+<p>Beide Dichten sind auf eins normiert. Für die Berechnung der Orbitale nutzen wir die Rekursionsformel der Hermite-Polynome. Stellen wir den Schieberegler zunächst auf <span class="math notranslate nohighlight">\(N=1\)</span> und erhöhen wir dann schrittweise die Teilchenzahl.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">orbitale</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">N</span><span class="p">):</span>
+    <span class="n">phi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">N</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+    <span class="n">phi</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="mf">0.25</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">vorher</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span><span class="p">):</span>
+        <span class="n">phi</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="o">/</span><span class="n">n</span><span class="p">)</span><span class="o">*</span><span class="n">x</span><span class="o">*</span><span class="n">phi</span><span class="p">[</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="n">n</span><span class="p">)</span><span class="o">*</span><span class="n">vorher</span>
+        <span class="n">vorher</span> <span class="o">=</span> <span class="n">phi</span><span class="p">[</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">phi</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">grundzustand</span><span class="p">(</span><span class="n">N</span><span class="o">=</span><span class="mi">16</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">1801</span><span class="p">)</span>
+    <span class="n">phi</span> <span class="o">=</span> <span class="n">orbitale</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">phi</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">blau</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Bosonen"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">phi</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">rot</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Fermionen"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="sa">fr</span><span class="s2">"Einteilchendichte im Grundzustand für $N=</span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">$"</span><span class="p">,</span>
+           <span class="n">xlabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$x$"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$\rho(x)$"</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.62</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="n">interact</span><span class="p">(</span><span class="n">grundzustand</span><span class="p">,</span> <span class="n">N</span><span class="o">=</span><span class="n">IntSlider</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"N"</span><span class="p">,</span>
+                                   <span class="n">continuous_update</span><span class="o">=</span><span class="kc">False</span><span class="p">));</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/8431e8560846751ff8cb93806c7520f8b24a06e28b61732dd48d55004c8f98aa.png" src="_images/8431e8560846751ff8cb93806c7520f8b24a06e28b61732dd48d55004c8f98aa.png" />
+</div>
+</div>
+<p>Bei <span class="math notranslate nohighlight">\(N=1\)</span> fallen die beiden Kurven zusammen. Fügen wir weitere Bosonen hinzu, so bleibt ihre Einteilchendichte unverändert. Für zwei Fermionen erhalten wir genau die Dichte aus Abschnitt 1,</p>
+<div class="math notranslate nohighlight">
+\[
+\rho_{\mathrm F}(x)=\frac12\left[|\phi_0(x)|^2+|\phi_1(x)|^2\right].
+\]</div>
+<p>Mit jedem weiteren Fermion besetzen wir ein räumlich weiter ausgedehntes Orbital. Wie stark die Breite der Verteilung dabei zunimmt, können wir direkt berechnen. Für den harmonischen Oszillator gilt <span class="math notranslate nohighlight">\(\langle x^2\rangle_n=n+\tfrac12\)</span>. Mitteln wir über die besetzten Orbitale, so erhalten wir</p>
+<div class="math notranslate nohighlight">
+\[
+\langle x^2\rangle_{\mathrm B}=\frac12,\qquad
+\langle x^2\rangle_{\mathrm F}=\frac1N\sum_{n=0}^{N-1}\left(n+\frac12\right)=\frac N2.
+\]</div>
+<p>Da beide Verteilungen symmetrisch um die Fallenmitte liegen, ist ihre Standardabweichung <span class="math notranslate nohighlight">\(\sigma=\sqrt{\langle x^2\rangle}\)</span>. Die Verteilung der Fermionen ist also um den Faktor <span class="math notranslate nohighlight">\(\sqrt{N}\)</span> breiter als die der Bosonen. Bei <span class="math notranslate nohighlight">\(N=16\)</span> ist sie bereits <strong>viermal so breit</strong>, obwohl die Teilchen gar nicht miteinander wechselwirken.</p>
+</section>
+</section>
+<section id="exkurs-fur-interessierte-ein-pauli-kristall-aus-sechs-fermionen">
+<h2>3. Exkurs für Interessierte – ein Pauli-Kristall aus sechs Fermionen<a class="headerlink" href="#exkurs-fur-interessierte-ein-pauli-kristall-aus-sechs-fermionen" title="Permalink to this heading">#</a></h2>
+<p>In Abschnitt 1 haben wir für die beiden Wellenfunktionen <span class="math notranslate nohighlight">\(\Psi_+\)</span> und <span class="math notranslate nohighlight">\(\Psi_-\)</span> dieselbe Einteilchendichte erhalten. Erst bei der gleichzeitigen Messung beider Orte zeigte sich der Unterschied. Für <span class="math notranslate nohighlight">\(\Psi_+\)</span> fanden wir die Teilchen bevorzugt in derselben Fallenhälfte, für <span class="math notranslate nohighlight">\(\Psi_-\)</span> in verschiedenen Hälften.</p>
+<p>Wir wollen nun untersuchen, wie sich solche Korrelationen bei einer größeren Zahl von Teilchen äußern. Dazu fangen wir sechs nichtwechselwirkende Fermionen in einer <strong>zweidimensionalen harmonischen Falle</strong> ein. Alle sechs seien im selben inneren Zustand. Die Falle habe in beiden Richtungen dieselbe Frequenz.</p>
+<p>Im Grundzustand sind die ersten drei Schalen mit <span class="math notranslate nohighlight">\(n_x+n_y=0,1,2\)</span> vollständig besetzt. Aus den sechs besetzten Orbitalen <span class="math notranslate nohighlight">\(\phi_{n_x}(x)\phi_{n_y}(y)\)</span> bilden wir die <a class="reference internal" href="slater_determinanten.html"><span class="std std-doc">Slater-Determinante</span></a>. Jede Zeile enthält die Werte aller sechs Orbitale am Ort <span class="math notranslate nohighlight">\((x_i,y_i)\)</span> eines Teilchens.</p>
+<p>Wir klammern in jeder Zeile den gemeinsamen Gaußfaktor <span class="math notranslate nohighlight">\(e^{-(x_i^2+y_i^2)/2}\)</span> aus. Mithilfe der ersten Spalte entfernen wir die konstanten Terme in <span class="math notranslate nohighlight">\(2x_i^2-1\)</span> und <span class="math notranslate nohighlight">\(2y_i^2-1\)</span>. Bis auf konstante Faktoren bleibt dann die Zeile</p>
+<div class="math notranslate nohighlight">
+\[
+M_{i\cdot}=(1,x_i,y_i,x_i^2,x_i y_i,y_i^2).
+\]</div>
+<p>Für die gemeinsame Wahrscheinlichkeitsdichte der sechs Teilchen erhalten wir somit</p>
+<div class="math notranslate nohighlight">
+\[
+|\Psi_{\mathrm F}|^2\propto
+e^{-\sum_{i=1}^6 (x_i^2+y_i^2)}\,|\det M|^2.
+\]</div>
+<p>Ordnen wir die sechs Teilchen auf einem Kreis um die Fallenmitte an, so gilt für jedes Teilchen <span class="math notranslate nohighlight">\(x_i^2+y_i^2=R^2\)</span>. Die Summe der vierten und der sechsten Spalte ist dann das <span class="math notranslate nohighlight">\(R^2\)</span>-Fache der ersten Spalte. Die Determinante verschwindet also selbst für ein regelmäßiges Sechseck.</p>
+<p>Wir suchen nun die sechs Orte, für die die gemeinsame Wahrscheinlichkeitsdichte maximal wird. Dazu minimieren wir ihren negativen Logarithmus, ausgehend von verschiedenen zufälligen Anordnungen.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">minimize</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConvexHull</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">minus_log_p</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">z</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">x</span><span class="o">*</span><span class="n">y</span><span class="p">,</span> <span class="n">y</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">log_betrag</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">slogdet</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">z</span> <span class="o">@</span> <span class="n">z</span> <span class="o">-</span> <span class="mi">2</span><span class="o">*</span><span class="n">log_betrag</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">versuche</span> <span class="o">=</span> <span class="p">[</span><span class="n">minimize</span><span class="p">(</span><span class="n">minus_log_p</span><span class="p">,</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">)]</span>
+<span class="n">orte</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">versuche</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">erg</span><span class="p">:</span> <span class="n">erg</span><span class="o">.</span><span class="n">fun</span><span class="p">)</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="c1"># Für die Zeichnung drehen wir einen der äußeren Punkte nach oben.</span>
+<span class="n">x0</span><span class="p">,</span> <span class="n">y0</span> <span class="o">=</span> <span class="n">orte</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">orte</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])]</span>
+<span class="n">orte</span> <span class="o">=</span> <span class="n">orte</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">y0</span><span class="p">,</span> <span class="n">x0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">]])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">)</span>
+<span class="n">rand</span> <span class="o">=</span> <span class="n">orte</span><span class="p">[</span><span class="n">ConvexHull</span><span class="p">(</span><span class="n">orte</span><span class="p">)</span><span class="o">.</span><span class="n">vertices</span><span class="p">]</span>
+
+<span class="c1"># Einteilchendichte aus den sechs besetzten Orbitalen</span>
+<span class="n">achse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mi">301</span><span class="p">)</span>
+<span class="n">phi</span> <span class="o">=</span> <span class="n">orbitale</span><span class="p">(</span><span class="n">achse</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="n">rho</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">phi</span><span class="p">[</span><span class="n">ny</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">phi</span><span class="p">[</span><span class="n">nx</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+          <span class="k">for</span> <span class="n">nx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">ny</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="o">-</span><span class="n">nx</span><span class="p">))</span> <span class="o">/</span> <span class="mi">6</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.6</span><span class="p">,</span> <span class="mf">4.3</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+<span class="n">bild</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">achse</span><span class="p">,</span> <span class="n">achse</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">dichte</span><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="o">*</span><span class="n">rand</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">orte</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">145</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">rot</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.6</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">aspect</span><span class="o">=</span><span class="s2">"equal"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$x$"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$y$"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Pauli-Kristall aus sechs Fermionen"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">bild</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Einteilchendichte $\rho(x,y)$"</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.85</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/4e19df5829007585b37ab95ddf65bfa0e10821f4055b99b61a099ac4a91466b5.png" src="_images/4e19df5829007585b37ab95ddf65bfa0e10821f4055b99b61a099ac4a91466b5.png" />
+</div>
+</div>
+<p>Die sechs roten Punkte markieren zusammen ein Maximum der gemeinsamen Wahrscheinlichkeitsdichte. <strong>Ein Teilchen liegt im Zentrum, die übrigen fünf bilden ein regelmäßiges Fünfeck.</strong> Jede Drehung der gesamten Anordnung liefert ein gleichwertiges Maximum. In der farbig dargestellten Einteilchendichte ist deshalb vom Fünfeck nichts zu erkennen.</p>
+<p><a class="reference external" href="https://arxiv.org/abs/2005.03929">Holten und Mitarbeiter</a> haben einen solchen <strong>Pauli-Kristall</strong> in den gemeinsam gemessenen Impulsen der Atome beobachtet. Das Fünfeck wurde sichtbar, als sie die einzelnen Aufnahmen durch Drehung aneinander ausrichteten und überlagerten.</p>
+</section>
+<section id="ausblick-wie-entsteht-ein-bose-einstein-kondensat">
+<h2>4. Ausblick – wie entsteht ein Bose-Einstein-Kondensat?<a class="headerlink" href="#ausblick-wie-entsteht-ein-bose-einstein-kondensat" title="Permalink to this heading">#</a></h2>
+<p>Wechseln wir in eine <strong>dreidimensionale</strong> harmonische Falle mit derselben Frequenz <span class="math notranslate nohighlight">\(\omega\)</span> in allen drei Richtungen. Wir halten jetzt die Zahl der Bosonen fest und vergleichen thermische Gleichgewichtszustände bei verschiedenen Temperaturen. Bei <span class="math notranslate nohighlight">\(T=0\)</span> besetzen alle Bosonen das tiefste Orbital. <strong>Wie kalt muss die Falle sein, damit schon die Hälfte der Teilchen in diesem einen Orbital sitzt?</strong></p>
+<p>In der dreidimensionalen Falle kennen wir die Entartung der Oszillatorschalen aus dem <a class="reference internal" href="hookes_atom.html"><span class="std std-doc">Hooke-Atom</span></a>. Zur Anregungsenergie <span class="math notranslate nohighlight">\(n\hbar\omega\)</span> gehören <span class="math notranslate nohighlight">\((n+1)(n+2)/2\)</span> Orbitale. Bei hoher Temperatur können sich die Bosonen auf viele dieser Orbitale verteilen. Beim Abkühlen sinkt die Zahl der Teilchen, die im Gleichgewicht die angeregten Zustände besetzen, und das tiefste Orbital wird makroskopisch besetzt.</p>
+<p>Für ein großes ideales Bose-Gas liefert die statistische Mechanik in dieser Falle die einfache Näherung</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+k_{\mathrm B}T_c^0=\hbar\omega\left(\frac{N}{\zeta(3)}\right)^{1/3},
+\qquad
+\frac{\langle N_0\rangle}{N}\simeq
+\begin{cases}
+1-(T/T_c^0)^3 &amp; T&lt;T_c^0,\\
+0 &amp; T\ge T_c^0.
+\end{cases}
+\end{split}\]</div>
+<p>Hier ist <span class="math notranslate nohighlight">\(\zeta(3)=\sum_{k=1}^{\infty}k^{-3}\approx 1{,}202\)</span>. Die dritte Potenz kommt daher, dass die Anzahl der erreichbaren Oszillatorzustände bis zu einer großen Anregungsenergie wie die dritte Potenz dieser Energie wächst. Die Formel gilt im thermodynamischen Grenzfall der Falle. <a class="reference external" href="https://arxiv.org/pdf/cond-mat/9806038#page=6">Dalfovo et al., Gl. (14) und (15)</a></p>
+<p>Setzen wir für den Anteil <span class="math notranslate nohighlight">\(1/2\)</span> ein, so erhalten wir <span class="math notranslate nohighlight">\(T/T_c^0=2^{-1/3}\approx 0{,}794\)</span>. Gilt das auch für tausend Bosonen?</p>
+<section id="ein-kuhlversuch-mit-genau-1-000-bosonen">
+<h3>Ein Kühlversuch mit genau 1 000 Bosonen<a class="headerlink" href="#ein-kuhlversuch-mit-genau-1-000-bosonen" title="Permalink to this heading">#</a></h3>
+<p>Wir berechnen den Anteil für eine feste Teilchenzahl im <strong>kanonischen Ensemble</strong>. Die mathematische Ergänzung am Ende erklärt die Rekursion. Die Funktion liefert uns die Besetzung und die Daten für das Ortsprofil. <code class="docutils literal notranslate"><span class="pre">anteil</span></code> ist der mittlere Bruchteil im Grundzustand. <code class="docutils literal notranslate"><span class="pre">gewichte</span></code> und <code class="docutils literal notranslate"><span class="pre">b</span></code> erlauben uns, das räumliche Profil als Summe von Gaußfunktionen zu berechnen.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.special</span><span class="w"> </span><span class="kn">import</span> <span class="n">zeta</span> <span class="k">as</span> <span class="n">riemann_zeta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">brentq</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bose_gas</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span> <span class="n">N</span><span class="o">=</span><span class="mi">1000</span><span class="p">):</span>
+    <span class="c1"># theta = T / Tc⁰, tau = k_B T / (ℏω)</span>
+    <span class="n">tau</span> <span class="o">=</span> <span class="n">theta</span> <span class="o">*</span> <span class="p">(</span><span class="n">N</span> <span class="o">/</span> <span class="n">riemann_zeta</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span><span class="o">**</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">k</span><span class="o">/</span><span class="n">tau</span> <span class="k">if</span> <span class="n">theta</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span><span class="o">-</span><span class="n">s</span><span class="p">))</span><span class="o">**</span><span class="mi">3</span>
+
+    <span class="c1"># w[k] enthält nach dem m-ten Schritt das Verhältnis Z_(m-k) / Z_m</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">faktor</span> <span class="o">=</span> <span class="n">m</span> <span class="o">/</span> <span class="p">(</span><span class="n">z</span><span class="p">[:</span><span class="n">m</span><span class="p">]</span> <span class="o">@</span> <span class="n">w</span><span class="p">[:</span><span class="n">m</span><span class="p">])</span>
+        <span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="n">m</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">faktor</span> <span class="o">*</span> <span class="n">w</span><span class="p">[:</span><span class="n">m</span><span class="p">]</span>
+
+    <span class="n">anteil</span> <span class="o">=</span> <span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">N</span>
+    <span class="n">gewichte</span> <span class="o">=</span> <span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">*</span> <span class="n">z</span> <span class="o">/</span> <span class="n">N</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">s</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">anteil</span><span class="p">,</span> <span class="n">gewichte</span><span class="p">,</span> <span class="n">b</span>
+
+<span class="n">theta_halb</span> <span class="o">=</span> <span class="n">brentq</span><span class="p">(</span><span class="k">lambda</span> <span class="n">theta</span><span class="p">:</span> <span class="n">bose_gas</span><span class="p">(</span><span class="n">theta</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Halbe Besetzung bei T/Tc⁰ = </span><span class="si">{</span><span class="n">theta_halb</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Halbe Besetzung bei T/Tc⁰ = 0.7209
+</pre></div>
+</div>
+</div>
+</div>
+<p>Stellen Sie den Regler zunächst auf <span class="math notranslate nohighlight">\(1{,}3\,T_c^0\)</span> und kühlen Sie dann schrittweise ab. Links verfolgen wir die Besetzung des tiefsten Orbitals. Rechts messen wir nur die <span class="math notranslate nohighlight">\(x\)</span>-Koordinate und integrieren über <span class="math notranslate nohighlight">\(y\)</span> und <span class="math notranslate nohighlight">\(z\)</span>. Die gefärbte Fläche unter der Gesamtverteilung gibt den Anteil des Grundzustands an.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">temperaturen</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">,</span> <span class="mi">141</span><span class="p">)</span>
+<span class="n">anteile</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">bose_gas</span><span class="p">(</span><span class="n">th</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">th</span> <span class="ow">in</span> <span class="n">temperaturen</span><span class="p">])</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">abkuehlen</span><span class="p">(</span><span class="n">theta</span><span class="o">=</span><span class="mf">0.8</span><span class="p">):</span>
+    <span class="n">anteil</span><span class="p">,</span> <span class="n">gewichte</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">bose_gas</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">601</span><span class="p">)</span>
+    <span class="n">gauss</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">b</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">b</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span><span class="o">*</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">gesamt</span> <span class="o">=</span> <span class="n">gewichte</span> <span class="o">@</span> <span class="n">gauss</span>
+    <span class="n">grund</span> <span class="o">=</span> <span class="n">anteil</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+    <span class="n">angeregt</span> <span class="o">=</span> <span class="n">gesamt</span> <span class="o">-</span> <span class="n">grund</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">profil</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">temperaturen</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="o">-</span><span class="n">temperaturen</span><span class="o">**</span><span class="mi">3</span><span class="p">),</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="n">grau</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Grenzfall"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">temperaturen</span><span class="p">,</span> <span class="n">anteile</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">blau</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"1 000 Bosonen"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">vlines</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">anteil</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">rot</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span> <span class="n">anteil</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">rot</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Anteil im Grundzustand"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$T/T_c^0$"</span><span class="p">,</span>
+           <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$\langle N_0\rangle/N$"</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.025</span><span class="p">,</span> <span class="mf">1.425</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.025</span><span class="p">,</span> <span class="mf">1.05</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"lower left"</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+
+    <span class="n">profil</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">gesamt</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">blau</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Gesamt"</span><span class="p">)</span>
+    <span class="n">profil</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">angeregt</span><span class="p">,</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">grau</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Angeregt"</span><span class="p">)</span>
+    <span class="n">profil</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">angeregt</span><span class="p">,</span> <span class="n">gesamt</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#e0a953"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.65</span><span class="p">,</span>
+                        <span class="n">label</span><span class="o">=</span><span class="s2">"Grundzustand"</span><span class="p">)</span>
+    <span class="n">profil</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="sa">fr</span><span class="s2">"Ortsdichte bei $T/T_c^0=</span><span class="si">{</span><span class="n">theta</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">$"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$x$"</span><span class="p">,</span>
+               <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$p(x)$"</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.61</span><span class="p">))</span>
+    <span class="n">profil</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">achse</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">profil</span><span class="p">):</span>
+        <span class="n">achse</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Im Mittel </span><span class="si">{</span><span class="mi">1000</span><span class="o">*</span><span class="n">anteil</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> von 1 000 Bosonen im Grundzustand (</span><span class="si">{</span><span class="n">anteil</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+
+<span class="n">interact</span><span class="p">(</span><span class="n">abkuehlen</span><span class="p">,</span> <span class="n">theta</span><span class="o">=</span><span class="n">FloatSlider</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+                                      <span class="n">description</span><span class="o">=</span><span class="s2">"T / Tc⁰"</span><span class="p">,</span> <span class="n">continuous_update</span><span class="o">=</span><span class="kc">False</span><span class="p">));</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/9142bc97e806485fd140758f5d0f3183ff32c91d5da9e3a2cbe0072385570025.png" src="_images/9142bc97e806485fd140758f5d0f3183ff32c91d5da9e3a2cbe0072385570025.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Im Mittel 334.4 von 1 000 Bosonen im Grundzustand (33.44%)
+</pre></div>
+</div>
+</div>
+</div>
+<p>Die halbe Besetzung erreichen wir in der endlichen Falle erst bei <span class="math notranslate nohighlight">\(T/T_c^0\approx 0{,}721\)</span>. Bei <span class="math notranslate nohighlight">\(T/T_c^0=0{,}8\)</span> sagt die einfache Formel einen Anteil von <span class="math notranslate nohighlight">\(48{,}8\,\%\)</span> voraus. Für <span class="math notranslate nohighlight">\(1\,000\)</span> Teilchen finden wir rund <span class="math notranslate nohighlight">\(33{,}4\,\%\)</span>. In der breiten thermischen Wolke ist bereits ein schmaler Gipfel zu sehen. Bei weiterer Abkühlung wächst sein Flächenanteil. Bei <span class="math notranslate nohighlight">\(T=0\)</span> bleibt die vertraute Gaußfunktion <span class="math notranslate nohighlight">\(|\phi_0(x)|^2\)</span> übrig.</p>
+<p>Für die endliche Teilchenzahl verläuft die Änderung glatt. <span class="math notranslate nohighlight">\(T_c^0\)</span> dient hier als Temperaturskala. Eine scharfe Phasengrenze ergibt sich erst im thermodynamischen Grenzfall.</p>
+<p><strong>Zurück zur Eingangsfrage.</strong> Wie häufig finden wir jetzt bei <span class="math notranslate nohighlight">\(T=0\)</span> zwei zufällig ausgewählte Bosonen auf derselben Seite der Falle? Beide besetzen <span class="math notranslate nohighlight">\(\phi_0\)</span>. Die gemeinsame Dichte faktorisiert und wir erhalten <span class="math notranslate nohighlight">\(2\cdot(1/2)^2=1/2\)</span>. Die <span class="math notranslate nohighlight">\(81{,}8\,\%\)</span> aus dem ersten Versuch gehören zur Besetzung mit je einem Teilchen in <span class="math notranslate nohighlight">\(\phi_0\)</span> und <span class="math notranslate nohighlight">\(\phi_1\)</span>. Mit der Kondensation fragen wir nach der Besetzung eines Orbitals, mit der ersten Messung nach der Korrelation zweier Orte.</p>
+</section>
+<section id="mathematische-erganzung-wie-funktioniert-die-rechnung-bei-fester-teilchenzahl">
+<h3>Mathematische Ergänzung – wie funktioniert die Rechnung bei fester Teilchenzahl?<a class="headerlink" href="#mathematische-erganzung-wie-funktioniert-die-rechnung-bei-fester-teilchenzahl" title="Permalink to this heading">#</a></h3>
+<p>Wir messen die Einteilchenenergien <span class="math notranslate nohighlight">\(\epsilon_j\)</span> vom tiefsten Orbital aus, sodass <span class="math notranslate nohighlight">\(\epsilon_0=0\)</span> ist. Wir setzen <span class="math notranslate nohighlight">\(\beta=1/(k_{\mathrm B}T)\)</span>. Die kanonische Zustandssumme <span class="math notranslate nohighlight">\(Z_m\)</span> enthält für jede mögliche Besetzung mit genau <span class="math notranslate nohighlight">\(m\)</span> Bosonen das zugehörige Boltzmann-Gewicht,</p>
+<p><span class="math notranslate nohighlight">\(
+Z_m=\sum_{\{n_j\}:\,\sum_j n_j=m}
+  \exp\!\left(-\beta\sum_j n_j\epsilon_j\right),\qquad Z_0=1.
+\)</span></p>
+<p>Wie groß ist die Wahrscheinlichkeit, dass <strong>mindestens</strong> <span class="math notranslate nohighlight">\(k\)</span> Bosonen das Orbital <span class="math notranslate nohighlight">\(j\)</span> besetzen? Entfernen wir aus jeder solchen Besetzung <span class="math notranslate nohighlight">\(k\)</span> Bosonen aus diesem Orbital. Übrig bleiben genau alle Besetzungen mit <span class="math notranslate nohighlight">\(m-k\)</span> Teilchen. Das entfernte Gewicht ist immer dasselbe. Damit gilt</p>
+<div class="math notranslate nohighlight">
+\[
+P_m(n_j\ge k)=e^{-k\beta\epsilon_j}\frac{Z_{m-k}}{Z_m},\qquad
+\langle n_j\rangle_m=\sum_{k=1}^m P_m(n_j\ge k).
+\]</div>
+<p>Summieren wir über die Orbitale, so muss die mittlere Gesamtzahl wieder <span class="math notranslate nohighlight">\(m\)</span> sein. Aus den drei geometrischen Reihen des Oszillators folgt</p>
+<div class="math notranslate nohighlight">
+\[
+m Z_m=\sum_{k=1}^m z_k Z_{m-k},\qquad
+z_k=\sum_j e^{-k\beta\epsilon_j}
+=\frac{1}{(1-e^{-k\beta\hbar\omega})^3}.
+\]</div>
+<p>Damit sind alle <span class="math notranslate nohighlight">\(Z_m\)</span> rekursiv bestimmt. Im Programm speichern wir nur die Verhältnisse <span class="math notranslate nohighlight">\(w_k^{(m)}=Z_{m-k}/Z_m\)</span>, damit wir auch bei großen Zustandssummen mit kleinen Zahlen rechnen können. Zur Aktualisierung genügt</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{Z_{m-1}}{Z_m}=\frac{m}{\sum_{k=1}^{m}z_k w_{k-1}^{(m-1)}},
+\qquad
+w_k^{(m)}=\frac{Z_{m-1}}{Z_m}\,w_{k-1}^{(m-1)}\quad (1\le k\le m).
+\]</div>
+<p>Für das tiefste Orbital ist der Boltzmann-Faktor eins. Wir erhalten also <span class="math notranslate nohighlight">\(\langle N_0\rangle=\sum_{k=1}^N w_k^{(N)}\)</span>. Eine ausführliche Einführung geben <a class="reference external" href="https://arxiv.org/abs/cond-mat/0211115">Mullin und Fernández</a>.</p>
+<p>Für das Ortsprofil gewichten wir jedes Orbital mit seiner mittleren Besetzungszahl und integrieren über die beiden anderen Richtungen. Die <a class="reference external" href="https://dlmf.nist.gov/18.18.E28">Mehler-Formel für Hermite-Polynome</a> fasst die Summe über die Oszillatorfunktionen für jedes <span class="math notranslate nohighlight">\(k\)</span> zu einer normierten Gaußfunktion zusammen,</p>
+<div class="math notranslate nohighlight">
+\[
+p(x)=\sum_{k=1}^N \underbrace{\frac{z_k w_k^{(N)}}{N}}_{\text{Gewicht}}\,
+\sqrt{\frac{b_k}{\pi}}\,e^{-b_k x^2},\qquad
+b_k=\tanh\!\left(\frac{k\beta\hbar\omega}{2}\right).
+\]</div>
+<p>Die Gewichte summieren sich nach der Rekursion zu eins. Bei <span class="math notranslate nohighlight">\(T=0\)</span> werden alle <span class="math notranslate nohighlight">\(b_k\)</span> gleich eins. Beides können wir direkt im Programm überprüfen.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "rolandmitric/quantum_chemistry_2025",
+            ref: "main",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="failure_hartree.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Das Pauli-Prinzip – von Helium zu Lithium</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="slater_determinanten.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Die Slater-Determinante als Vielteilchenwellenfunktion</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#symmetrische-und-antisymmetrische-zweiteilchenzustande">1. Symmetrische und antisymmetrische Zweiteilchenzustände</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#die-einteilchendichte">Die Einteilchendichte</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#die-bedingte-wahrscheinlichkeitsdichte">Die bedingte Wahrscheinlichkeitsdichte</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#beide-teilchen-in-derselben-fallenhalfte">Beide Teilchen in derselben Fallenhälfte</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#der-grundzustand-eines-systems-von-n-nichtwechselwirkenden-teilchen">2. Der Grundzustand eines Systems von <span class="math notranslate nohighlight">\(N\)</span> nichtwechselwirkenden Teilchen</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#besetzung-der-einteilchenzustande-und-gesamtenergie">Besetzung der Einteilchenzustände und Gesamtenergie</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#die-einteilchendichte-im-grundzustand">Die Einteilchendichte im Grundzustand</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exkurs-fur-interessierte-ein-pauli-kristall-aus-sechs-fermionen">3. Exkurs für Interessierte – ein Pauli-Kristall aus sechs Fermionen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ausblick-wie-entsteht-ein-bose-einstein-kondensat">4. Ausblick – wie entsteht ein Bose-Einstein-Kondensat?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ein-kuhlversuch-mit-genau-1-000-bosonen">Ein Kühlversuch mit genau 1 000 Bosonen</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematische-erganzung-wie-funktioniert-die-rechnung-bei-fester-teilchenzahl">Mathematische Ergänzung – wie funktioniert die Rechnung bei fester Teilchenzahl?</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Roland Mitric
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

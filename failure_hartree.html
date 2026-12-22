@@ -68,7 +68,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Spin: Einführung" href="spin.html" />
+    <link rel="next" title="Das Pauli-Prinzip und die Quantenstatistik: Bosonen vs. Fermionen" href="quantenstatistik_harmonische_falle.html" />
     <link rel="prev" title="Direkte Minimierung der Hartree-Energie und Konvergenz" href="hartree_minimization.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -241,6 +241,9 @@
 <li class="toctree-l1"><a class="reference internal" href="first_qc_code.html">Erstes Quantenchemieprogramm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hartree_minimization.html">Direkte Minimierung der Hartree-Energie und Konvergenz</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Das Pauli-Prinzip – von Helium zu Lithium</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quantenstatistik_harmonische_falle.html">Das Pauli-Prinzip und die Quantenstatistik: Bosonen vs. Fermionen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="slater_determinanten.html">Die Slater-Determinante als Vielteilchenwellenfunktion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hartree_fock.html">Die Hartree-Fock-Methode</a></li>
 <li class="toctree-l1"><a class="reference internal" href="spin.html">Spin: Einführung</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bras_kets_etc.html">Spin: Formalismus</a></li>
 <li class="toctree-l1"><a class="reference internal" href="spin_and_rotations.html">Spin &amp; Rotationen</a></li>
@@ -249,7 +252,6 @@
 <li class="toctree-l1"><a class="reference internal" href="tensor_product.html">Zusammengesetzte Quantensysteme: Tensorprodukt</a></li>
 <li class="toctree-l1"><a class="reference internal" href="spin_two_electrons.html">Spinzustände eines 2-Elektronensystems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pauli_principle.html">Das Pauli-Prinzip</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hartree_fock.html">Die Hartree-Fock-Methode</a></li>
 </ul>
 
     </div>
@@ -1282,7 +1284,7 @@ a(1)a(2)\,\chi_{\mathrm S}(1,2)
 J_{pq}-K_{pq}\,\langle\omega|\eta\rangle\langle\eta|\omega\rangle
 =J_{pq}-K_{pq}\,|\langle\omega|\eta\rangle|^2.
 \]</div>
-<p>Für orthogonale Spinfunktionen fällt der Austauschterm weg. In der Dreielektronendeterminante liefert jedes der drei Paare einen solchen Beitrag. Die allgemeine Herleitung folgt im <a class="reference internal" href="hartree_fock.html"><span class="std std-doc">Kapitel über Hartree-Fock</span></a>.</p>
+<p>Für orthogonale Spinfunktionen fällt der Austauschterm weg. In der Dreielektronendeterminante liefert jedes der drei Paare einen solchen Beitrag. Die allgemeine Herleitung folgt im <a class="reference internal" href="slater_determinanten.html"><span class="std std-doc">Kapitel über die Slater-Determinante</span></a>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>Paar</p></th>
@@ -1355,7 +1357,7 @@ I_1^{\mathrm{SD}}(\mathrm{Li})
 <p>Wie würde sich die Ionisierungsenergie ändern, wenn wir die Energie des neutralen Lithium-Atoms bei gleichbleibender Energie von <span class="math notranslate nohighlight">\(\mathrm{Li}^+\)</span> weiter senken könnten? Welchen Spielraum haben wir dafür nach dem Variationsprinzip?</p>
 <p>Jetzt liegt unsere Energie um etwa <span class="math notranslate nohighlight">\(0{,}1134\,E_{\mathrm h}\)</span> <strong>oberhalb</strong> der Grundzustandsenergie. Der Hamiltonoperator für das neutrale Lithiumatom ist derselbe wie zu Beginn. Geändert hat sich, über welche Funktionen wir variieren dürfen.</p>
 <p>Damit haben wir eine konkrete Aufgabe für das <a class="reference internal" href="hartree_fock.html"><span class="std std-doc">Kapitel über Hartree-Fock</span></a>. Bisher haben wir die Orbitale des Ions <span class="math notranslate nohighlight">\(\mathrm{Li}^+\)</span> einfach übernommen. Wie weit können wir die Energie des neutralen Atoms noch senken, wenn wir die Orbitale der Slater-Determinante selbst variieren und dabei ihre Orthonormalität erhalten? Das ist das Variationsproblem der <strong>Hartree-Fock-Methode</strong>.</p>
-<p>Im <a class="reference internal" href="spin.html"><span class="std std-doc">nächsten Kapitel</span></a> gehen wir zunächst der Frage nach, was sich hinter den beiden Zuständen <span class="math notranslate nohighlight">\(\alpha\)</span> und <span class="math notranslate nohighlight">\(\beta\)</span> verbirgt. Wie lässt sich der Spin eines Elektrons messen?</p>
+<p>Beim Heliumatom haben wir gesehen, wie die Symmetrie der Ortswellenfunktion die Energie beeinflusst. Im <a class="reference internal" href="quantenstatistik_harmonische_falle.html"><span class="std std-doc">nächsten Kapitel</span></a> untersuchen wir, wie sich diese Symmetrie in der räumlichen Verteilung zweier Teilchen bemerkbar macht, selbst wenn die Teilchen gar nicht miteinander wechselwirken.</p>
 </section>
 </section>
 </section>
@@ -1400,11 +1402,11 @@ I_1^{\mathrm{SD}}(\mathrm{Li})
       </div>
     </a>
     <a class="right-next"
-       href="spin.html"
+       href="quantenstatistik_harmonische_falle.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Spin: Einführung</p>
+        <p class="prev-next-title">Das Pauli-Prinzip und die Quantenstatistik: Bosonen vs. Fermionen</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

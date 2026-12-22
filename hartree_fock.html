@@ -68,7 +68,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="prev" title="Das Pauli-Prinzip" href="pauli_principle.html" />
+    <link rel="next" title="Spin: Einführung" href="spin.html" />
+    <link rel="prev" title="Die Slater-Determinante als Vielteilchenwellenfunktion" href="slater_determinanten.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -240,6 +241,9 @@
 <li class="toctree-l1"><a class="reference internal" href="first_qc_code.html">Erstes Quantenchemieprogramm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hartree_minimization.html">Direkte Minimierung der Hartree-Energie und Konvergenz</a></li>
 <li class="toctree-l1"><a class="reference internal" href="failure_hartree.html">Das Pauli-Prinzip – von Helium zu Lithium</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quantenstatistik_harmonische_falle.html">Das Pauli-Prinzip und die Quantenstatistik: Bosonen vs. Fermionen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="slater_determinanten.html">Die Slater-Determinante als Vielteilchenwellenfunktion</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Die Hartree-Fock-Methode</a></li>
 <li class="toctree-l1"><a class="reference internal" href="spin.html">Spin: Einführung</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bras_kets_etc.html">Spin: Formalismus</a></li>
 <li class="toctree-l1"><a class="reference internal" href="spin_and_rotations.html">Spin &amp; Rotationen</a></li>
@@ -248,7 +252,6 @@
 <li class="toctree-l1"><a class="reference internal" href="tensor_product.html">Zusammengesetzte Quantensysteme: Tensorprodukt</a></li>
 <li class="toctree-l1"><a class="reference internal" href="spin_two_electrons.html">Spinzustände eines 2-Elektronensystems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pauli_principle.html">Das Pauli-Prinzip</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Die Hartree-Fock-Methode</a></li>
 </ul>
 
     </div>
@@ -507,8 +510,29 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slater-determinante-fur-ein-n-elektronensystem">Slater-Determinante für ein <span class="math notranslate nohighlight">\(N\)</span>-Elektronensystem</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-ci-wellenfunktion-eines-n-elektronensystems">Full-CI-Wellenfunktion eines <span class="math notranslate nohighlight">\(N\)</span>-Elektronensystems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#das-variationsproblem-fur-n-elektronen">1. Das Variationsproblem für <span class="math notranslate nohighlight">\(N\)</span> Elektronen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#die-erste-variation-der-energie">2. Die erste Variation der Energie</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#coulomb-und-austauschoperator">Coulomb- und Austauschoperator</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variation-eines-spinorbitals">Variation eines Spinorbitals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#der-fock-operator">Der Fock-Operator</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#orthonormalitat-der-spinorbitale">3. Orthonormalität der Spinorbitale</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kanonische-orbitale">4. Kanonische Orbitale</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diagonalisierung-im-besetzten-raum">Diagonalisierung im besetzten Raum</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zusammenhang-mit-der-brillouin-bedingung">Zusammenhang mit der Brillouin-Bedingung</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#orbitalenergien-und-gesamtenergie">Orbitalenergien und Gesamtenergie</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hartree-fock-gleichungen-fur-geschlossene-schalen">5. Hartree-Fock-Gleichungen für geschlossene Schalen</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#energie-der-geschlossenen-schale">Energie der geschlossenen Schale</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#darstellung-in-einer-endlichen-basis">6. Darstellung in einer endlichen Basis</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dichtematrix-und-fock-matrix">Dichtematrix und Fock-Matrix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#das-selbstkonsistente-feld">Das selbstkonsistente Feld</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -522,493 +546,329 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="die-hartree-fock-methode">
 <h1>Die Hartree-Fock-Methode<a class="headerlink" href="#die-hartree-fock-methode" title="Permalink to this heading">#</a></h1>
-<p>Wir haben gesehen, dass der Grundzustand eines Systems aus zwei nichtwechselwirkenden Elektronen unter Berücksichtung des Pauli-Prinzips <u> exakt </u> in Form einer <span class="math notranslate nohighlight">\(2 \times 2\)</span>-Determinante ausgedrückt werden kann</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-|\psi(1,2)\rangle=\frac{1}{\sqrt{2}}\left|\begin{array}{ll}
-\chi_i(1) &amp; \chi_j(1) \\
-\chi_i(2) &amp; \chi_j(2)
-\end{array}\right|=\frac{1}{\sqrt{2}}\left(\chi_i(1) \chi_j(2)-\chi_j(1) \chi_i(2)\right)
-\end{split}\]</div>
-<p><span class="math notranslate nohighlight">\(\chi_i\)</span>, und <span class="math notranslate nohighlight">\(\chi_j\)</span> sind dabei zwei 1-Elektron-Spinorbitale, die man im Allgemeinen als Produkt einer Raum- und einer Spin-Wellenfunktion schreiben kann:</p>
+<p>Bei der Herleitung der <a class="reference internal" href="hartree_equation.html"><span class="std std-doc">Hartree-Gleichung für Helium</span></a> haben wir ein einziges räumliches Orbital variiert. Als Nebenbedingung genügte seine Normierung. Für ein System aus <span class="math notranslate nohighlight">\(N\)</span> Elektronen wählen wir jetzt eine <a class="reference internal" href="slater_determinanten.html"><span class="std std-doc">Slater-Determinante</span></a> aus <span class="math notranslate nohighlight">\(N\)</span> Spinorbitalen. Variieren wir eines davon, so müssen wir auch die Orthogonalität zu den übrigen <span class="math notranslate nohighlight">\(N-1\)</span> Spinorbitalen erhalten.</p>
+<p>Das Ziel der <strong>Hartree-Fock-Methode</strong> ist es, durch Variation der besetzten Spinorbitale die einzelne Slater-Determinante mit der niedrigsten Energie zu finden. Wir leiten zunächst die Gleichungen für ein beliebiges <span class="math notranslate nohighlight">\(N\)</span> her. Für die numerische Lösung betrachten wir anschließend Systeme mit geschlossenen Schalen.</p>
+<section id="das-variationsproblem-fur-n-elektronen">
+<h2>1. Das Variationsproblem für <span class="math notranslate nohighlight">\(N\)</span> Elektronen<a class="headerlink" href="#das-variationsproblem-fur-n-elektronen" title="Permalink to this heading">#</a></h2>
+<p>Wir betrachten ein Atom oder Molekül mit festgehaltenen Kernen. In atomaren Einheiten lautet der elektronische Hamiltonoperator</p>
 <div class="math notranslate nohighlight">
 \[
-\chi_i(1)=\varphi_i(1) \sigma(1)
+\hat H_{\mathrm{el}}=\sum_{k=1}^N\hat h(k)+\sum_{k&lt;l}\frac{1}{r_{kl}},
+\qquad
+\hat h(k)=-\frac12\nabla_k^2-\sum_A\frac{Z_A}{|\mathbf r_k-\mathbf R_A|}.
 \]</div>
-<p>Alle solchen Determinanten, die man durch Besetzung von Paaren von Spinorbitalen konstruieren kann, bilden eine Basis des Vektorraums eines Zweielektronensystems, so dass man den <u> exakten Energieeigenzustand </u> eines Zweielektronensystems in die Basis aller möglichen Determinanten entwickeln kann:</p>
+<p>Der Index <span class="math notranslate nohighlight">\(A\)</span> läuft über die Kerne mit den Ladungszahlen <span class="math notranslate nohighlight">\(Z_A\)</span> an den Orten <span class="math notranslate nohighlight">\(\mathbf R_A\)</span>. Ihre gegenseitige Abstoßung bleibt bei der Variation der Orbitale konstant. Wir addieren sie bei Molekülen erst am Ende zur elektronischen Energie.</p>
+<p>Wie im vorangegangenen Kapitel ordnet jedes Spinorbital <span class="math notranslate nohighlight">\(\chi_i\)</span> jedem Ort <span class="math notranslate nohighlight">\(\mathbf r\)</span> einen Vektor im zweidimensionalen Spinraum zu. Das Skalarprodukt zweier Spinorbitale ist also</p>
 <div class="math notranslate nohighlight">
 \[
-\psi_{FCI}(1,2)=\sum_i \sum_{j&gt;i} c_{i j}\left|\chi_i(1) \chi_j(2)\right\rangle
+\langle\chi_i|\chi_j\rangle=\int\chi_i^\dagger(\mathbf r)\chi_j(\mathbf r)\,d^3r.
 \]</div>
-<p>Eine solche Wellenfunktion bezeichnet man als Konfigurationswechselwirkungs-Wellenfunktion (engl. “Configuration Interaction”). Wenn man alle möglichen Konfigurationen betrachtet, spricht man von der sogenannten “Full-CI”-Entwicklung, die für eine gegebene Wahl der Einelektron-Basis das exakte Ergebnis liefert.</p>
-<p>Diese Beobachtungen werden im Folgenden auf <span class="math notranslate nohighlight">\(N\)</span>-Elektronensysteme verallgemeinert.</p>
-<p>Die obere Zweielektronen-Determinante können wir formal auch so ausdrücken:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
-|\psi(1,2)\rangle &amp; =\frac{1}{\sqrt{2}}\left(\chi_1(1) \chi_2(2)-\chi_2(1) \chi_1(2)\right) \\
-&amp; =\frac{1}{\sqrt{2}}\left(\chi_1(1) \chi_2(2)+(-1) P_{12} \chi_1(1) \chi_2(2)\right) \\
-&amp; =\frac{1}{\sqrt{2}} \sum_{p \in S_{12}}(-1)^{\sigma(p)} \chi_{p(1)}(1) \chi_{p(2)}(2)
-\end{aligned}
-\end{split}\]</div>
-<p>Dabei haben wir den zweiten Term durch die Einführung des Permutationsoperators <span class="math notranslate nohighlight">\(P_{12}\)</span> umgeformt. Die Summe kann nun formal als Summe über alle Permutationen der Menge <span class="math notranslate nohighlight">\(\{1,2\}\)</span> ausgedrückt werden.
-Jeder Term wird dabei mit dem Faktor <span class="math notranslate nohighlight">\((-1)^{\sigma(P)}\)</span> multipliziert. Diesen Faktor bezeichnet man als die Parität der Permutation, wobei <span class="math notranslate nohighlight">\({\sigma(P)}\)</span> die Anzahl der Vertauschungen von Paaren darstellt, die man vornehmen muss, um eine bestimmte Permutation zu generieren.</p>
-<p>Da es für zwei lndizes aus der Menge <span class="math notranslate nohighlight">\(\{1,2\}\)</span> nur zwei mögliche Permutationen gibt, gilt:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
-&amp; I=\left(\begin{array}{ll}
-1 &amp; 2 \\
-1 &amp; 2
-\end{array}\right) \Rightarrow \sigma(I)=0 \\
-&amp; P_{12}=\left(\begin{array}{ll}
-1 &amp; 2 \\
-2 &amp; 1
-\end{array}\right) \Rightarrow \sigma\left(P_{12}\right)=1
-\end{aligned}
-\end{split}\]</div>
-<section id="slater-determinante-fur-ein-n-elektronensystem">
-<h2>Slater-Determinante für ein <span class="math notranslate nohighlight">\(N\)</span>-Elektronensystem<a class="headerlink" href="#slater-determinante-fur-ein-n-elektronensystem" title="Permalink to this heading">#</a></h2>
-<p>Die obigen Betrachtungen kann man nun direkt auf <span class="math notranslate nohighlight">\(N\)</span> Elektronen verallgemainern. Damit bekommen wir die Definition einer N-Elektron-Determinante, die man als Slater-Determinante bezeichnet:</p>
+<p>Für die normierte Determinante <span class="math notranslate nohighlight">\(\Psi[\chi_1,\ldots,\chi_N]\)</span> aus orthonormalen Spinorbitalen gilt</p>
 <div class="math notranslate nohighlight">
 \[
-\left|\psi_{S D}(1,2, \ldots N)\right\rangle=\frac{1}{\sqrt{N !}} \cdot \sum_{P \in S_n}(-1)^{\sigma(P)} \chi_{P(1)}(1) \chi_{P(2)}(2) \cdots \chi_{P(N)}(N)
+E[\chi_1,\ldots,\chi_N]
+=\sum_{i=1}^{N}h_{ii}+\sum_{i&lt;j}(J_{ij}-K_{ij}),
+\qquad
+h_{ii}=\langle\chi_i|\hat h|\chi_i\rangle.
 \]</div>
-<p>Die Summe erstreckt sich dabei über alle Permutationen der Indizes aus der Menge <span class="math notranslate nohighlight">\(\{1,2, \ldots, N\}\)</span>. Da es insgesamt <span class="math notranslate nohighlight">\(N!\)</span> solche Permutationen gibt, enthält die Summe <span class="math notranslate nohighlight">\(N!\)</span> Terme. Unter der Annahme, dass die Einelektron-Basiszustände normiert sind, bekommen wir <span class="math notranslate nohighlight">\(\left(1 / \sqrt{N!}\right)\)</span> als Normierungsfaktor.</p>
+<p>Hier zählen <span class="math notranslate nohighlight">\(i,j\)</span> die besetzten Spinorbitale. Für jedes Paar tritt ein Coulomb-Integral <span class="math notranslate nohighlight">\(J_{ij}\)</span> und ein Austauschintegral <span class="math notranslate nohighlight">\(K_{ij}\)</span> auf. Gesucht ist</p>
+<div class="math notranslate nohighlight">
+\[
+\boxed{E_{\mathrm{HF}}=\min_{\langle\chi_i|\chi_j\rangle=\delta_{ij}}E[\chi_1,\ldots,\chi_N].}
+\]</div>
+<p>Nach dem Variationsprinzip ist das Minimum eine obere Schranke für die elektronische Grundzustandsenergie. Auch wenn wir die Spinorbitale im gesamten Einteilchenraum variieren, bleibt die Vielteilchenwellenfunktion auf eine einzige Determinante beschränkt.</p>
 </section>
-<section id="full-ci-wellenfunktion-eines-n-elektronensystems">
-<h2>Full-CI-Wellenfunktion eines <span class="math notranslate nohighlight">\(N\)</span>-Elektronensystems<a class="headerlink" href="#full-ci-wellenfunktion-eines-n-elektronensystems" title="Permalink to this heading">#</a></h2>
-<p>Analog zum Fall von zwei Elektronen lässt sich die <u> exakte </u> Wellenfunktion eines N-Elektronensystems als Linearkombination aller möglichen Slater-Determinanten entwickeln, die man ausgehend von einer Einelektronbasis konstruieren kann:</p>
+<section id="die-erste-variation-der-energie">
+<h2>2. Die erste Variation der Energie<a class="headerlink" href="#die-erste-variation-der-energie" title="Permalink to this heading">#</a></h2>
+<p>Wir halten für einen Augenblick alle Spinorbitale bis auf <span class="math notranslate nohighlight">\(\chi_i\)</span> fest. Von den <span class="math notranslate nohighlight">\(N(N-1)/2\)</span> Paaren in der Energie enthalten genau <span class="math notranslate nohighlight">\(N-1\)</span> dieses Spinorbital. Wir ersetzen <span class="math notranslate nohighlight">\(\chi_i\)</span> durch eine Funktion <span class="math notranslate nohighlight">\(u\)</span> und fassen alle von <span class="math notranslate nohighlight">\(u\)</span> unabhängigen Beiträge in <span class="math notranslate nohighlight">\(E_{\mathrm{Rest}}\)</span> zusammen. Für den veränderlichen Teil ergibt sich</p>
 <div class="math notranslate nohighlight">
 \[
-\left|\psi_{F C I}(1,2, \ldots N)\right\rangle=\sum_i \sum_{j&gt;i} \ldots C_{i j k \ldots \ldots}\left|\chi_i(1) \chi_j(2) \chi_k(3) \cdots \chi_n(N)\right\rangle
+E(u)=E_{\mathrm{Rest}}+\langle u|\hat h|u\rangle
++\sum_{j\ne i}\big[J(u,\chi_j)-K(u,\chi_j)\big].
 \]</div>
-<p>Die Anzahl der Konfigurationen ist dabei <span class="math notranslate nohighlight">\(\left(\begin{array}{c}N_{\text {Basis }} \\ N\end{array}\right)\)</span>. Dies wächst sehr schnell mit der Anzahl der Basisfunktionen und der Elektronen, so dass man exakte Full-CI-Rechnungen praktisch nur für sehr kleine Systeme praktisch durchführen kann <span class="math notranslate nohighlight">\((N \sim 10)\)</span>.
-Wir sind also gezwungen, auf Näherungen zurückzugreifen!
-Was ist der einfachste mögliche Ansatz für die Beschreibung eines wechselwirkenden N-Elektronensystems?</p>
-<p>Den einfachsten möglichen Ansatz für die Wellenfunktion eines <span class="math notranslate nohighlight">\(N\)</span>-Elektronensystems erhalten wir, indem wir die exakte Full-CI-Wellenfunktion auf eine einzige Determinante reduzieren:</p>
+<p>Wir schreiben die beiden Integrale so um, dass die Abhängigkeit von <span class="math notranslate nohighlight">\(u\)</span> unmittelbar sichtbar wird. Dazu führen wir zunächst die Integration über den Ort des zweiten Elektrons aus.</p>
+<section id="coulomb-und-austauschoperator">
+<h3>Coulomb- und Austauschoperator<a class="headerlink" href="#coulomb-und-austauschoperator" title="Permalink to this heading">#</a></h3>
+<p>Die räumliche Dichte des Spinorbitals <span class="math notranslate nohighlight">\(\chi_j\)</span> ist <span class="math notranslate nohighlight">\(\rho_j(\mathbf r)=\chi_j^\dagger(\mathbf r)\chi_j(\mathbf r)\)</span>. Im Coulomb-Integral können wir die beiden Faktoren, die von <span class="math notranslate nohighlight">\(u\)</span> abhängen, vor die Integration über <span class="math notranslate nohighlight">\(\mathbf r_2\)</span> ziehen. Wir erhalten</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \begin{aligned}
-&amp; \left|\psi_{F C I}(1,2, \cdots N)\right\rangle=\sum_{i, j, k \ldots} C_{i j k \cdots \cdots}\left|\chi_i(1) \chi_j(2) \cdots \chi_n(N)\right\rangle \\
-&amp; \left|\psi_{H F}(1,2, \cdots, N)\right\rangle=\left|\chi_1(1) \chi_2(2) \ldots \chi_n(N)\right\rangle=\frac{1}{\sqrt{N !}}\left|\begin{array}{cccc}
-\chi_1(1) &amp; \chi_2(1) &amp; \cdots &amp; \chi_n(1) \\
-\chi_1(2) &amp; \chi_2(2) &amp; \cdots &amp; \chi_n(2) \\
-\vdots &amp; \vdots &amp; &amp; \vdots \\
-\chi_1(N) &amp; \chi_2(N) &amp; \cdots &amp; \chi_n(N)
-\end{array}\right|
+J(u,\chi_j)
+&amp;=\int u^\dagger(\mathbf r_1)
+\left[\int\frac{\rho_j(\mathbf r_2)}{r_{12}}\,d^3r_2\right]u(\mathbf r_1)\,d^3r_1\\
+&amp;=\langle u|\hat J_j|u\rangle.
 \end{aligned}
 \end{split}\]</div>
-<p>Während die Ergebnisse einer Full-Cl-Rechnung exakt und damit auch unabhängig von der Wahl der Einelektronbasis sind, hängt das Ergebnis bei Verwendung nur einer Determinante von der Basis ab. Das Ziel ist also die ‘’beste’’ Einelektronbasis zu konstruieren! Dies kann man mit Hilfe des Variationsprinzips erreichen.
-Die optimalen Basisfunktionen bestimmen wir, indem wir die Energie der Slaterdeterminante minimieren. Dabei müssen wir die Orthogonalität der Orbitale als Nebenbedingung berücksichtigen.</p>
-<p>Die so definierte Näherung wird als Hartree-Fock-Verfahren bezeichnet.</p>
-<h1> Berechnung der Energie einer Slater-Determinante </h1>
-<p>Damit wir die Hartree-Fock-Energie in Bezug auf die Variation der Einelektron-Spinorbitale variieren können, müssen wir zunächst in der Lage sein, die Energie einer beliebig besetzten Slater-Determinante allgemein zu berechnen. Die Hartree-Fock-Energie ergibt sich als der Erwartungswert des exakten Hamilton-Operators mit dem Hartree-Fock-Ansatz für die Wellenfunktion.</p>
-<div class="math notranslate nohighlight">
-\[
-E_{H F}=\left\langle\psi_{H F}(1,2, \ldots N)|\hat{H}| \psi_{H F}(1,2, \ldots N)\right\rangle
-\]</div>
-<p>Der Hamilton-Operator <span class="math notranslate nohighlight">\(\hat{H}\)</span> eines N-Elektronensystems hat die folgende allgemeine Form:</p>
-<div class="math notranslate nohighlight">
-\[
-\hat{H}=\sum_{i=1}^N \hat{h}(i)+\sum_{i=1}^N \sum_{j&gt;i} \frac{1}{r_{i j}}
-\]</div>
-<p><span class="math notranslate nohighlight">\(\hat{h}(i)\)</span> ist dabei die Abkürzung für den 1-Elektron Operator, der die kinetische Energie eines Elektrons und das externe Einelektron-Potenzial (z. B. Kern-Elektron-Wechselwirkung) enthält:</p>
-<div class="math notranslate nohighlight">
-\[
- \hat{h}(i)=-\frac{1}{2} \nabla_i^2+V_{n e}(i)
-\]</div>
-<p>Die HF - Energie kann man also wie folgt ausdrücken:</p>
+<p>Der <strong>Coulomb-Operator</strong> <span class="math notranslate nohighlight">\(\hat J_j\)</span> multipliziert <span class="math notranslate nohighlight">\(u(\mathbf r_1)\)</span> mit dem elektrostatischen Potential der Dichte <span class="math notranslate nohighlight">\(\rho_j\)</span>.</p>
+<p>Im Austauschintegral bilden wir an jedem Ort <span class="math notranslate nohighlight">\(\mathbf r_2\)</span> das Skalarprodukt der beiden Spinvektoren <span class="math notranslate nohighlight">\(\chi_j(\mathbf r_2)\)</span> und <span class="math notranslate nohighlight">\(u(\mathbf r_2)\)</span>. Damit ergibt sich</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \begin{aligned}
-E_{H F} &amp; =\left\langle\psi_{H F}(1,2, \ldots N)\left|\sum_i \hat{h}(i)+\sum_i \sum_{j&gt;i} \frac{1}{r_{i j}}\right| \psi_{H F}(1,2, \ldots N)\right\rangle \\
-&amp; =\underbrace{\sum_{i=1}^N\left\langle\psi_{H F}(1,2, \ldots, N)|h(i)| \psi_{H F}(1,2, \ldots N)\right\rangle}_{\text {1el. Terme }}+\underbrace{\sum_i\sum_{j&gt;i} \left\langle\psi_{H F}(1,2, \ldots, N)\left|\frac{1}{r_{i j}}\right| \psi_{HF}(1,2, \ldots N)\right\rangle}_{\text {2el. Terme}}
+K(u,\chi_j)
+&amp;=\int u^\dagger(\mathbf r_1)\chi_j(\mathbf r_1)
+\left[\int\frac{\chi_j^\dagger(\mathbf r_2)u(\mathbf r_2)}{r_{12}}\,d^3r_2\right]d^3r_1\\
+&amp;=\langle u|\hat K_j|u\rangle.
 \end{aligned}
 \end{split}\]</div>
-<p>Die Einelektron- und Zweielektron-Terme berechnen wir im folgenden einzeln:</p>
+<p>Wir können jetzt ablesen, wie die beiden Operatoren auf ein beliebiges Spinorbital <span class="math notranslate nohighlight">\(u\)</span> wirken,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\boxed{\begin{aligned}
+(\hat J_j u)(\mathbf r_1)&amp;=u(\mathbf r_1)\int\frac{\rho_j(\mathbf r_2)}{r_{12}}\,d^3r_2,\\
+(\hat K_j u)(\mathbf r_1)&amp;=\chi_j(\mathbf r_1)\int\frac{\chi_j^\dagger(\mathbf r_2)u(\mathbf r_2)}{r_{12}}\,d^3r_2.
+\end{aligned}}
+\end{split}\]</div>
+<p>An einer Nullstelle von <span class="math notranslate nohighlight">\(u\)</span> verschwindet auch <span class="math notranslate nohighlight">\(\hat J_j u\)</span>. Für <span class="math notranslate nohighlight">\(\hat K_j u\)</span> gilt das im Allgemeinen nicht. Sein Wert bei <span class="math notranslate nohighlight">\(\mathbf r_1\)</span> hängt von den Werten der Funktion <span class="math notranslate nohighlight">\(u\)</span> im gesamten Raum ab. Der <strong>Austauschoperator</strong> ist nichtlokal.</p>
+</section>
+<section id="variation-eines-spinorbitals">
+<h3>Variation eines Spinorbitals<a class="headerlink" href="#variation-eines-spinorbitals" title="Permalink to this heading">#</a></h3>
+<p>Bei festgehaltenen <span class="math notranslate nohighlight">\(\chi_j\)</span> mit <span class="math notranslate nohighlight">\(j\ne i\)</span> ist</p>
+<div class="math notranslate nohighlight">
+\[
+\hat W_i=\hat h+\sum_{j\ne i}(\hat J_j-\hat K_j)
+\]</div>
+<p>ein fester hermitescher Operator. Die Hermitizität von <span class="math notranslate nohighlight">\(\hat K_j\)</span> folgt durch Vertauschen der Integrationsvariablen <span class="math notranslate nohighlight">\(\mathbf r_1\)</span> und <span class="math notranslate nohighlight">\(\mathbf r_2\)</span> im Matrixelement. Wir können die Energie nun in der einfachen Form <span class="math notranslate nohighlight">\(E(u)=E_{\mathrm{Rest}}+\langle u|\hat W_i|u\rangle\)</span> schreiben.</p>
+<p>Wie bei der Herleitung der Hartree-Gleichung setzen wir <span class="math notranslate nohighlight">\(u=\chi_i+t\eta_i\)</span> mit einem reellen Parameter <span class="math notranslate nohighlight">\(t\)</span> ein. Die Nebenbedingungen berücksichtigen wir im nächsten Schritt. Wir variieren daher zunächst den algebraischen Ausdruck für die Energie frei. Die beiden in <span class="math notranslate nohighlight">\(t\)</span> linearen Terme liefern</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \begin{aligned}
-\sum_{i=1}^N\left\langle\psi_{H F}(1,2, \ldots N)|h(i)| \psi_{H F}(1,2, \ldots N)\right\rangle= &amp; \left\langle\psi_{H F}(1,2, \ldots N)|h(1)| \psi_{H F}(1,2, \ldots N)\right\rangle \\
-&amp; +\left\langle\psi_{H F}(1,2, \ldots N)|h(2)| \psi_{H F}(1,2, \ldots N)\right\rangle \\
-&amp; +\cdots \\
-&amp; +\left\langle\psi_{H F}(1,2, \ldots N)|h(N)| \psi_{H F}(1,2, \ldots N)\right\rangle
+\delta_i E
+&amp;=\left.\frac{dE(\chi_i+t\eta_i)}{dt}\right|_{t=0}\\
+&amp;=\langle\eta_i|\hat W_i|\chi_i\rangle
++\langle\chi_i|\hat W_i|\eta_i\rangle\\
+&amp;=2\,\mathrm{Re}\,\langle\eta_i|\hat W_i|\chi_i\rangle.
 \end{aligned}
 \end{split}\]</div>
-<p>Wir können nun in allen Termen mit <span class="math notranslate nohighlight">\(i&gt;1\)</span> die jeweiligen Indizes so umbenennen, dass:</p>
+<p>Für reelle Funktionen sind beide Terme gleich. Im allgemeinen Fall sind sie zueinander komplex konjugiert.</p>
+</section>
+<section id="der-fock-operator">
+<h3>Der Fock-Operator<a class="headerlink" href="#der-fock-operator" title="Permalink to this heading">#</a></h3>
+<p>In <span class="math notranslate nohighlight">\(\hat W_i\)</span> ist gerade der Summand mit <span class="math notranslate nohighlight">\(j=i\)</span> ausgelassen. Wenden wir diesen Summanden auf <span class="math notranslate nohighlight">\(\chi_i\)</span> an, erhalten wir</p>
+<div class="math notranslate nohighlight">
+\[
+(\hat J_i\chi_i)(\mathbf r_1)
+=\chi_i(\mathbf r_1)\int\frac{\chi_i^\dagger(\mathbf r_2)\chi_i(\mathbf r_2)}{r_{12}}\,d^3r_2
+=(\hat K_i\chi_i)(\mathbf r_1).
+\]</div>
+<p>Die Coulomb-Wechselwirkung eines Spinorbitals mit sich selbst wird durch den Austausch exakt aufgehoben. Wir können daher in der ersten Variation die Summe auf <strong>alle</strong> besetzten Spinorbitale ausdehnen. Damit erhalten wir für jedes <span class="math notranslate nohighlight">\(i\)</span> denselben <strong>Fock-Operator</strong></p>
+<div class="math notranslate nohighlight">
+\[
+\boxed{\hat F=\hat h+\sum_{j=1}^N(\hat J_j-\hat K_j).}
+\]</div>
+<p>Entscheidend ist die Gleichheit <span class="math notranslate nohighlight">\(\hat W_i\chi_i=\hat F\chi_i\)</span>. Auf andere Funktionen können die beiden Operatoren verschieden wirken.</p>
+<p>Variieren wir jetzt alle Spinorbitale gleichzeitig, addieren sich die linearen Terme. Produkte zweier Änderungen treten erst in zweiter Ordnung auf. Die erste Variation der gesamten Energie lautet also</p>
+<div class="math notranslate nohighlight">
+\[
+\delta E=2\,\mathrm{Re}\sum_{i=1}^N\langle\eta_i|\hat F|\chi_i\rangle.
+\]</div>
+</section>
+</section>
+<section id="orthonormalitat-der-spinorbitale">
+<h2>3. Orthonormalität der Spinorbitale<a class="headerlink" href="#orthonormalitat-der-spinorbitale" title="Permalink to this heading">#</a></h2>
+<p>Zur Normierung von <span class="math notranslate nohighlight">\(\chi_i\)</span> gehört die Bedingung <span class="math notranslate nohighlight">\(\langle\chi_i|\chi_i\rangle=1\)</span>. Für je zwei verschiedene Orbitale fordern wir zusätzlich <span class="math notranslate nohighlight">\(\langle\chi_i|\chi_j\rangle=0\)</span>. Schon bei zwei Spinorbitalen stehen damit neben den beiden Normen auch die Überlappung und ihr komplex konjugierter Wert in der Matrix der Nebenbedingungen.</p>
+<p>Wir fassen die <a class="reference internal" href="lagrange_multipliers.html"><span class="std std-doc">Lagrange-Multiplikatoren</span></a> in einer hermiteschen Matrix <span class="math notranslate nohighlight">\(\boldsymbol\lambda\)</span> zusammen. Wegen <span class="math notranslate nohighlight">\(\lambda_{ji}=\lambda_{ij}^*\)</span> ist das Lagrange-Funktional reell,</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal L=E-\sum_{i,j=1}^N\lambda_{ji}
+\big(\langle\chi_i|\chi_j\rangle-\delta_{ij}\big).
+\]</div>
+<p>Die Änderung einer Überlappung enthält zwei Beiträge,</p>
+<div class="math notranslate nohighlight">
+\[
+\delta\langle\chi_i|\chi_j\rangle
+=\langle\eta_i|\chi_j\rangle+\langle\chi_i|\eta_j\rangle.
+\]</div>
+<p>Im zweiten Term vertauschen wir beim Summieren <span class="math notranslate nohighlight">\(i\)</span> und <span class="math notranslate nohighlight">\(j\)</span>. Genau wie bei der Energie ergeben die beiden Terme zusammen das Doppelte des Realteils. Damit folgt</p>
+<div class="math notranslate nohighlight">
+\[
+\delta\mathcal L=
+2\,\mathrm{Re}\sum_i
+\left\langle\eta_i\,\middle|\,
+\hat F\chi_i-\sum_j\chi_j\lambda_{ji}\right\rangle=0.
+\]</div>
+<p>Wir können Real- und Imaginärteil jeder Funktion <span class="math notranslate nohighlight">\(\eta_i\)</span> unabhängig wählen. Der Ausdruck rechts vom senkrechten Strich muss deshalb für jedes <span class="math notranslate nohighlight">\(i\)</span> verschwinden. Wir erhalten die <strong>Hartree-Fock-Gleichungen</strong> in der Form</p>
+<div class="math notranslate nohighlight">
+\[
+\boxed{\hat F\chi_i=\sum_{j=1}^N\chi_j\lambda_{ji},\qquad i=1,\ldots,N.}
+\]</div>
+</section>
+<section id="kanonische-orbitale">
+<h2>4. Kanonische Orbitale<a class="headerlink" href="#kanonische-orbitale" title="Permalink to this heading">#</a></h2>
+<p>Bilden wir auf beiden Seiten der Gleichung für <span class="math notranslate nohighlight">\(\chi_i\)</span> das Skalarprodukt mit <span class="math notranslate nohighlight">\(\chi_k\)</span>, so bleibt auf der rechten Seite wegen der Orthonormalität nur ein Summand übrig,</p>
+<div class="math notranslate nohighlight">
+\[
+\lambda_{ki}=\langle\chi_k|\hat F|\chi_i\rangle.
+\]</div>
+<p>Die Matrix der Lagrange-Multiplikatoren ist also gerade die Matrix des Fock-Operators im Raum der besetzten Spinorbitale. An einem stationären Punkt liegt <span class="math notranslate nohighlight">\(\hat F\chi_i\)</span> vollständig in diesem Raum. Für jedes dazu orthogonale, unbesetzte Spinorbital <span class="math notranslate nohighlight">\(\chi_a\)</span> gilt daher</p>
+<div class="math notranslate nohighlight">
+\[
+\langle\chi_a|\hat F|\chi_i\rangle=0.
+\]</div>
+<p>Innerhalb des besetzten Raumes dürfen die Elemente außerhalb der Diagonalen dagegen von null verschieden sein.</p>
+<section id="diagonalisierung-im-besetzten-raum">
+<h3>Diagonalisierung im besetzten Raum<a class="headerlink" href="#diagonalisierung-im-besetzten-raum" title="Permalink to this heading">#</a></h3>
+<p>Aus den Eigenschaften der Slater-Determinante wissen wir, dass wir die besetzten Spinorbitale durch eine beliebige unitäre Linearkombination ersetzen dürfen. Die Determinante erhält dabei höchstens einen gemeinsamen Phasenfaktor. Auch der Fock-Operator bleibt unverändert. Um das zu sehen, setzen wir <span class="math notranslate nohighlight">\(\widetilde\chi_i=\sum_j\chi_j U_{ji}\)</span> ein,</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \begin{aligned}
-&amp; 1 \rightarrow i \\
-&amp; i \rightarrow 1
+\sum_i\widetilde\chi_i(\mathbf r_1)\widetilde\chi_i^\dagger(\mathbf r_2)
+&amp;=\sum_{jk}\chi_j(\mathbf r_1)\chi_k^\dagger(\mathbf r_2)
+\underbrace{\sum_i U_{ji}U_{ki}^*}_{\delta_{jk}}\\
+&amp;=\sum_j\chi_j(\mathbf r_1)\chi_j^\dagger(\mathbf r_2).
 \end{aligned}
 \end{split}\]</div>
-<p>Damit kann man zeigen, dass die einzelnen Terme alle untereinander gleich sind. Speziell sind alle Terme in der Summe mit <span class="math notranslate nohighlight">\(i&gt;1\)</span> exakt gleich wie der erste Term mit <span class="math notranslate nohighlight">\(i=1\)</span>.</p>
-<p>Der Einelektron-Beitrag zur Energie sieht also wie folgt aus:</p>
+<p>Diese Summe ist eine <span class="math notranslate nohighlight">\(2\times2\)</span>-Matrix, die im Austauschoperator auf den Spinvektor <span class="math notranslate nohighlight">\(u(\mathbf r_2)\)</span> wirkt. Setzen wir <span class="math notranslate nohighlight">\(\mathbf r_1=\mathbf r_2=\mathbf r\)</span> und bilden die Spur der Matrix, so erhalten wir die Dichte <span class="math notranslate nohighlight">\(\sum_j\chi_j^\dagger(\mathbf r)\chi_j(\mathbf r)\)</span> für den Coulomb-Operator. Beide Beiträge bleiben bei der Transformation unverändert.</p>
+<p>Wir wählen nun <span class="math notranslate nohighlight">\(\mathbf U\)</span> so, dass <span class="math notranslate nohighlight">\(\mathbf U^\dagger\boldsymbol\lambda\mathbf U=\boldsymbol\varepsilon\)</span> diagonal ist. Damit steht auf der rechten Seite jeder Gleichung nur noch ein einziges Orbital. Wir lassen die Tilde wieder weg und erhalten die <strong>kanonischen Hartree-Fock-Gleichungen</strong></p>
 <div class="math notranslate nohighlight">
-\[\sum_{i=1}^N\left\langle\psi_{H F}(1,2, \ldots N)|h(i)| \psi_{H F}(1,2, \ldots N)\right\rangle =  N\left\langle\psi_{H F}(1,2, \cdots N)|h(1)| \psi_{HF}(1,2, \cdots N)\right\rangle\]</div>
-<p>Wie sieht der Zweielektronen-Beitrag aus?</p>
+\[
+\boxed{\hat F\chi_i=\varepsilon_i\chi_i.}
+\]</div>
+<p>Die Eigenwerte <span class="math notranslate nohighlight">\(\varepsilon_i\)</span> heißen Orbitalenergien. Alle Orbitale sind über den Fock-Operator miteinander gekoppelt, denn zu seiner Bildung brauchen wir gerade die besetzten Orbitale, die wir erst bestimmen wollen.</p>
+</section>
+<section id="zusammenhang-mit-der-brillouin-bedingung">
+<h3>Zusammenhang mit der Brillouin-Bedingung<a class="headerlink" href="#zusammenhang-mit-der-brillouin-bedingung" title="Permalink to this heading">#</a></h3>
+<p>Wir drehen ein besetztes Spinorbital <span class="math notranslate nohighlight">\(\chi_i\)</span> in Richtung eines virtuellen Spinorbitals <span class="math notranslate nohighlight">\(\chi_a\)</span>. Die Ersetzung <span class="math notranslate nohighlight">\(\chi_i\mapsto\chi_i\cos\theta+\chi_a\sin\theta\)</span> erhält die Orthonormalität. Wegen der Linearität der Determinante in jeder Spalte gilt</p>
+<div class="math notranslate nohighlight">
+\[
+\Psi(\theta)=\Psi\cos\theta+\Psi_i^a\sin\theta.
+\]</div>
+<p>In <span class="math notranslate nohighlight">\(\Psi_i^a\)</span> ist nur die <span class="math notranslate nohighlight">\(i\)</span>-te Spalte durch <span class="math notranslate nohighlight">\(\chi_a\)</span> ersetzt. Wir können die Steigung der Energie sowohl aus dieser Darstellung als auch aus der ersten Variation in Abschnitt 2 berechnen,</p>
+<div class="math notranslate nohighlight">
+\[
+\left.\frac{dE}{d\theta}\right|_0
+=2\,\mathrm{Re}\,\langle\Psi_i^a|\hat H_{\mathrm{el}}|\Psi\rangle
+=2\,\mathrm{Re}\,\langle\chi_a|\hat F|\chi_i\rangle.
+\]</div>
+<p>Die Wahl <span class="math notranslate nohighlight">\(\mathrm{i}\chi_a\)</span> anstelle von <span class="math notranslate nohighlight">\(\chi_a\)</span> liefert dieselbe Beziehung für die Imaginärteile. Am stationären Punkt folgt die <strong>Brillouin-Bedingung</strong></p>
+<div class="math notranslate nohighlight">
+\[
+\boxed{\langle\Psi_i^a|\hat H_{\mathrm{el}}|\Psi\rangle
+=\langle\chi_a|\hat F|\chi_i\rangle=0.}
+\]</div>
+<p>Die erste Ableitung verschwindet in jeder dieser Richtungen. Wie bei der <a class="reference internal" href="hartree_minimization.html"><span class="std std-doc">direkten Minimierung der Hartree-Energie</span></a> müssen wir zur Unterscheidung eines Minimums von einem Sattelpunkt zusätzlich die Krümmung untersuchen.</p>
+</section>
+<section id="orbitalenergien-und-gesamtenergie">
+<h3>Orbitalenergien und Gesamtenergie<a class="headerlink" href="#orbitalenergien-und-gesamtenergie" title="Permalink to this heading">#</a></h3>
+<p>Für ein besetztes kanonisches Spinorbital gilt</p>
+<div class="math notranslate nohighlight">
+\[
+\varepsilon_i=h_{ii}+\sum_{j=1}^N(J_{ij}-K_{ij}).
+\]</div>
+<p>In der Summe aller besetzten Orbitalenergien tritt jedes Paar zweimal auf, einmal bei <span class="math notranslate nohighlight">\(i\)</span> und einmal bei <span class="math notranslate nohighlight">\(j\)</span>. Der Einteilchenbeitrag kommt dagegen genau einmal vor. Für die elektronische Energie erhalten wir deshalb</p>
+<div class="math notranslate nohighlight">
+\[
+E=\frac12\sum_{i=1}^N(h_{ii}+\varepsilon_i).
+\]</div>
+</section>
+</section>
+<section id="hartree-fock-gleichungen-fur-geschlossene-schalen">
+<h2>5. Hartree-Fock-Gleichungen für geschlossene Schalen<a class="headerlink" href="#hartree-fock-gleichungen-fur-geschlossene-schalen" title="Permalink to this heading">#</a></h2>
+<p>Für <span class="math notranslate nohighlight">\(N=2n\)</span> Elektronen betrachten wir jetzt eine Determinante, in der jedes der <span class="math notranslate nohighlight">\(n\)</span> besetzten räumlichen Orbitale <span class="math notranslate nohighlight">\(\varphi_p\)</span> mit beiden Spinzuständen <span class="math notranslate nohighlight">\(\alpha\)</span> und <span class="math notranslate nohighlight">\(\beta\)</span> vorkommt,</p>
+<div class="math notranslate nohighlight">
+\[
+\chi_{2p-1}(\mathbf r)=\varphi_p(\mathbf r)\alpha,\qquad
+\chi_{2p}(\mathbf r)=\varphi_p(\mathbf r)\beta.
+\]</div>
+<p>Bei der Variation behalten wir die doppelte Besetzung bei. Diese Form der Hartree-Fock-Methode heißt <strong>Restricted Hartree-Fock</strong> (RHF).</p>
+<p>Wir wenden den Fock-Operator auf <span class="math notranslate nohighlight">\(\varphi_p\alpha\)</span> an. Zu jedem besetzten räumlichen Orbital <span class="math notranslate nohighlight">\(\varphi_q\)</span> gehören zwei Spinorbitale. Beide liefern denselben Coulomb-Beitrag, weil sowohl <span class="math notranslate nohighlight">\(\alpha\)</span> als auch <span class="math notranslate nohighlight">\(\beta\)</span> normiert sind. Beim Austausch mit <span class="math notranslate nohighlight">\(\varphi_q\beta\)</span> tritt dagegen der Faktor <span class="math notranslate nohighlight">\(\langle\beta|\alpha\rangle=0\)</span> auf. Für <span class="math notranslate nohighlight">\(\varphi_p\beta\)</span> erhalten wir dieselbe räumliche Gleichung.</p>
+<p>Mit den räumlichen Coulomb- und Austauschoperatoren ergibt sich somit</p>
+<div class="math notranslate nohighlight">
+\[
+\boxed{
+\hat f\varphi_p=\varepsilon_p\varphi_p,\qquad
+\hat f=\hat h+\sum_{q=1}^n(2\hat J_q-\hat K_q).
+}
+\]</div>
+<p>Wir brauchen jetzt nur noch <span class="math notranslate nohighlight">\(n\)</span> räumliche Orbitale zu bestimmen.</p>
+<section id="energie-der-geschlossenen-schale">
+<h3>Energie der geschlossenen Schale<a class="headerlink" href="#energie-der-geschlossenen-schale" title="Permalink to this heading">#</a></h3>
+<p>Für die räumlichen Integrale schreiben wir <span class="math notranslate nohighlight">\(J_{pq}=(pp|qq)\)</span> und <span class="math notranslate nohighlight">\(K_{pq}=(pq|qp)\)</span>. Zwischen zwei verschiedenen doppelt besetzten Orbitalen <span class="math notranslate nohighlight">\(p\)</span> und <span class="math notranslate nohighlight">\(q\)</span> gibt es vier Elektronenpaare. Alle vier tragen zum Coulomb-Term bei. Bei zwei Paaren stimmen die Spinzustände überein (<span class="math notranslate nohighlight">\(\alpha\alpha\)</span> bzw. <span class="math notranslate nohighlight">\(\beta\beta\)</span>). Diese beiden Paare tragen auch zum Austausch bei.</p>
+<p>Die beiden Elektronen in <strong>demselben</strong> räumlichen Orbital bilden nur ein Paar mit dem Beitrag <span class="math notranslate nohighlight">\(J_{pp}\)</span>. Mit <span class="math notranslate nohighlight">\(K_{pp}=J_{pp}\)</span> fassen wir beide Fälle zusammen,</p>
+<div class="math notranslate nohighlight">
+\[
+\boxed{
+E_{\mathrm{RHF}}=2\sum_{p=1}^n h_{pp}
++\sum_{p,q=1}^n(2J_{pq}-K_{pq}).
+}
+\]</div>
+<p>Für <span class="math notranslate nohighlight">\(p\ne q\)</span> stehen in der Doppelsumme beide Reihenfolgen. Zusammen ergeben sie <span class="math notranslate nohighlight">\(4J_{pq}-2K_{pq}\)</span>. Für <span class="math notranslate nohighlight">\(p=q\)</span> bleibt <span class="math notranslate nohighlight">\(2J_{pp}-K_{pp}=J_{pp}\)</span>.</p>
+<p>Beim Heliumatom ist <span class="math notranslate nohighlight">\(n=1\)</span>. Wegen <span class="math notranslate nohighlight">\(\hat K_1\varphi_1=\hat J_1\varphi_1\)</span> erhalten wir für das besetzte Orbital</p>
+<div class="math notranslate nohighlight">
+\[
+(\hat h+\hat J_1)\varphi_1=\varepsilon_1\varphi_1,\qquad
+E=2h_{11}+J_{11}.
+\]</div>
+<p>Damit finden wir genau unsere frühere Hartree-Gleichung für den Heliumgrundzustand wieder. Die Vereinfachung gilt für die Wirkung auf <span class="math notranslate nohighlight">\(\varphi_1\)</span> selbst. Auf ein virtuelles Orbital wirken <span class="math notranslate nohighlight">\(\hat J_1\)</span> und <span class="math notranslate nohighlight">\(\hat K_1\)</span> im Allgemeinen verschieden.</p>
+</section>
+</section>
+<section id="darstellung-in-einer-endlichen-basis">
+<h2>6. Darstellung in einer endlichen Basis<a class="headerlink" href="#darstellung-in-einer-endlichen-basis" title="Permalink to this heading">#</a></h2>
+<p>Wir entwickeln die räumlichen Orbitale in <span class="math notranslate nohighlight">\(M\)</span> reellen Basisfunktionen <span class="math notranslate nohighlight">\(g_\mu\)</span>. Für die folgende Rechnung wählen wir auch die Koeffizienten reell,</p>
+<div class="math notranslate nohighlight">
+\[
+\varphi_p(\mathbf r)=\sum_{\nu=1}^M g_\nu(\mathbf r) C_{\nu p}.
+\]</div>
+<p>Wir setzen die Entwicklung in die räumliche Hartree-Fock-Gleichung ein, multiplizieren mit <span class="math notranslate nohighlight">\(g_\mu\)</span> und integrieren. Mit <span class="math notranslate nohighlight">\(F_{\mu\nu}=\langle g_\mu|\hat f|g_\nu\rangle\)</span> und <span class="math notranslate nohighlight">\(S_{\mu\nu}=\langle g_\mu|g_\nu\rangle\)</span> folgt</p>
+<div class="math notranslate nohighlight">
+\[
+\sum_\nu F_{\mu\nu}C_{\nu p}
+=\varepsilon_p\sum_\nu S_{\mu\nu}C_{\nu p}.
+\]</div>
+<p>Für alle Spalten zusammen erhalten wir die <strong>Roothaan-Hall-Gleichungen</strong></p>
+<div class="math notranslate nohighlight">
+\[
+\boxed{\mathbf F\mathbf C=\mathbf S\mathbf C\boldsymbol\varepsilon},
+\qquad
+\mathbf C^{\mathrm T}\mathbf S\mathbf C=\mathbf 1.
+\]</div>
+<p>Bei linear unabhängigen Basisfunktionen liefert die Diagonalisierung <span class="math notranslate nohighlight">\(M\)</span> Orbitale. Für die Grundzustandsrechnung besetzen wir zunächst die <span class="math notranslate nohighlight">\(n\)</span> energetisch tiefsten doppelt.</p>
+<section id="dichtematrix-und-fock-matrix">
+<h3>Dichtematrix und Fock-Matrix<a class="headerlink" href="#dichtematrix-und-fock-matrix" title="Permalink to this heading">#</a></h3>
+<p>Setzen wir die Basisentwicklung in die Elektronendichte ein, so erhalten wir</p>
+<div class="math notranslate nohighlight">
+\[
+\rho(\mathbf r)=2\sum_{p=1}^n|\varphi_p(\mathbf r)|^2
+=\sum_{\mu\nu}D_{\mu\nu}g_\mu(\mathbf r)g_\nu(\mathbf r),
+\qquad
+D_{\mu\nu}=2\sum_{p=1}^n C_{\mu p}C_{\nu p}.
+\]</div>
+<p>Die <strong>Dichtematrix</strong> <span class="math notranslate nohighlight">\(\mathbf D=2\mathbf C_{\mathrm{bes}}\mathbf C_{\mathrm{bes}}^{\mathrm T}\)</span> enthält bereits den Faktor zwei für die doppelte Besetzung. Integration der Dichte ergibt <span class="math notranslate nohighlight">\(\mathrm{Tr}(\mathbf D\mathbf S)=2n\)</span>.</p>
+<p>Mit den Basisintegralen <span class="math notranslate nohighlight">\((\mu\nu|\kappa\lambda)\)</span> folgt aus dem räumlichen Fock-Operator</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \begin{aligned}
-\sum_i \sum_{j&gt;i}\left\langle\psi_{H F}(1,2, \ldots N)\left|\frac{1}{r_{12}}\right| \psi_{H F}(1,2, \ldots N)\right\rangle &amp; =\left\langle\psi_{H F}(1,2, \ldots N)\left|\frac{1}{r_{12}}\right| \psi_{H F}(1,2, \ldots N)\right\rangle \\
-&amp; +\left\langle\psi_{H F}(1,2, \ldots N)\left|\frac{1}{r_{13}}\right| \psi_{H F}(1,2, \ldots N)\right\rangle \\
-&amp; +\cdots \\
-&amp; +\left\langle\psi_{H F}(1,2, \ldots N)\left|\frac{1}{r_{N-1, N}}\right| \psi_{H F}(1,2, \ldots N)\right\rangle
+F_{\mu\nu}
+&amp;=h_{\mu\nu}
++\sum_{p=1}^n\sum_{\kappa\lambda}
+ C_{\kappa p}C_{\lambda p}
+ \big[2(\mu\nu|\kappa\lambda)-(\mu\kappa|\nu\lambda)\big]\\
+&amp;=h_{\mu\nu}
++\sum_{\kappa\lambda}D_{\kappa\lambda}
+\left[(\mu\nu|\kappa\lambda)-\tfrac12(\mu\kappa|\nu\lambda)\right].
 \end{aligned}
 \end{split}\]</div>
-<p>Wir können nun den gleichen Trick anwenden, wie bei der Berechnung des Einelektron-Terms. Diesmal benennen wir jedes Paar von Variablen <span class="math notranslate nohighlight">\(i, j\)</span> in dem entsprechenden Term <span class="math notranslate nohighlight">\(1 / r_{i j}\)</span> in <span class="math notranslate nohighlight">\(1\)</span> bzw. <span class="math notranslate nohighlight">\(2\)</span> um. Dies hat den gleichen Effekt wie die  Vertauschung von Indizes in der <span class="math notranslate nohighlight">\(N\)</span>-Elektronen-Wellenfunktion <span class="math notranslate nohighlight">\(\left|\psi_{HF}\right\rangle\)</span>. Da aber die Vertauschung immer zweimal vorgenommen wird (im Bra- und im Ket-Teil), führt sie letzendlich zu keinem Vorzeichenwechsel. Wir erhalten also insgesamt, da es <span class="math notranslate nohighlight">\(\frac{N(N-1)}{2}\)</span> Paare von Elektronen gibt:</p>
+<p>Der Faktor <span class="math notranslate nohighlight">\(1/2\)</span> vor der Austauschmatrix ergibt sich also aus der Definition von <span class="math notranslate nohighlight">\(\mathbf D\)</span>. In Matrixform schreiben wir</p>
 <div class="math notranslate nohighlight">
 \[
-\sum_i \sum_{j&gt;i}\left\langle\psi_{H F}(1,2, \ldots N)\left|\frac{1}{r_{i j}}\right| \psi_{H F}(1,2, \ldots N)\right\rangle=\frac{N(N-1)}{2}\left\langle\psi_{H F}(1,2, \ldots, N)\left|\frac{1}{r_{12}}\right| \psi_{H F}(1,2, \ldots N)\right\rangle
+\mathbf F=\mathbf h+\mathbf J[\mathbf D]-\tfrac12\mathbf K[\mathbf D].
 \]</div>
-<p>Mit diesen Vereinfachungen können wir nun die Hartree-Fock-Energie wie folgt ausdrücken:</p>
+</section>
+<section id="das-selbstkonsistente-feld">
+<h3>Das selbstkonsistente Feld<a class="headerlink" href="#das-selbstkonsistente-feld" title="Permalink to this heading">#</a></h3>
+<p>Die Spur <span class="math notranslate nohighlight">\(\mathrm{Tr}(\mathbf D\mathbf h)\)</span> ist der Einteilchenbeitrag zur Energie. In <span class="math notranslate nohighlight">\(\mathrm{Tr}[\mathbf D(\mathbf F-\mathbf h)]\)</span> steckt die Wechselwirkung jedes Elektronenpaares zweimal. Damit können wir die Energie in jedem Iterationsschritt berechnen,</p>
 <div class="math notranslate nohighlight">
 \[
-E_{H F}=N\left\langle\psi_{H F}(1,2, \cdots N)|h(1)| \psi_{H F}(1,2, \cdots N)\right\rangle+\frac{N(N-1)}{2}\left\langle\psi_{H F}(1,2, \cdots N)\left|\frac{1}{r_{12}}\right| \psi_{H F}(1,2,\cdots,N)\right)
+\boxed{E=\tfrac12\,\mathrm{Tr}\big[\mathbf D(\mathbf h+\mathbf F)\big].}
 \]</div>
-<p>Die einzelnen Beiträge können wir nun explizit berechnen, indem wir die Definition der Slater-Determinante einsetzen. Diese beinhaltet die Summierung über alle Permutationen der Indizes aus der Menge <span class="math notranslate nohighlight">\(\{1,2,\cdots,N\}\)</span>:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
-&amp; \left\langle\psi_{H F}|h(1)| \psi_{H F}\right\rangle=N \cdot \frac{1}{N !} \sum_P \sum_{P^{\prime}}(-1)^{\sigma(P)+\sigma\left(P^{\prime}\right)}\left\langle \chi_{P(1)}(1) \chi_{P(2)}(2) \ldots|h(1)| \chi_{P^{\prime}(1)}(1) \chi_{P^{\prime}(2)}(2) \ldots\right\rangle \\
-&amp; =\frac{1}{(N-1) !} \sum_P \sum_{P^\prime}(-1)^{\sigma(P)+\sigma\left(P^{\prime}\right)}\left\langle \chi_{P(1)}|h(1)| \chi_{P^{\prime}(1)}\right\rangle_1\left\langle \chi_{P(2)} \mid \chi_{P^{\prime}(2)}\right\rangle_2 \cdots \left\langle \chi_{P(N)} \mid \chi_{P^{\prime}(N)}\right\rangle_N \\
-&amp;
-\end{aligned}
-\end{split}\]</div>
-<p>Wegen der Annahme, dass die Spinorbitale orthonormiert sind, bleiben in der oberen Doppelsumne nur solche Terme übrig, bei denen für die Permutationen <span class="math notranslate nohighlight">\(P\)</span> und <span class="math notranslate nohighlight">\(P'\)</span> folgende Relationen erfüllt sind:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
-P^{\prime}(2) &amp; =P(2) \\
-P^{\prime}(3) &amp; =P(3) \\
-\vdots &amp; \\
-P^{\prime}(N) &amp; =P(N)
-\end{aligned}
-\end{split}\]</div>
-<p>Die Werte von <span class="math notranslate nohighlight">\(P\)</span> und <span class="math notranslate nohighlight">\(P'\)</span> müssen also für alle Indizes von <span class="math notranslate nohighlight">\(2\)</span> bis <span class="math notranslate nohighlight">\(N\)</span> gleich sein.
-Daraus folgt aber automatisch, dass auch <span class="math notranslate nohighlight">\( P^{\prime}(1)=P(1)\)</span>. Daraus folgt, dass die Permutationen <span class="math notranslate nohighlight">\(P\)</span> und <span class="math notranslate nohighlight">\(P'\)</span> gleich sein müssen.</p>
-<p>Die Summen über <span class="math notranslate nohighlight">\(P\)</span> und <span class="math notranslate nohighlight">\(P^{\prime}\)</span> reduzieren sich auf die Terme, bei denen <span class="math notranslate nohighlight">\(P^{\prime}=P\)</span>. Das gibt uns für den 1el-Beitrag zur Energie:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
-N\left\langle\psi_{H F}|h(1)| \psi_{H F}\right\rangle &amp; =\frac{1}{(N-1) !} \sum_P(-1)^{2 \sigma(p)}\left\langle \chi_{P(1)}|h(1)| \chi_{P(1)}\right\rangle \\
-&amp; =\frac{1}{(N-1) !} \sum_P\left\langle \chi_{P(1)}|h(1)| \chi_{P(1)}\right\rangle \\
-&amp; =\frac{1}{(N-1) !}\left[\left\langle \chi_1|h(1)| \chi_1\right\rangle \cdot(N-1) !+\left\langle \chi_2|h(1)| \chi_2\right\rangle(N-1) !+\ldots\right] \\
-&amp; =\sum_{i=1}^N\left\langle \chi_i|h| \chi_i\right\rangle
-\end{aligned}
-\end{split}\]</div>
-<p>Für den 2el-Term erhalten wir analog:</p>
+<p>Wir beginnen mit einem Satz orthonormaler Orbitale, bilden die Dichtematrix und daraus die Fock-Matrix. Durch Diagonalisieren von <span class="math notranslate nohighlight">\(\mathbf F\)</span> mit der Überlappungsmatrix <span class="math notranslate nohighlight">\(\mathbf S\)</span> erhalten wir neue Orbitale. Aus ihren besetzten Spalten berechnen wir wieder <span class="math notranslate nohighlight">\(\mathbf D\)</span> und <span class="math notranslate nohighlight">\(\mathbf F\)</span>.</p>
+<p>Für die Konvergenzkontrolle verwenden wir die Brillouin-Bedingung. Die Kopplung zwischen virtuellen und besetzten Orbitalen muss verschwinden,</p>
 <div class="math notranslate nohighlight">
 \[
-\begin{aligned}
-\left\langle\psi_{H F}\left|\frac{1}{r_{12}}\right| \psi_{H F}\right\rangle=\frac{1}{N !} \sum_P \sum_{P^{\prime}}(-1)^{\sigma(P)+\sigma(P')} &amp; \left\langle \chi_{P(1)} \chi_{P(2)}\left|\frac{1}{r_{12}}\right| \chi_{P^{\prime}(1)} \chi_{P^{\prime}(2)}\right\rangle \left\langle \chi_{P(3)} \mid \chi_{P^{\prime}(3)}\right\rangle_3 \cdots \left\langle \chi_{P(N)} \mid \chi_{P^{\prime}(N)}\right\rangle_N 
-\end{aligned}
+\mathbf C_{\mathrm{vir}}^{\mathrm T}\,\mathbf F[\mathbf D]\,\mathbf C_{\mathrm{bes}}=\mathbf 0.
 \]</div>
-<p>Wegen der Orthogonalität bleiben wiederum nur die Terme übrig, bei denen die Permutation ab der dritten Stelle übereinstimmen:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
-P^{\prime}(3) &amp; =P(3) \\
-P^{\prime}(4) &amp; =P(4) \\
-\vdots &amp; \\
-P^{\prime}(N) &amp; =P(N)
-\end{aligned}
-\end{split}\]</div>
-<p>Dies lässt nun aber zwei Möglichkeiten für <span class="math notranslate nohighlight">\(P^{\prime}(1)\)</span> und <span class="math notranslate nohighlight">\(P^{\prime}(2)\)</span> übrig! Entweder ist</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
-&amp; P^{\prime}(1)=P(1) \\
-&amp; P^{\prime}(2)=P(2) .
-\end{aligned}
-\end{split}\]</div>
-<p>In diesem Fall sind die Permutationen <span class="math notranslate nohighlight">\(P^{\prime}\)</span> und <span class="math notranslate nohighlight">\(P\)</span> identisch, <span class="math notranslate nohighlight">\(P^{\prime}=P\)</span>. Die zweite Möglichkeit ist:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
-&amp; P^{\prime}(1)=P(2) \\
-&amp; P^{\prime}(2)=P(1)
-\end{aligned}
-\end{split}\]</div>
-<p>In diesem Fall unterscheiden sich <span class="math notranslate nohighlight">\(P^{\prime}\)</span> und <span class="math notranslate nohighlight">\(P\)</span> nur durch eine zusätzliche Vertauschung des Paares der Indizes 1,2. Für die Permutation gilt also</p>
-<div class="math notranslate nohighlight">
-\[\quad P^{\prime}=P_{12} P \Rightarrow \sigma (P') = \sigma (P) +1 \]</div>
-<p>Damit können wir den 2el-Beitrag wie folgt als Summe über alle Permutationen ausdrücken:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
-\left\langle\psi_{H F}\left|\frac{1}{r_{12}}\right| \psi_{H F}\right\rangle &amp; =\frac{1}{N !} \sum_P\left[(-1)^{2 \sigma(p)}\left\langle \chi_{P(1)} \chi_{P(2)}\left|\frac{1}{r_{12}}\right| \chi_{P(1)} \chi_{P(2)}\right\rangle+(-1)^{2 \sigma(p)+1}\left\langle \chi_{P(1)} \chi_{P(2)}\left|\frac{1}{r_{12}}\right| \chi_{P(2)} \chi_{P(1)}\right \rangle \right] \\
-&amp; =\frac{1}{N !} \sum_P\left[\left\langle \chi_{P(1)} \chi_{P(2)}\left|\frac{1}{r_{12}}\right| \chi_{P(1)} \chi_{P(2)}\right\rangle-\left\langle \chi_{P(1)} \chi_{P(2)}\left|\frac{1}{r_{12}}\right| \chi_{P(2)} \chi_{P(1)}\right\rangle\right] \\
-\end{aligned}
-\end{split}\]</div>
-<p>Wenn man nun die Summe über alle Permutationen durchführt, nehmen <span class="math notranslate nohighlight">\(P(1)\)</span> und <span class="math notranslate nohighlight">\(P(2)\)</span> alle möglichen Paare von Werten an, so dass <span class="math notranslate nohighlight">\((P(1),P(2)) = (1,2),(2,1),(1,3),(3,1),\cdots \)</span>. Für jedes Paar <span class="math notranslate nohighlight">\((P(1),P(2))\)</span> gibt es genau <span class="math notranslate nohighlight">\((N-2)!\)</span> unterschiedliche Permutationen. Damit kann man die obige Summe auch als Summe über alle Paare von Orbitalindizes ausdrücken:</p>
-<div class="math notranslate nohighlight">
-\[
-\begin{aligned}
-&amp; \left\langle\psi_{H F}\left|\frac{1}{r_{12}}\right| \psi_{H F}\right\rangle =2\frac{(N-2) !}{N !} \sum_i \sum_{j&gt;i}\left[\left\langle \chi_i \chi_j\left|\frac{1}{r_{12}}\right| \chi_i \chi_j\right\rangle-\left\langle \chi_i \chi_j\left|\frac{1}{r_{12}}\right| \chi_j \chi_i\right\rangle\right.
-\end{aligned}
-\]</div>
-<p>Wenn wir nun die 1el- und 2el-Terme zusammenfügen, erhalten wir die  Gesamtenergie einer HF-Determinante als:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{gathered}
-E_{H F}=\sum_{i=1}^N\left\langle \chi_i(1)|h(1)| \chi_i(1)\right\rangle+\sum_{i=1}^N \sum_{j&gt;i}\left[\left\langle \chi_i(1) \chi_j(2)\left|\frac{1}{r_{12}}\right| \chi_i(1) \chi_j(2)\right\rangle-\left\langle \chi_i(1) \chi_j(2)\left|\frac{1}{r_{12}}\right| \chi_j(1)\chi_i(2)\right\rangle\right] \\
-\end{gathered}
-\end{split}\]</div>
-<p>Die HF-Energie können wir nun etwas kürzer schreiben, indem wir die Indizes weglassen:</p>
-<div class="math notranslate nohighlight">
-\[
-E_{H F}=\sum_{i=1}^N\left\langle \chi_i|h| \chi_i\right\rangle+\sum_i \sum_{j&gt;i}\left[\left\langle \chi_i \chi_j\left|\frac{1}{r_{12}}\right| \chi_i \chi_j\right\rangle-\left\langle \chi_i \chi_j\left|\frac{1}{r_{12}}\right| \chi_j \chi_i\right\rangle\right.
-\]</div>
-<p>Wie bereits erwähnt, hängt <span class="math notranslate nohighlight">\(E_{HF}\)</span> von der Wahl der Spinorbitale <span class="math notranslate nohighlight">\(\left\{\chi_i\right\}\)</span> ab. Wir wollen nun die bestmöglichen Spinorbitale im Sinne des Variationsprinzips ermitteln. Dazu müssen wir die Energie unter der Nebenbedingung, dass die Spin-Orbitale orthonormiert bleiben, minimieren!</p>
-<h1> Minimieren der Energie einer HF-Determinante </h1>
-<p>Zum Minimieren der Energie der HF-Determinante können wir entweder die Methode der Lagrange-Multiplikatoren, die uns ermöglicht, die Nebenbedingungen zu behandeln, verwenden. Alternativ können wir uns von vornherein nur auf solche Orbitalvariationen beschränken, bei denen die Orthonormierung der Spinorbitale erhalten bleibt. Dies führt uns zu sogenannten <u> Orbitalrotationen,</u> die durch unitäre (oder im reellen Fall orthogonale) Transformationen realisiert werden können.</p>
-<p>Betrachten wir einen Satz von Spinorbitalen <span class="math notranslate nohighlight">\(\left\{\left|\chi_i\right\rangle, i=1, \ldots . M\right\}\)</span>, können wir daraus einen neuen Satz von orthonormierten Spinorbitalen <span class="math notranslate nohighlight">\(\left\{\left|\tilde{\chi}_i\right\rangle, i=1, \ldots M\right\}\)</span> erzeugen, indem wir eine unitäre Transformation vornehmen:
-$<span class="math notranslate nohighlight">\(
-\left|\tilde{\chi}_i\right\rangle=\sum_{j=1}^M U_{i j}\left|\chi_j\right\rangle
-\)</span>$</p>
-<p>Die Unitarität in diesem Fall bedeutet, dass:</p>
-<div class="math notranslate nohighlight">
-\[ 
-U^{\dagger}U = I \quad (U^T U = I\quad \text{im reellen Fall})
-\]</div>
-<p>Des Weiteren beschränken wir uns auf infinitesimale Orbitalrotationen, bei denen sich die Matrix <span class="math notranslate nohighlight">\(U\)</span> ‘’nur wenig’’ von der Einheitsmatrix <span class="math notranslate nohighlight">\(I\)</span> unterscheidet :</p>
-<div class="math notranslate nohighlight">
-\[
-U \approx I+A
-\]</div>
-<p><span class="math notranslate nohighlight">\(A\)</span> ist die Matrix, die solche infinitesimalen Rotationen beschreibt. Dann gilt bis zur zweiten Ordnung in den Elementen von <span class="math notranslate nohighlight">\(A\)</span>:</p>
-<div class="math notranslate nohighlight">
-\[
-\left|\tilde{\chi}_i\right\rangle=\left|\chi_i\right\rangle+\sum_{k=1}^M A_{ik}\left|\chi_k\right\rangle+\mathcal{O}\left(A^2\right)
-\]</div>
-<p>Da die Orbitalrotationen das Skalarprodukt nicht verändern dürfen und damit die Orthonormierung erhalten bleibt, muss für alle Indizes <span class="math notranslate nohighlight">\(i\)</span> und <span class="math notranslate nohighlight">\(j\)</span> gelten:</p>
-<div class="math notranslate nohighlight">
-\[
-\left\langle\tilde{\chi}_i \mid \tilde{\chi}_j\right\rangle=\left\langle \chi_i \mid \chi_j\right\rangle=\delta_{i j}
-\]</div>
-<p>Wir setzen nun die obige infinitesimale Rotation ein und erhalten unter Vernachlässigung der Terme zweiter Ordnung:</p>
-<div class="math notranslate nohighlight">
-\[\left\langle\tilde{\chi}_i \mid \tilde{\chi}_j\right\rangle= \left\langle \chi_i \mid \chi_j\right\rangle+\sum_k A_{i k}^* \underbrace{\left\langle \chi_k \mid \chi_j\right\rangle}_{\delta_{k j}}+\sum_l A_{j l} \underbrace{\left\langle \chi_i \mid \chi_l\right\rangle}_{\delta_{i l}}\]</div>
-<p>Darans folgt:</p>
-<div class="math notranslate nohighlight">
-\[
-\left\langle\tilde{\chi}_i \mid \tilde{\chi}_j\right\rangle= \left\langle \chi_i \mid \chi_j\right\rangle+A_{ij}^*+A_{ji} 
-\]</div>
-<p>und damit die Bedingung:</p>
-<div class="math notranslate nohighlight">
-\[
-A_{i j}^*+A_{j i}=0
-\]</div>
-<p>oder</p>
-<div class="math notranslate nohighlight">
-\[
-A_{j i}=-A_{i j}^*
-\]</div>
-<p>Wir sehen also, dass Orbital-Rotationen durch eine (beliebige) antihermitesche Matrix <span class="math notranslate nohighlight">\(A\)</span> erzeugt werden können. Da wir im Folgenden der Einfachheit halber nur reelle Transformationen betrachten, reduziert sich die obige Bedingung auf</p>
-<div class="math notranslate nohighlight">
-\[
-A_{j i}=-A_{i j}
-\]</div>
-<p>Wir stellen fest, dass man eine reelle Orbitalrotation durch eine <u> reelle antisymmetrische Matrix </u> beschreiben kann. Eine solche Matrix wollen wir durch unabhängige Parameter parametrisieren.</p>
-<p>Wegen der Antisymmetrie muss die Orbital-Rotationsmatrix die folgende Form besitzen:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-A=\left[\begin{array}{ccccc}
-0 &amp; \tau_{12} &amp; \tau_{13} &amp; \cdots &amp; \tau_{1 M} \\
--\tau_{12} &amp; 0 &amp; \tau_{23} &amp; \cdots &amp; \tau_{2 M} \\
--\tau_{13} &amp; -\tau_{23} &amp; 0 &amp; &amp; \\
-\vdots &amp; &amp; \ddots &amp; \\
-\vdots &amp; &amp; &amp; \ddots \\
--\tau_{1 M} &amp; &amp; &amp; \ddots
-\end{array}\right]
-\end{split}\]</div>
-<p>Die Matrix <span class="math notranslate nohighlight">\(A\)</span> enthält also <span class="math notranslate nohighlight">\(\frac{M(M-1)}{2}\)</span> unabhängige Parameter und kann auch in der Form :</p>
-<div class="math notranslate nohighlight">
-\[
-A=\sum_{p=1}^M \sum_{q&gt;p}^M \tau_{p q} E_{p q}
-\]</div>
-<p>parametrisiert werden. <span class="math notranslate nohighlight">\(E_{pq}\)</span> sind dabei Basismatrizen für die Darstellung antisymmetrischer Matrizen, die man als ‘’Erzeugende der unitären Transformationen’’ bezeichnet, und haben die Form:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}E_{pq}=\left[\begin{array}{cccccc}0 &amp; 0 &amp; \cdots &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; \cdots &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; \cdots &amp; 0 &amp; 0 &amp; 0 \\ \cdots &amp; \cdots &amp; &amp; &amp; 0 &amp; 0 \\ \cdots &amp; \cdots &amp; &amp; &amp; \cdots &amp; 0 \\ 0 &amp; 0 &amp; &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; -1 &amp; \cdots &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; \cdots &amp; 0 &amp; 0 &amp; 0\end{array}\right]\end{split}\]</div>
-<p>Dabei sind alle Matrixelement gleich Null außer <span class="math notranslate nohighlight">\((E_{pq}))_{pq}=1)\)</span> und <span class="math notranslate nohighlight">\((E_{pq}))_{qp}=-1)\)</span>.</p>
-<p>Die Matrix <span class="math notranslate nohighlight">\(E_{pq}\)</span> kann mittels des Kroneckers-Symbols kompakt ausgedrückt werden:</p>
-<div class="math notranslate nohighlight">
-\[
-\left(E_{p q}\right)_{i j}=\delta_{i p} \delta_{j q}-\delta_{i q} \delta_{j p}
-\]</div>
-<p>Damit gilt für <span class="math notranslate nohighlight">\(A\)</span> :</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
-&amp; A_{i j}=\sum_{p=1}^M \sum_{q&gt;p} \tau_{p q}\left(\delta_{i p} \delta_{j q}-\delta_{i q} \delta_{j p}\right) \\
-&amp; A_{i j}=\left\{\begin{array}{cc}
-\tau_{i j}, &amp; j&gt;i \\
-0 &amp; j=i \\
--\tau_{j i} &amp; j&lt;i
-\end{array}\right. \\
-&amp;
-\end{aligned}
-\end{split}\]</div>
-<p>Jede Orbitalrotation kann also durch einen Satz unabhängiger Parameter <span class="math notranslate nohighlight">\(\tau_{i j}\)</span> parametrisiert werden:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
-\left|\tilde{\chi}_i\right\rangle &amp; =\left|\chi_i\right\rangle+\sum_{k=1}^i A_{i k}\left|\chi_k\right\rangle+\sum_{k=i+1}^M A_{ik}\left| \chi_k\right\rangle \\
-&amp; =\left|\chi_i\right\rangle+\sum_{k=1}^i\left(-\tau_{ki}\right)\left|\chi_k\right\rangle+\sum_{k=i+1}^M \tau_{i k}\left|\chi_k\right\rangle
-\end{aligned}
-\end{split}\]</div>
-<h1> Wie verändert sich eine Slater-Determinante unter Orbital-Rotationen? </h1>
-<p>Wir haben gesehen, dass man durch Orbitalrotation eine orthonormierte Einelektronbasis in eine andere orthonormierte Einelektronbasis überführen kann. Im Folgenden untersuchen wir, wie sich eine N-Elektronen-Slaterdeterminante infolge einer solchen Basistransformation verändert:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
-&amp; \left|\chi_i\right\rangle \rightarrow\left|\tilde{\chi}_i\right\rangle \\
-&amp; \left|\psi_{HF}\right\rangle = \left|\chi_1 \chi_2 \cdots \chi_N\right\rangle \rightarrow \left|\tilde{\psi}_{HF}\right\rangle =  \left|\tilde{\chi}_1 \tilde{\chi}_2 \ldots \tilde{\chi}_N\right\rangle
-\end{aligned}
-\end{split}\]</div>
-<p>In der neuen Determinante ist jede Spalte nun eine Linearkombination der Spinorbitale</p>
-<div class="math notranslate nohighlight">
-\[
-\left|\tilde{\chi}_1 \ldots \tilde{\chi}_i \ldots \tilde{\chi}_N\right\rangle=\left|\chi_1+\sum_k^M \tau_{1 k} \chi_k, \ldots, \chi_i+\sum_{k=1}^i\left(-\tau_{ki}\right)\chi_k+\sum_{k=i+1}^M \tau_{i k}\chi_k,\ldots\right\rangle
-\]</div>
-<p>Aber Determinanten sind linear in Spalten (und Zeilen). Des Weiteren können wir <span class="math notranslate nohighlight">\(k\)</span> beschränken auf <span class="math notranslate nohighlight">\(k&gt;N\)</span>, da wir ansonsten irgendwo in der Determinante zwei gleiche Spalten hätten. Damit summieren wir nur über virtuelle Orbitale (s.u.).
-Wir sehen, dass bei der Orbitaltransformation der HF-Determinante Konfigurationen beigemischt werden, bei denen jeweils ein Elektron aus einem besetzten Orbital in ein virtuelles angeregt wird:</p>
-<div class="math notranslate nohighlight">
-\[
-\left|\tilde{\psi}_{H F}\right\rangle=\left|\psi_{H F}\right\rangle+\sum_o \sum_v \tau_{o v}\left|\psi_o^v\right\rangle
-\]</div>
-<p>Wie verändert sich eine Slater-Determinante infolge einer Orbitalrotation?</p>
-<div class="math notranslate nohighlight">
-\[
-\begin{aligned}
-&amp; \left|\tilde{\chi}_1 \tilde{\chi}_2, \ldots \tilde{\chi}_N\right\rangle=\left|\chi_1+\sum_k \tau_{1 k} \chi_k, \chi_2+\sum_k \tau_{2 k} \chi_k, \ldots, \chi_N+\sum_k \tau_{N k} \chi_k\right\rangle
-\end{aligned}
-\]</div>
-<p>Wegen der Linearität der Determinante:</p>
-<div class="math notranslate nohighlight">
-\[
-\left|\tilde{\chi}_1 \tilde{\chi}_2, \ldots \tilde{\chi}_N\right\rangle=\left|\chi_1 \chi_2 \cdots \chi_N\right\rangle+\sum_k\left[\tau_{1 k}\left|\chi_k \chi_2 \ldots \chi_N\right\rangle+\tau_{2 k}\left|\chi_1 \chi_k \cdots \chi_N\right\rangle+\cdots \tau_{N k}\left|\chi_1 \chi_2 \ldots \chi_k\right\rangle\right]
-\]</div>
-<p>Die Summe über <span class="math notranslate nohighlight">\(k\)</span> geht nur über die Orbitalindezes, die in der ursprünglichen Determinante unbesetzt waren. Solche Orbitale bezeichnet man als virtuell. Die Determinanten in der Summe unterscheiden sich von der ursprünglichen Determinante genau in einem Orbital. Dabei wird genau ein Elektron aus einem besetzten Orbital mit dem Index <span class="math notranslate nohighlight">\(o\)</span> in ein virtuelles Orbital mit dem Index <span class="math notranslate nohighlight">\(v\)</span> angeregt.</p>
-<p>Die Änderung der Slaterdeterminante können wir also als:</p>
-<div class="math notranslate nohighlight">
-\[
-\left|\tilde{\chi}_1 \tilde{\chi}_2 \cdots \tilde{\chi}_N\right\rangle=\left|\chi_1 \chi_2 \ldots \chi_N\right\rangle+\sum_o \sum_v \tau_{ov}\left|\chi_1 \chi_2 \cdots \chi_{v} \cdots \chi_N\right\rangle
-\]</div>
-<p>ausdrücken, oder in kurzer Form:</p>
-<div class="math notranslate nohighlight">
-\[
-\left|\tilde{\psi}_{H F}\right\rangle=\left|\psi_{H F}\right\rangle+\sum_o \sum_v \tau_{o v}\left|\psi_o^v\right\rangle
-\]</div>
-<p>Dabei haben wir die Abkürzung <span class="math notranslate nohighlight">\(\left|\psi_o^v\right\rangle\)</span> für die einfach angeregte Determinante definiert:</p>
-<div class="math notranslate nohighlight">
-\[
-\left|\psi_o^v\right\rangle \equiv\left|\chi_1 \chi_2 \cdots \chi_v \cdots \chi_N\right\rangle
-\]</div>
-<h1> Wie verändert sich die Hartree-Fock-Energie infolge der Orbitalrotation? </h1>
-<p>Wir berechnen den Erwartungswert der Energie mit der neuen Slaterdeterminante:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
-&amp; \tilde{E}_{H F}=\left\langle\tilde{\psi}_{H F}|\hat{H}| \tilde{\psi}_{H F}\right\rangle=\left\langle\psi_{H F}|\hat{H}| \psi_{H F}\right\rangle+\sum_o \sum_v \tau_{o v}\left\langle\psi_{H F}\left|\hat{H}\right| \psi_o^v\right\rangle+\ldots \\
-&amp; \tilde{E}_{H F}=E_{H F}+\sum_o \sum_v\tau_{o v}\left\langle\psi_{H F}|\hat{H}| \psi_o^v\right\rangle
-\end{aligned}
-\end{split}\]</div>
-<p>Die <u> optimalen Hartree-Fock-Orbitale </u> sind definiert als die Orbitale, für die die Energie stationär in Bezug auf die Orbitalrotationen ist. Da die Rotationsparameter <span class="math notranslate nohighlight">\(\tau_{ov}\)</span> alle unabhängig voneinander sind, lautet die Optimierungsbedingung:</p>
-<div class="math notranslate nohighlight">
-\[
-\left\langle\psi_{H F}|\hat{H}| \psi_o^v\right\rangle=0 \quad \forall o, \forall v
-\]</div>
-<p>Dies bezeichnet man als Brillouin-Bedingung (oder -Theorem in anderen, äquivalenten Herleitungen der HF-Methode). Die Orbitale in der Slaterdeterminante muss man also so wählen, dass das Matrixelement zwischen der HF-Determinante und allen einfach angeregten Determinanten verschwindet. Nur in diesem Fall wird die HF-Energie stationär in Bezug auf infinitesimale Orbitalrotationen sein.</p>
-<p>Das Matrixelement</p>
-<div class="math notranslate nohighlight">
-\[
-\left\langle\psi_{HF}|\hat{H}| \psi_o^v\right\rangle=\left\langle \chi_1 \chi_2 \ldots \chi_N|\hat{H}| \chi_1 \chi_2 \cdots \chi_v \cdots \chi_N\right\rangle
-\]</div>
-<p>kann genauso berechnet werden, wie z.B die Energie einer Determinante berechnet wurde. Unter Verwendung gleicher “Tricks” erhalten wir dafür den folgenden Ausdruck:</p>
-<div class="math notranslate nohighlight">
-\[
-\left\langle\psi_{H F}|\hat{H}| \psi_o v\right\rangle=\langle o|h| v\rangle+\sum_j\left[\left\langle o j\left|\frac{1}{r_{12}}\right| v j\right\rangle-\left\langle o j\left|\frac{1}{r_{12}}\right| j v\right\rangle\right]
-\]</div>
-<p>Für die optimalen Orbitale muss also die folgende Bedingung gelten</p>
-<div class="math notranslate nohighlight">
-\[
-\langle o|h| v\rangle+\sum_j\left[\left\langle o j\left|\frac{1}{r_{12}}\right| v j\right\rangle-\left\langle o j\left|\frac{1}{r_{12}}\right| j v\right\rangle\right]=0 \quad \forall o, \forall j
-\]</div>
-<p>Wann ist diese Bedingung erfüllt?</p>
-<p>Um diese Frage zu beantworten, schauen wir uns zunächst den Fall nichtwechselwirkender Elektronen an. In diesem Grenzfall reduziert sich die Bedingung auf:</p>
-<div class="math notranslate nohighlight">
-\[
-\langle o|h| v\rangle+\sum_j\left[\left\langle o j\left|\frac{1}{r_{12}}\right| v j\right\rangle-\left\langle o j\left|\frac{1}{r_{12}}\right| j v\right\rangle\right]=0 \Rightarrow\langle o|h| v\rangle=0 .
-\]</div>
-<p>Diese ‘’vereinfachte’’ Bedingung ist sicher erfüllt, wenn man die Orbitale als Eigenfunktionen des 1el-Operators <span class="math notranslate nohighlight">\(h\)</span> wählt. Für diese gilt:</p>
-<div class="math notranslate nohighlight">
-\[
-h|i\rangle=\varepsilon_i|i\rangle \Rightarrow h|o\rangle=\varepsilon_o|o\rangle, \quad h|v\rangle=\varepsilon_v|v\rangle
-\]</div>
-<p>und damit wegen der Orthogonalität der Eigenfunktionen auch automatisch:</p>
-<div class="math notranslate nohighlight">
-\[
-\langle o|h| v\rangle=0 \text {. }
-\]</div>
-<p>Im Folgenden werden wir sehen, dass man diese Betrachtung auch auf wechselwirkende Elektronen verallgemeinern kann, in dem man einen <u> effektiven Einelektronoperator </u> namens Fock-Operator einführt!</p>
-<p>Wir definieren zunächst den sog. Coulomb-Operator:</p>
-<div class="math notranslate nohighlight">
-\[
-\begin{aligned}
-&amp; \hat{J}|v\rangle \equiv \sum_j\left\langle j\left|\frac{1}{r_{12}}\right| j\right\rangle_2|v\rangle 
-\end{aligned}
-\]</div>
-<p>und den Austausch-Operator:</p>
-<div class="math notranslate nohighlight">
-\[
-\begin{aligned}
-&amp; \hat{K}|v\rangle \equiv \sum_j\left\langle j\left|\frac{1}{r_{12}}\right| v\right\rangle_2|j\rangle
-\end{aligned}
-\]</div>
-<p>Mit Hilfe dieser Definitionen können wir die Brillouin-Bedingung wie folgt schreiben:</p>
-<div class="math notranslate nohighlight">
-\[
-\langle o|\hat{h}+\hat{J}-\hat{K}| v\rangle=0
-\]</div>
-<p>Den Operator in diesem Ausdruck bezeichnet man als Fock-Operator:</p>
-<div class="math notranslate nohighlight">
-\[
-\hat{F}=\hat{h}+\hat{J}-\hat{K}
-\]</div>
-<p>Der Fock-Operator ist ein Einelektron-Operator, der für ein wechelwirkendes System von Elektronen  die gleiche Rolle spielt wie <span class="math notranslate nohighlight">\(h\)</span> im Falle eines nichtwechselwirkenden Systems!</p>
-<p>Die Brillouin-Bedingung lässt sich also auch in der folgenden Form ausdrücken:</p>
-<div class="math notranslate nohighlight">
-\[
-\langle o|F| v\rangle=0 \quad \forall o, \forall v
-\]</div>
-<p>Diese Bedingung ist aber sicher erfüllt, wenn wir die Orbitale als Eigenfunktionen des Fock-Operators wählen. Dies führt uns direkt zur Hartree-Fock-Gleichung:</p>
-<div class="math notranslate nohighlight">
-\[
-F|i\rangle=\varepsilon_i|i\rangle 
-\]</div>
-<div class="math notranslate nohighlight">
-\[
-(\hat{h}+\hat{J}-\hat{K})|i\rangle=\varepsilon_i|i\rangle
-\]</div>
-<p>Die Lösung dieser Hartree-Fock-Gleichung liefert die optimalen Orbitale für die Beschreibung eines wechselwirkenden <span class="math notranslate nohighlight">\(N\)</span>-Elektronensystems.</p>
-<h1> Hartree-Fock-Gleichung </h1>
-<p>Das Eigenwertproblem für den Fock-Operator kann in Form einer Differentialgleichung geschrieben werden:</p>
-<div class="math notranslate nohighlight">
-\[\hat{F}\left|\chi_i\right\rangle=\varepsilon_i\left|\chi_i\right\rangle \Rightarrow-\frac{1}{2} \nabla^2 \chi_i+V_{n e} \chi_i+\sum_j\left[\int d 2 \frac{\left|\chi_j(2)\right|^2}{r_{12}}\right] \chi_i-\sum_j\left[\int d 2 \frac{\chi_j(2) \chi_i(2)}{r_{12}}\right] \chi_j=\varepsilon_i \chi_i\]</div>
-<p>Diese wiederum sieht aus wie die Schrödingergleichung für ein Elektron, das sich in einem “effektiven” Potential bewegt.</p>
-<div class="math notranslate nohighlight">
-\[
- -\frac{1}{2} \nabla^2 \chi_i+V_{\mathrm{eff}} \chi_i=\varepsilon_i
-\]</div>
-<p>Wir haben somit das Problem <span class="math notranslate nohighlight">\(N\)</span> wechselwirkender Elektronen auf die Bewegung <i>eines</i> Elektrons in einem neuen “effektiven” Potential reduziert. Das effektive Potential besteht aus dem Potential der Kern-Elektron-Wechselwirkung und zwei weiteren Termen, die die Elektron-Elektron-Wechselwirkung beinhalten. Das wesentliche dabei ist, dass die Elektron-Elektron-Wechselwirkung hier Form eines <u> gemittelten </u> Ein-Elektron-Potentials auftritt, d.h., dass jedes Elektron dem gemittelten Potential aller anderen Elektronen ausgesetzt ist.</p>
-<h1> Zur Lösung der Hartree-Fock-Gleichung </h1>
-<p>Obwohl die HF-Gleichung auf den ersten Blick wie ein lineares Eigenwertproblem aussieht (vergleichbar mit der stationären Schrödingergleichung), handelt es sich dabei eigentlich um ein <u> nichtlineares </u> Eigenwertproblem. Denn der Fock-Operator, der die Orbitale bestimmt, enthält diese bereits in seiner Definition innerhalb der Coulomb- und Austauschterme. Daher erfordert bereits die Formulierung des Problems und die Konstruktion des Fock-Operators die Kenntnis der (unbekannten) Lösungen. Zu diesem Zweck werden die Hartree-Fock-Gleichungen im Allgemeinen durch ein iteratives Verfahren gelöst.</p>
-<p>Dieses Verfahren wird als “self-consistent field” (SCF)-Verfahren bezeichnet. Die Idee des SCF-Verfahrens besteht darin, mit einer anfänglichen Näherung für die Orbitale zu beginnen, die sogar schlecht sein kann. Beispielsweise könnten die anfänglichen Orbitale konstruiert werden, indem nur der Ein-Elektron-Operator ohne die effektive Elektron-Elektron-Wechselwirkung diagonalisiert wird. Solche anfänglichen Orbitale werden dann verwendet, um in der nächsten Iteration einen neuen Fock-Operator zu konstruieren. Der neue Fock-Operator wird wieder diagonalisiert, was zu verbesserten Orbitalen führt. Dieses Verfahren wird dann iterativ wiederholt, bis die Orbitale, die verwendet werden, um den Fock-Operator zu konstruieren, innerhalb einer vorgegebenen numerischen Genauigkeit dieselben werden wie die Orbitale, die durch seine anschließende Diagonalisierung erhalten werden.</p>
-<p>Die Lösung der HF-Gleichungen erfolgt somit meistens mit Hilfe des Computers…</p>
+<p>Dabei bilden wir <span class="math notranslate nohighlight">\(\mathbf F[\mathbf D]\)</span> aus den <strong>neuen</strong> Orbitalen. Mit der gerade diagonalisierten Matrix wäre der Ausdruck schon im ersten Schritt bis auf Rundungsfehler null.</p>
+<p>Bisher haben wir für die Rechnung nur die Orthonormalität der beiden Spinzustände <span class="math notranslate nohighlight">\(\alpha\)</span> und <span class="math notranslate nohighlight">\(\beta\)</span> benötigt. Im <a class="reference internal" href="spin.html"><span class="std std-doc">nächsten Kapitel</span></a> untersuchen wir, welche physikalischen Größen wir mit diesen Zuständen verbinden und wie sich der Spin eines Elektrons messen lässt.</p>
+</section>
 </section>
 </section>
 
@@ -1043,13 +903,22 @@ F|i\rangle=\varepsilon_i|i\rangle
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="pauli_principle.html"
+       href="slater_determinanten.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Das Pauli-Prinzip</p>
+        <p class="prev-next-title">Die Slater-Determinante als Vielteilchenwellenfunktion</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="spin.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Spin: Einführung</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>
@@ -1069,8 +938,29 @@ F|i\rangle=\varepsilon_i|i\rangle
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slater-determinante-fur-ein-n-elektronensystem">Slater-Determinante für ein <span class="math notranslate nohighlight">\(N\)</span>-Elektronensystem</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-ci-wellenfunktion-eines-n-elektronensystems">Full-CI-Wellenfunktion eines <span class="math notranslate nohighlight">\(N\)</span>-Elektronensystems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#das-variationsproblem-fur-n-elektronen">1. Das Variationsproblem für <span class="math notranslate nohighlight">\(N\)</span> Elektronen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#die-erste-variation-der-energie">2. Die erste Variation der Energie</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#coulomb-und-austauschoperator">Coulomb- und Austauschoperator</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variation-eines-spinorbitals">Variation eines Spinorbitals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#der-fock-operator">Der Fock-Operator</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#orthonormalitat-der-spinorbitale">3. Orthonormalität der Spinorbitale</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kanonische-orbitale">4. Kanonische Orbitale</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diagonalisierung-im-besetzten-raum">Diagonalisierung im besetzten Raum</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zusammenhang-mit-der-brillouin-bedingung">Zusammenhang mit der Brillouin-Bedingung</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#orbitalenergien-und-gesamtenergie">Orbitalenergien und Gesamtenergie</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hartree-fock-gleichungen-fur-geschlossene-schalen">5. Hartree-Fock-Gleichungen für geschlossene Schalen</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#energie-der-geschlossenen-schale">Energie der geschlossenen Schale</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#darstellung-in-einer-endlichen-basis">6. Darstellung in einer endlichen Basis</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dichtematrix-und-fock-matrix">Dichtematrix und Fock-Matrix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#das-selbstkonsistente-feld">Das selbstkonsistente Feld</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 

@@ -1,0 +1,1122 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Die Slater-Determinante als Vielteilchenwellenfunktion &#8212; Quantenchemie</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=fcbad265" />
+    <link rel="stylesheet" type="text/css" href="_static/wide_v2.css?v=bfe64621" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=2b91c5f0"></script>
+    <script src="_static/doctools.js?v=888ff710"></script>
+    <script src="_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'slater_determinanten';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Die Hartree-Fock-Methode" href="hartree_fock.html" />
+    <link rel="prev" title="Das Pauli-Prinzip und die Quantenstatistik: Bosonen vs. Fermionen" href="quantenstatistik_harmonische_falle.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/gesamtenergie_logo.png" class="logo__image only-light" alt=""/>
+    <img src="_static/gesamtenergie_logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">Quantenchemie</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Quantenchemie — WS 2026
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="variational_principle.html">Das Variationsprinzip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lagrange_multipliers.html">Die Methode der Lagrange-Multiplikatoren</a></li>
+<li class="toctree-l1"><a class="reference internal" href="convergence_variational_principle.html">Über die Konvergenz des linearen Variationsprinzips: Verschachtelungs Satz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="renner_teller_example.html">Beispiel aus der aktuellen Forschung: Das NCN-Molekül und der Renner-Teller-Effekt</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quasiteilchen_correlation.html">Quasiteilchen und Korrelation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hookes_atom.html">Das Hooke-Atom: ein exakt lösbares Zweielektronenproblem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="helium_atom.html">Das Helium-Atom</a></li>
+<li class="toctree-l1"><a class="reference internal" href="correlation_hylleraas.html">Elektronenkorrelation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="molekuelorbitale.html">Ausblick: Molekülorbitale</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hartree_equation.html">Optimales Hartree-Produkt und Hartree-Gleichung</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="first_qc_code.html">Erstes Quantenchemieprogramm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hartree_minimization.html">Direkte Minimierung der Hartree-Energie und Konvergenz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="failure_hartree.html">Das Pauli-Prinzip – von Helium zu Lithium</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quantenstatistik_harmonische_falle.html">Das Pauli-Prinzip und die Quantenstatistik: Bosonen vs. Fermionen</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Die Slater-Determinante als Vielteilchenwellenfunktion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hartree_fock.html">Die Hartree-Fock-Methode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spin.html">Spin: Einführung</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bras_kets_etc.html">Spin: Formalismus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spin_and_rotations.html">Spin &amp; Rotationen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spin_measurement.html">Spinmessung</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="tensor_product.html">Zusammengesetzte Quantensysteme: Tensorprodukt</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spin_two_electrons.html">Spinzustände eines 2-Elektronensystems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pauli_principle.html">Das Pauli-Prinzip</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/rolandmitric/quantum_chemistry_2025/main?urlpath=lab/tree/./slater_determinanten.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Binder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Binder logo" src="_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="initThebeSBT()"
+  class="btn btn-sm btn-launch-thebe dropdown-item"
+  title="Launch Thebe"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-play"></i>
+  </span>
+<span class="btn__text-container">Live Code</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/rolandmitric/quantum_chemistry_2025" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/rolandmitric/quantum_chemistry_2025/edit/main/./slater_determinanten.ipynb" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/rolandmitric/quantum_chemistry_2025/issues/new?title=Issue%20on%20page%20%2Fslater_determinanten.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/slater_determinanten.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Die Slater-Determinante als Vielteilchenwellenfunktion</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spinorbitale-und-elektronenpaare">1. Spinorbitale und Elektronenpaare</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zwei-elektronen-im-selben-raumlichen-orbital">Zwei Elektronen im selben räumlichen Orbital</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#die-slater-determinante-fur-n-elektronen">2. Die Slater-Determinante für <span class="math notranslate nohighlight">\(N\)</span> Elektronen</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#entwicklung-nach-permutationen">Entwicklung nach Permutationen</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#normierung-und-uberlappung">3. Normierung und Überlappung</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uberlappung-zweier-determinanten">Überlappung zweier Determinanten</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#der-einelektronenbeitrag-zur-energie">4. Der Einelektronenbeitrag zur Energie</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coulomb-und-austauschintegrale">5. Coulomb- und Austauschintegrale</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#die-energie-einer-slater-determinante">Die Energie einer Slater-Determinante</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#der-einfluss-des-spins-auf-das-austauschintegral">Der Einfluss des Spins auf das Austauschintegral</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#der-raum-der-besetzten-spinorbitale">6. Der Raum der besetzten Spinorbitale</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#drehung-zwischen-einem-besetzten-und-einem-virtuellen-orbital">Drehung zwischen einem besetzten und einem virtuellen Orbital</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel-die-vandermonde-determinante-in-der-harmonischen-falle">Beispiel – Die Vandermonde-Determinante in der harmonischen Falle</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verallgemeinerung-auf-n-elektronen">Verallgemeinerung auf <span class="math notranslate nohighlight">\(N\)</span> Elektronen</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="die-slater-determinante-als-vielteilchenwellenfunktion">
+<h1>Die Slater-Determinante als Vielteilchenwellenfunktion<a class="headerlink" href="#die-slater-determinante-als-vielteilchenwellenfunktion" title="Permalink to this heading">#</a></h1>
+<p>Wir betrachten ein System von <span class="math notranslate nohighlight">\(N\)</span> Elektronen. Vertauschen wir zwei Elektronen, so vertauschen wir sowohl ihre Orte als auch ihre Spinzustände. Nach dem <a class="reference internal" href="failure_hartree.html"><span class="std std-doc">Pauli-Prinzip</span></a> muss die vollständige Wellenfunktion dabei ihr Vorzeichen wechseln. Bezeichnen wir die Vertauschung der Elektronen <span class="math notranslate nohighlight">\(k\)</span> und <span class="math notranslate nohighlight">\(l\)</span> mit <span class="math notranslate nohighlight">\(\hat P_{kl}\)</span>, so gilt</p>
+<div class="math notranslate nohighlight">
+\[
+\hat P_{kl}\Psi=-\Psi.
+\]</div>
+<p>Wir wollen diese <strong>Antisymmetrie</strong> schon beim Aufbau der Wellenfunktion berücksichtigen. Dazu nutzen wir eine bekannte Eigenschaft der Determinante. Beim Vertauschen zweier Zeilen ändert sie ihr Vorzeichen.</p>
+<section id="spinorbitale-und-elektronenpaare">
+<h2>1. Spinorbitale und Elektronenpaare<a class="headerlink" href="#spinorbitale-und-elektronenpaare" title="Permalink to this heading">#</a></h2>
+<p>Im <a class="reference internal" href="failure_hartree.html"><span class="std std-doc">Kapitel über das Pauli-Prinzip</span></a> haben wir die beiden orthogonalen Spinzustände <span class="math notranslate nohighlight">\(\alpha\)</span> und <span class="math notranslate nohighlight">\(\beta\)</span> kennengelernt. Wir wählen sie als Basis des zweidimensionalen komplexen Spinraums <span class="math notranslate nohighlight">\(\mathbb C^2\)</span>. In dieser Basis haben die beiden Zustände die Darstellung</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\alpha=\begin{pmatrix}1\\0\end{pmatrix},\qquad
+\beta=\begin{pmatrix}0\\1\end{pmatrix}.
+\end{split}\]</div>
+<p>Aus einem normierten räumlichen Orbital <span class="math notranslate nohighlight">\(\varphi_p(\mathbf r)\)</span> können wir damit zwei <strong>Spinorbitale</strong> bilden,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\chi_{p\alpha}(\mathbf r)&amp;=\varphi_p(\mathbf r)\,\alpha
+=\begin{pmatrix}\varphi_p(\mathbf r)\\0\end{pmatrix},\\[4pt]
+\chi_{p\beta}(\mathbf r)&amp;=\varphi_p(\mathbf r)\,\beta
+=\begin{pmatrix}0\\\varphi_p(\mathbf r)\end{pmatrix}.
+\end{aligned}
+\end{split}\]</div>
+<p>Ein Spinorbital ordnet also jedem Ort <span class="math notranslate nohighlight">\(\mathbf r\)</span> einen Vektor mit zwei Komponenten zu. Um das Skalarprodukt zweier Spinorbitale zu berechnen, bilden wir an jedem Ort das Skalarprodukt der beiden Vektoren und integrieren das Ergebnis über den Raum,</p>
+<div class="math notranslate nohighlight">
+\[
+\langle\chi_i|\chi_j\rangle
+=\int \chi_i^\dagger(\mathbf r)\,\chi_j(\mathbf r)\,d^3r.
+\]</div>
+<p>Dabei bezeichnet <span class="math notranslate nohighlight">\(\dagger\)</span> die Transposition mit anschließender komplexer Konjugation. Für die beiden Basisvektoren gilt zum Beispiel</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\langle\alpha|\beta\rangle=\alpha^\dagger\beta
+=\begin{pmatrix}1&amp;0\end{pmatrix}\begin{pmatrix}0\\1\end{pmatrix}=0.
+\end{split}\]</div>
+<p>Für unsere beiden Spinorbitale lässt sich das Skalarprodukt in einen Orts- und einen Spinanteil zerlegen,</p>
+<div class="math notranslate nohighlight">
+\[
+\langle\chi_{p\alpha}|\chi_{p\beta}\rangle
+=\underbrace{\int|\varphi_p(\mathbf r)|^2\,d^3r}_{1}
+\underbrace{\langle\alpha|\beta\rangle}_{0}=0.
+\]</div>
+<p>Obwohl beide Spinorbitale dieselbe Ortsfunktion enthalten, sind sie orthogonal.</p>
+<section id="zwei-elektronen-im-selben-raumlichen-orbital">
+<h3>Zwei Elektronen im selben räumlichen Orbital<a class="headerlink" href="#zwei-elektronen-im-selben-raumlichen-orbital" title="Permalink to this heading">#</a></h3>
+<p>Wir schreiben der Kürze halber <span class="math notranslate nohighlight">\(\chi_1=\varphi_p\alpha\)</span> und <span class="math notranslate nohighlight">\(\chi_2=\varphi_p\beta\)</span>. Im Produkt <span class="math notranslate nohighlight">\(\chi_1(1)\chi_2(2)\)</span> bezeichnet der untere Index das Spinorbital und die Zahl in Klammern das Elektron. Damit gilt</p>
+<div class="math notranslate nohighlight">
+\[
+\chi_1(1)\chi_2(2)
+=\varphi_p(\mathbf r_1)\varphi_p(\mathbf r_2)\,(\alpha\otimes\beta).
+\]</div>
+<p>Im Tensorprodukt <span class="math notranslate nohighlight">\(\alpha\otimes\beta\)</span> gehört der erste Spinvektor zu Elektron 1 und der zweite zu Elektron 2. Wie im Pauli-Kapitel schreiben wir dafür kurz <span class="math notranslate nohighlight">\(\alpha\beta\)</span>. Vertauschen wir die beiden Elektronen, so geht <span class="math notranslate nohighlight">\(\alpha\beta\)</span> in <span class="math notranslate nohighlight">\(\beta\alpha\)</span> über.</p>
+<p>Bilden wir die normierte Differenz der beiden Produktzustände, so erhalten wir</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\Psi(1,2)
+&amp;=\frac{1}{\sqrt{2}}\big[\chi_1(1)\chi_2(2)-\chi_2(1)\chi_1(2)\big]\\
+&amp;=\varphi_p(\mathbf r_1)\varphi_p(\mathbf r_2)
+\frac{\alpha\beta-\beta\alpha}{\sqrt{2}}.
+\end{aligned}
+\end{split}\]</div>
+<p>Wir erkennen den <strong>Singulettzustand</strong> des Elektronenpaares wieder. Die Ortsfunktion ist symmetrisch, der Spinzustand antisymmetrisch. Die Differenz der beiden Produkte können wir auch als Determinante schreiben,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\Psi(1,2)=\frac{1}{\sqrt{2}}
+\begin{vmatrix}
+\chi_1(1)&amp;\chi_2(1)\\
+\chi_1(2)&amp;\chi_2(2)
+\end{vmatrix}.
+\end{split}\]</div>
+<p>Diese Schreibweise lässt sich unmittelbar auf mehr als zwei Elektronen übertragen.</p>
+</section>
+</section>
+<section id="die-slater-determinante-fur-n-elektronen">
+<h2>2. Die Slater-Determinante für <span class="math notranslate nohighlight">\(N\)</span> Elektronen<a class="headerlink" href="#die-slater-determinante-fur-n-elektronen" title="Permalink to this heading">#</a></h2>
+<p>Wir wählen <span class="math notranslate nohighlight">\(N\)</span> orthonormale Spinorbitale <span class="math notranslate nohighlight">\(\chi_1,\ldots,\chi_N\)</span>. Jedes Elektron erhält eine Zeile und jedes besetzte Spinorbital eine Spalte. So entsteht die <strong>Slater-Determinante</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\Psi(1,\ldots,N)=\frac{1}{\sqrt{N!}}
+\begin{vmatrix}
+\chi_1(1)&amp;\chi_2(1)&amp;\cdots&amp;\chi_N(1)\\
+\chi_1(2)&amp;\chi_2(2)&amp;\cdots&amp;\chi_N(2)\\
+\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\
+\chi_1(N)&amp;\chi_2(N)&amp;\cdots&amp;\chi_N(N)
+\end{vmatrix}.
+\end{split}\]</div>
+<p>Die Determinante ist eine Kurzschreibweise für eine Summe von Produktzuständen. Wie beim Elektronenpaar bilden wir in jedem Produkt das Tensorprodukt der Zustände in der Reihenfolge der Elektronen <span class="math notranslate nohighlight">\(1,\ldots,N\)</span>.</p>
+<p>Die <strong>Zeile</strong> <span class="math notranslate nohighlight">\(k\)</span> enthält alle Spinorbitale für das Elektron <span class="math notranslate nohighlight">\(k\)</span>. Vertauschen wir zwei Elektronen, so vertauschen wir die entsprechenden Zeilen und erhalten das geforderte Minuszeichen. Ein bestimmtes Spinorbital können wir keinem einzelnen Elektron zuordnen.</p>
+<p>Jede <strong>Spalte</strong> steht für ein besetztes Spinorbital. Besetzen wir dasselbe Spinorbital zweimal, so werden zwei Spalten gleich und die Wellenfunktion verschwindet identisch. Zu einem räumlichen Orbital <span class="math notranslate nohighlight">\(\varphi_p\)</span> können wir die beiden unabhängigen Spinorbitale <span class="math notranslate nohighlight">\(\varphi_p\alpha\)</span> und <span class="math notranslate nohighlight">\(\varphi_p\beta\)</span> bilden. Da der Spinraum zweidimensional ist, wäre jedes weitere Spinorbital mit derselben Ortsfunktion eine Linearkombination dieser beiden. Die Spalten wären dann linear abhängig. Ein räumliches Orbital kann also <strong>höchstens zwei Elektronen</strong> aufnehmen.</p>
+<p>Jede Slater-Determinante ist antisymmetrisch. Auch eine Linearkombination verschiedener Slater-Determinanten ist antisymmetrisch. Im Allgemeinen lässt sich eine solche Linearkombination jedoch nicht durch eine einzige Determinante darstellen.</p>
+<section id="entwicklung-nach-permutationen">
+<h3>Entwicklung nach Permutationen<a class="headerlink" href="#entwicklung-nach-permutationen" title="Permalink to this heading">#</a></h3>
+<p>Beim Ausmultiplizieren der Determinante wählen wir aus jeder Zeile genau ein Element und verwenden jede Spalte genau einmal. Sei <span class="math notranslate nohighlight">\(P(k)\)</span> die Nummer der Spalte, die wir in der Zeile <span class="math notranslate nohighlight">\(k\)</span> auswählen. Jede Permutation <span class="math notranslate nohighlight">\(P\)</span> der Zahlen <span class="math notranslate nohighlight">\(1,\ldots,N\)</span> liefert uns ein Produkt</p>
+<div class="math notranslate nohighlight">
+\[
+\Phi_P=\chi_{P(1)}(1)\chi_{P(2)}(2)\cdots\chi_{P(N)}(N).
+\]</div>
+<p>Das Vorzeichen <span class="math notranslate nohighlight">\(\operatorname{sgn}(P)\)</span> ist <span class="math notranslate nohighlight">\(+1\)</span> für eine gerade und <span class="math notranslate nohighlight">\(-1\)</span> für eine ungerade Anzahl von Vertauschungen, die von der ursprünglichen Reihenfolge zur Permutation <span class="math notranslate nohighlight">\(P\)</span> führen. Bezeichnen wir die Menge aller Permutationen mit <span class="math notranslate nohighlight">\(S_N\)</span>, so können wir schreiben</p>
+<div class="math notranslate nohighlight">
+\[
+\Psi=\frac{1}{\sqrt{N!}}\sum_{P\in S_N}\operatorname{sgn}(P)\,\Phi_P.
+\]</div>
+<p>Schon bei zehn Elektronen enthält die Summe <span class="math notranslate nohighlight">\(10!=3\,628\,800\)</span> Produkte. Für einen Erwartungswert müssten wir zunächst jedes Produkt mit jedem anderen kombinieren. Die Orthogonalität der Spinorbitale vereinfacht diese Rechnung ganz erheblich.</p>
+</section>
+</section>
+<section id="normierung-und-uberlappung">
+<h2>3. Normierung und Überlappung<a class="headerlink" href="#normierung-und-uberlappung" title="Permalink to this heading">#</a></h2>
+<p>Das Skalarprodukt zweier Produktzustände ist das Produkt der Skalarprodukte der einzelnen Faktoren. Für die beiden Spinzustände <span class="math notranslate nohighlight">\(\alpha\beta\)</span> und <span class="math notranslate nohighlight">\(\beta\alpha\)</span> aus Abschnitt 1 erhalten wir zum Beispiel</p>
+<div class="math notranslate nohighlight">
+\[
+\langle\alpha\beta|\beta\alpha\rangle
+=\langle\alpha|\beta\rangle\,\langle\beta|\alpha\rangle=0.
+\]</div>
+<p>Dieselbe Regel wenden wir auf die Produktzustände <span class="math notranslate nohighlight">\(\Phi_P\)</span> und <span class="math notranslate nohighlight">\(\Phi_Q\)</span> an. Für jedes Elektron <span class="math notranslate nohighlight">\(k\)</span> bilden wir das Skalarprodukt der beiden Spinorbitale, die ihm die Permutationen <span class="math notranslate nohighlight">\(P\)</span> und <span class="math notranslate nohighlight">\(Q\)</span> zuordnen. Wegen der Orthonormalität der Spinorbitale folgt</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\langle\Phi_P|\Phi_Q\rangle
+&amp;=\prod_{k=1}^N\langle\chi_{P(k)}|\chi_{Q(k)}\rangle\\
+&amp;=\prod_{k=1}^N\delta_{P(k),Q(k)}=\delta_{PQ}.
+\end{aligned}
+\end{split}\]</div>
+<p>Bereits eine einzige Stelle, an der sich die beiden Permutationen unterscheiden, lässt das gesamte Produkt verschwinden. Bei der Normierung der Determinante bleiben also von den <span class="math notranslate nohighlight">\((N!)^2\)</span> Termen nur die <span class="math notranslate nohighlight">\(N!\)</span> Beiträge mit <span class="math notranslate nohighlight">\(P=Q\)</span> übrig. In jedem dieser Beiträge wird das Vorzeichen quadriert,</p>
+<div class="math notranslate nohighlight">
+\[
+\langle\Psi|\Psi\rangle
+=\frac{1}{N!}\sum_{P,Q}\operatorname{sgn}(P)\operatorname{sgn}(Q)\,\delta_{PQ}
+=\frac{1}{N!}\sum_P 1=1.
+\]</div>
+<p>Damit ist der Vorfaktor <span class="math notranslate nohighlight">\(1/\sqrt{N!}\)</span> für orthonormale Spinorbitale erklärt.</p>
+<section id="uberlappung-zweier-determinanten">
+<h3>Überlappung zweier Determinanten<a class="headerlink" href="#uberlappung-zweier-determinanten" title="Permalink to this heading">#</a></h3>
+<p>Wir bilden nun zwei Determinanten aus den Spinorbitalen <span class="math notranslate nohighlight">\(\chi_1,\ldots,\chi_N\)</span> bzw. <span class="math notranslate nohighlight">\(\eta_1,\ldots,\eta_N\)</span>. Wir behalten zunächst in beiden Determinanten den Vorfaktor <span class="math notranslate nohighlight">\(1/\sqrt{N!}\)</span> bei und bezeichnen sie kurz mit <span class="math notranslate nohighlight">\(\Psi[\chi]\)</span> und <span class="math notranslate nohighlight">\(\Psi[\eta]\)</span>. Mit den Überlappungen <span class="math notranslate nohighlight">\(S_{ij}=\langle\chi_i|\eta_j\rangle\)</span> erhalten wir</p>
+<div class="math notranslate nohighlight">
+\[
+\langle\Psi[\chi]|\Psi[\eta]\rangle
+=\frac{1}{N!}\sum_{P,Q}
+\operatorname{sgn}(P)\operatorname{sgn}(Q)
+\prod_{k=1}^N S_{P(k),Q(k)}.
+\]</div>
+<p>Halten wir <span class="math notranslate nohighlight">\(P\)</span> fest und ordnen die Faktoren nach ihrem ersten Index <span class="math notranslate nohighlight">\(i=P(k)\)</span>. Zum Index <span class="math notranslate nohighlight">\(i\)</span> gehört jetzt der zweite Index <span class="math notranslate nohighlight">\(Q(P^{-1}(i))\)</span>. Wir nennen diese Permutation <span class="math notranslate nohighlight">\(R=Q\circ P^{-1}\)</span>. Ihr Vorzeichen ist das Produkt der Vorzeichen von <span class="math notranslate nohighlight">\(P\)</span> und <span class="math notranslate nohighlight">\(Q\)</span>.</p>
+<p>Wenn <span class="math notranslate nohighlight">\(Q\)</span> alle Permutationen durchläuft, tut das auch <span class="math notranslate nohighlight">\(R\)</span>. Die Summe über <span class="math notranslate nohighlight">\(Q\)</span> liefert also für jedes <span class="math notranslate nohighlight">\(P\)</span> denselben Ausdruck. Die <span class="math notranslate nohighlight">\(N!\)</span> gleichen Beiträge heben den Vorfaktor <span class="math notranslate nohighlight">\(1/N!\)</span> auf. Übrig bleibt die Determinante der Überlappungsmatrix,</p>
+<div class="math notranslate nohighlight">
+\[
+\boxed{\langle\Psi[\chi]|\Psi[\eta]\rangle
+=\sum_R\operatorname{sgn}(R)\prod_{i=1}^N S_{i,R(i)}
+=\det\mathbf S.}
+\]</div>
+<p>Zwei Folgerungen sind für die weitere Rechnung nützlich.</p>
+<p><strong>Nichtorthogonale Spinorbitale.</strong> Setzen wir dieselbe Liste auf beiden Seiten ein, erhalten wir mit <span class="math notranslate nohighlight">\(S_{ij}=\langle\chi_i|\chi_j\rangle\)</span> die Norm zum Quadrat. Für zwei einzeln normierte Spinorbitale mit der Überlappung <span class="math notranslate nohighlight">\(S_{12}=\langle\chi_1|\chi_2\rangle\)</span> finden wir zum Beispiel</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\langle\Psi|\Psi\rangle=
+\begin{vmatrix}1&amp;S_{12}\\S_{12}^*&amp;1\end{vmatrix}
+=1-|S_{12}|^2.
+\end{split}\]</div>
+<p>Bei linear unabhängigen Spinorbitalen können wir die Wellenfunktion durch Division durch <span class="math notranslate nohighlight">\(\sqrt{\det\mathbf S}\)</span> normieren.</p>
+<p><strong>Unterschiedliche Besetzungen.</strong> Entnehmen wir beide Listen demselben orthonormalen Satz von Spinorbitalen und ersetzen in der zweiten Liste ein besetztes Spinorbital durch ein bisher unbesetztes, so enthält <span class="math notranslate nohighlight">\(\mathbf S\)</span> eine Spalte aus Nullen. Die beiden Determinanten sind orthogonal.</p>
+</section>
+</section>
+<section id="der-einelektronenbeitrag-zur-energie">
+<h2>4. Der Einelektronenbeitrag zur Energie<a class="headerlink" href="#der-einelektronenbeitrag-zur-energie" title="Permalink to this heading">#</a></h2>
+<p>Wir betrachten den elektronischen Hamiltonoperator für festgehaltene Kerne in atomaren Einheiten,</p>
+<div class="math notranslate nohighlight">
+\[
+\hat H=\sum_{k=1}^N\hat h(k)+\sum_{k&lt;l}\frac{1}{r_{kl}},
+\qquad
+\hat h(k)=-\frac12\nabla_k^2-\sum_A\frac{Z_A}{|\mathbf r_k-\mathbf R_A|}.
+\]</div>
+<p>Hier sind <span class="math notranslate nohighlight">\(Z_A\)</span> und <span class="math notranslate nohighlight">\(\mathbf R_A\)</span> die Ladungszahl und der Ort des Kerns <span class="math notranslate nohighlight">\(A\)</span>. Die Abstoßung der Kerne ist bei gegebener Geometrie konstant und wird zur elektronischen Energie addiert, wenn wir die Gesamtenergie eines Moleküls berechnen.</p>
+<p>Wir verwenden wieder <strong>orthonormale Spinorbitale</strong> und schreiben <span class="math notranslate nohighlight">\(\langle\hat A\rangle=\langle\Psi|\hat A|\Psi\rangle\)</span> für den Erwartungswert eines Operators. Die Indizes <span class="math notranslate nohighlight">\(k,l\)</span> bezeichnen Elektronen, die Indizes <span class="math notranslate nohighlight">\(i,j\)</span> besetzte Spinorbitale.</p>
+<p>Vertauschen wir die Elektronen <span class="math notranslate nohighlight">\(1\)</span> und <span class="math notranslate nohighlight">\(k\)</span>, so geht <span class="math notranslate nohighlight">\(\hat h(1)\)</span> in <span class="math notranslate nohighlight">\(\hat h(k)\)</span> über. Die Wellenfunktion wechselt bei dieser Vertauschung ihr Vorzeichen. Im Erwartungswert heben sich die beiden Minuszeichen auf,</p>
+<div class="math notranslate nohighlight">
+\[
+\langle\Psi|\hat h(k)|\Psi\rangle
+=\langle\hat P_{1k}\Psi|\hat h(1)|\hat P_{1k}\Psi\rangle
+=\langle\Psi|\hat h(1)|\Psi\rangle.
+\]</div>
+<p>Folglich liefern alle Elektronen denselben Beitrag,</p>
+<div class="math notranslate nohighlight">
+\[
+\left\langle\sum_{k=1}^N\hat h(k)\right\rangle
+=N\langle\hat h(1)\rangle.
+\]</div>
+<p>Der Operator <span class="math notranslate nohighlight">\(\hat h\)</span> wirkt nur auf den Ortsanteil der Spinorbitale. Für die Einelektronenintegrale gilt daher</p>
+<div class="math notranslate nohighlight">
+\[
+h_{ij}=\langle\chi_i|\hat h|\chi_j\rangle
+=\int\chi_i^\dagger(\mathbf r)\,\hat h\,\chi_j(\mathbf r)\,d^3r.
+\]</div>
+<p>Für zwei Spinorbitale <span class="math notranslate nohighlight">\(\varphi_p\alpha\)</span> und <span class="math notranslate nohighlight">\(\varphi_q\beta\)</span> verschwindet dieses Matrixelement wegen <span class="math notranslate nohighlight">\(\langle\alpha|\beta\rangle=0\)</span>. Haben beide denselben Spinzustand, so bleibt das räumliche Integral <span class="math notranslate nohighlight">\(\langle\varphi_p|\hat h|\varphi_q\rangle\)</span>.</p>
+<p>Im Matrixelement zwischen <span class="math notranslate nohighlight">\(\Phi_P\)</span> und <span class="math notranslate nohighlight">\(\Phi_Q\)</span> wirkt <span class="math notranslate nohighlight">\(\hat h(1)\)</span> nur auf das erste Elektron. Für alle übrigen Elektronen erhalten wir dieselben Skalarprodukte wie bei der Normierung,</p>
+<div class="math notranslate nohighlight">
+\[
+\langle\Phi_P|\hat h(1)|\Phi_Q\rangle
+=h_{P(1),Q(1)}\prod_{k=2}^N\delta_{P(k),Q(k)}.
+\]</div>
+<p>Die beiden Permutationen müssen an den Stellen <span class="math notranslate nohighlight">\(2,\ldots,N\)</span> übereinstimmen. Für die erste Stelle bleibt dann auf beiden Seiten dieselbe Spaltennummer übrig. Es gilt also wieder <span class="math notranslate nohighlight">\(P=Q\)</span>.</p>
+<p>Halten wir <span class="math notranslate nohighlight">\(P(1)=i\)</span> fest, so können wir die restlichen <span class="math notranslate nohighlight">\(N-1\)</span> Spalten auf <span class="math notranslate nohighlight">\((N-1)!\)</span> Arten anordnen. Damit ergibt sich</p>
+<div class="math notranslate nohighlight">
+\[
+\langle\hat h(1)\rangle
+=\frac{1}{N!}\sum_P h_{P(1),P(1)}
+=\frac{(N-1)!}{N!}\sum_{i=1}^N h_{ii}
+=\frac1N\sum_{i=1}^N h_{ii}.
+\]</div>
+<p>Für ein einzelnes Elektron erhalten wir also den Mittelwert über alle besetzten Spinorbitale. Summieren wir über die Elektronen, so tritt jedes besetzte Spinorbital genau einmal auf,</p>
+<div class="math notranslate nohighlight">
+\[
+\boxed{\left\langle\sum_{k=1}^N\hat h(k)\right\rangle=\sum_{i=1}^N h_{ii}.}
+\]</div>
+</section>
+<section id="coulomb-und-austauschintegrale">
+<h2>5. Coulomb- und Austauschintegrale<a class="headerlink" href="#coulomb-und-austauschintegrale" title="Permalink to this heading">#</a></h2>
+<p>Für die Elektronenabstoßung genügt es aus demselben Symmetrieargument, ein einziges Paar von Elektronen zu betrachten. Bei <span class="math notranslate nohighlight">\(N\geq 2\)</span> Elektronen gibt es <span class="math notranslate nohighlight">\(N(N-1)/2\)</span> solche Paare,</p>
+<div class="math notranslate nohighlight">
+\[
+\left\langle\sum_{k&lt;l}\frac{1}{r_{kl}}\right\rangle
+=\frac{N(N-1)}{2}\left\langle\frac{1}{r_{12}}\right\rangle.
+\]</div>
+<p>Der Operator <span class="math notranslate nohighlight">\(1/r_{12}\)</span> wirkt nur auf die Ortskoordinaten der ersten beiden Elektronen. Im Matrixelement zwischen <span class="math notranslate nohighlight">\(\Phi_P\)</span> und <span class="math notranslate nohighlight">\(\Phi_Q\)</span> bilden wir daher zunächst die Skalarprodukte der Spinorbitale für die Elektronen <span class="math notranslate nohighlight">\(3,\ldots,N\)</span>. Die beiden Permutationen müssen jetzt nur noch an den Stellen <span class="math notranslate nohighlight">\(3,\ldots,N\)</span> übereinstimmen. Setzen wir <span class="math notranslate nohighlight">\(P(1)=i\)</span> und <span class="math notranslate nohighlight">\(P(2)=j\)</span>, so bleiben für die ersten beiden Stellen von <span class="math notranslate nohighlight">\(Q\)</span> genau <strong>zwei Möglichkeiten</strong>.</p>
+<p>Für <span class="math notranslate nohighlight">\(Q(1)=i\)</span> und <span class="math notranslate nohighlight">\(Q(2)=j\)</span> erhalten wir das <strong>Coulomb-Integral</strong></p>
+<div class="math notranslate nohighlight">
+\[
+J_{ij}=\left\langle\chi_i(1)\chi_j(2)\left|
+\frac{1}{r_{12}}\right|\chi_i(1)\chi_j(2)\right\rangle.
+\]</div>
+<p>Für <span class="math notranslate nohighlight">\(Q(1)=j\)</span> und <span class="math notranslate nohighlight">\(Q(2)=i\)</span> erhalten wir das <strong>Austauschintegral</strong></p>
+<div class="math notranslate nohighlight">
+\[
+K_{ij}=\left\langle\chi_i(1)\chi_j(2)\left|
+\frac{1}{r_{12}}\right|\chi_j(1)\chi_i(2)\right\rangle.
+\]</div>
+<p>Im zweiten Fall unterscheiden sich <span class="math notranslate nohighlight">\(P\)</span> und <span class="math notranslate nohighlight">\(Q\)</span> durch genau eine Vertauschung. Die beiden Vorzeichen sind daher entgegengesetzt. Für festes <span class="math notranslate nohighlight">\(P\)</span> erhalten wir zusammen den Beitrag <span class="math notranslate nohighlight">\(J_{ij}-K_{ij}\)</span>.</p>
+<section id="die-energie-einer-slater-determinante">
+<h3>Die Energie einer Slater-Determinante<a class="headerlink" href="#die-energie-einer-slater-determinante" title="Permalink to this heading">#</a></h3>
+<p>Zu jedem geordneten Paar <span class="math notranslate nohighlight">\(i,j\)</span> mit <span class="math notranslate nohighlight">\(i\ne j\)</span> gehören <span class="math notranslate nohighlight">\((N-2)!\)</span> Anordnungen der übrigen Spalten. Wir finden</p>
+<div class="math notranslate nohighlight">
+\[
+\left\langle\frac{1}{r_{12}}\right\rangle
+=\frac{(N-2)!}{N!}\sum_{i\ne j}(J_{ij}-K_{ij})
+=\frac{1}{N(N-1)}\sum_{i\ne j}(J_{ij}-K_{ij}).
+\]</div>
+<p>Multiplizieren wir mit der Anzahl der Elektronenpaare, so bleibt der Faktor <span class="math notranslate nohighlight">\(1/2\)</span>. In der Summe über die Spinorbitale kommen sowohl <span class="math notranslate nohighlight">\((i,j)\)</span> als auch <span class="math notranslate nohighlight">\((j,i)\)</span> vor. Beide Beiträge sind gleich, wie wir durch Vertauschen der Elektronen <span class="math notranslate nohighlight">\(1\)</span> und <span class="math notranslate nohighlight">\(2\)</span> sehen. Für die elektronische Energie erhalten wir damit</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\boxed{
+\begin{aligned}
+E[\Psi]&amp;=\sum_{i=1}^N h_{ii}+\sum_{i&lt;j}(J_{ij}-K_{ij})\\
+&amp;=\sum_{i=1}^N h_{ii}+\frac12\sum_{i,j=1}^N(J_{ij}-K_{ij}).
+\end{aligned}}
+\end{split}\]</div>
+<p>In der zweiten Zeile haben wir auch die Terme mit <span class="math notranslate nohighlight">\(i=j\)</span> zugelassen. Setzen wir dasselbe Spinorbital an allen vier Stellen ein, sind die beiden Integrale identisch. Wegen <span class="math notranslate nohighlight">\(J_{ii}=K_{ii}\)</span> hebt sich die Coulomb-Wechselwirkung jedes Spinorbitals mit sich selbst genau auf.</p>
+</section>
+<section id="der-einfluss-des-spins-auf-das-austauschintegral">
+<h3>Der Einfluss des Spins auf das Austauschintegral<a class="headerlink" href="#der-einfluss-des-spins-auf-das-austauschintegral" title="Permalink to this heading">#</a></h3>
+<p>Betrachten wir zunächst zwei Spinorbitale <span class="math notranslate nohighlight">\(\chi_i=\varphi_p\alpha\)</span> und <span class="math notranslate nohighlight">\(\chi_j=\varphi_q\beta\)</span>. Die beiden Produktzustände im Austauschintegral lauten</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\chi_i(1)\chi_j(2)&amp;=\varphi_p(\mathbf r_1)\varphi_q(\mathbf r_2)\,\alpha\beta,\\
+\chi_j(1)\chi_i(2)&amp;=\varphi_q(\mathbf r_1)\varphi_p(\mathbf r_2)\,\beta\alpha.
+\end{aligned}
+\end{split}\]</div>
+<p>Da <span class="math notranslate nohighlight">\(1/r_{12}\)</span> nur von den Orten abhängt, können wir das Skalarprodukt der Spinzustände vor das räumliche Integral ziehen. Wir bezeichnen die beiden räumlichen Integrale mit</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+(pp|qq)&amp;=\iint\frac{|\varphi_p(\mathbf r_1)|^2\,|\varphi_q(\mathbf r_2)|^2}{r_{12}}\,
+d^3r_1\,d^3r_2,\\
+(pq|qp)&amp;=\iint\frac{\varphi_p^*(\mathbf r_1)\varphi_q(\mathbf r_1)\,
+\varphi_q^*(\mathbf r_2)\varphi_p(\mathbf r_2)}{r_{12}}\,
+d^3r_1\,d^3r_2.
+\end{aligned}
+\end{split}\]</div>
+<p>Im Coulomb-Integral bilden wir das Skalarprodukt von <span class="math notranslate nohighlight">\(\alpha\beta\)</span> mit sich selbst. Im Austauschintegral bilden wir das Skalarprodukt von <span class="math notranslate nohighlight">\(\alpha\beta\)</span> mit <span class="math notranslate nohighlight">\(\beta\alpha\)</span>. Wie wir in Abschnitt 3 gesehen haben, sind diese beiden Zustände orthogonal. Damit erhalten wir</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+J_{ij}&amp;=(pp|qq)\,\langle\alpha\beta|\alpha\beta\rangle=(pp|qq),\\
+K_{ij}&amp;=(pq|qp)\,\langle\alpha\beta|\beta\alpha\rangle=0.
+\end{aligned}
+\end{split}\]</div>
+<p>Besetzen wir nun zwei verschiedene räumliche Orbitale mit demselben Spinzustand <span class="math notranslate nohighlight">\(\alpha\)</span>, so bleibt <span class="math notranslate nohighlight">\(\alpha\alpha\)</span> bei der Vertauschung unverändert. Wegen <span class="math notranslate nohighlight">\(\langle\alpha\alpha|\alpha\alpha\rangle=1\)</span> erhalten wir</p>
+<div class="math notranslate nohighlight">
+\[
+J_{ij}=(pp|qq),\qquad K_{ij}=(pq|qp).
+\]</div>
+<p>Dasselbe gilt für <span class="math notranslate nohighlight">\(\beta\beta\)</span>. Auch für orthogonale räumliche Orbitale kann das Austauschintegral von null verschieden sein. Der Faktor <span class="math notranslate nohighlight">\(1/r_{12}\)</span> verknüpft die beiden Ortsintegrationen, sodass wir das Integral nicht in ein Produkt zweier Überlappungen zerlegen können.</p>
+<p>Kehren wir zum Elektronenpaar vom Anfang zurück. Die beiden Spinorbitale <span class="math notranslate nohighlight">\(\varphi_p\alpha\)</span> und <span class="math notranslate nohighlight">\(\varphi_p\beta\)</span> haben dieselbe Ortsfunktion, aber orthogonale Spinzustände. Das Austauschintegral verschwindet also. Mit <span class="math notranslate nohighlight">\(h_{pp}=\langle\varphi_p|\hat h|\varphi_p\rangle\)</span> ergibt sich</p>
+<div class="math notranslate nohighlight">
+\[
+E=2h_{pp}+(pp|pp).
+\]</div>
+<p>Der Coulomb-Beitrag bleibt hier erhalten, denn wir haben zwei verschiedene Spinorbitale besetzt. Dies ist genau der Energieausdruck, den wir bei der <a class="reference internal" href="hartree_equation.html"><span class="std std-doc">Herleitung der Hartree-Gleichung</span></a> für zwei Elektronen im selben räumlichen Orbital verwendet haben.</p>
+</section>
+</section>
+<section id="der-raum-der-besetzten-spinorbitale">
+<h2>6. Der Raum der besetzten Spinorbitale<a class="headerlink" href="#der-raum-der-besetzten-spinorbitale" title="Permalink to this heading">#</a></h2>
+<p>Zur Bestimmung der Energie haben wir bisher die Spinorbitale als gegeben vorausgesetzt. Für eine Variation der Energie ist es nun wichtig, welche Änderungen der Orbitale tatsächlich zu einer anderen Vielteilchenwellenfunktion führen.</p>
+<p>Wir bilden zunächst aus den besetzten Spinorbitalen neue Linearkombinationen,</p>
+<div class="math notranslate nohighlight">
+\[
+\widetilde\chi_i=\sum_{j=1}^N\chi_j U_{ji}.
+\]</div>
+<p>Die Matrix <span class="math notranslate nohighlight">\(\mathbf U\)</span> sei unitär, also <span class="math notranslate nohighlight">\(\mathbf U^\dagger\mathbf U=\mathbf 1\)</span>. Die neuen Spinorbitale bleiben damit orthonormal,</p>
+<div class="math notranslate nohighlight">
+\[
+\langle\widetilde\chi_i|\widetilde\chi_j\rangle
+=(\mathbf U^\dagger\mathbf U)_{ij}=\delta_{ij}.
+\]</div>
+<p>Um die beiden Slater-Determinanten <span class="math notranslate nohighlight">\(\Psi\)</span> und <span class="math notranslate nohighlight">\(\widetilde\Psi\)</span> zu vergleichen, nutzen wir die Überlappungsformel aus Abschnitt 3. Die Überlappung eines ursprünglichen mit einem neuen Spinorbital ist</p>
+<div class="math notranslate nohighlight">
+\[
+S_{ij}=\langle\chi_i|\widetilde\chi_j\rangle
+=\sum_{k=1}^N\langle\chi_i|\chi_k\rangle U_{kj}
+=U_{ij}.
+\]</div>
+<p>Damit gilt <span class="math notranslate nohighlight">\(\langle\Psi|\widetilde\Psi\rangle=\det\mathbf U\)</span>. Wegen <span class="math notranslate nohighlight">\(|\det\mathbf U|^2=\det(\mathbf U^\dagger\mathbf U)=1\)</span> hat die Überlappung der beiden normierten Zustände den Betrag eins. Die Wellenfunktionen unterscheiden sich also höchstens um einen Phasenfaktor,</p>
+<div class="math notranslate nohighlight">
+\[
+\widetilde\Psi=(\det\mathbf U)\,\Psi.
+\]</div>
+<p>Die Energie und alle anderen Erwartungswerte bleiben unverändert. <strong>Jede Orthonormalbasis desselben besetzten Unterraums beschreibt denselben physikalischen Zustand.</strong></p>
+<section id="drehung-zwischen-einem-besetzten-und-einem-virtuellen-orbital">
+<h3>Drehung zwischen einem besetzten und einem virtuellen Orbital<a class="headerlink" href="#drehung-zwischen-einem-besetzten-und-einem-virtuellen-orbital" title="Permalink to this heading">#</a></h3>
+<p>Wir ergänzen die besetzten Spinorbitale zu einem orthonormalen Satz und bezeichnen die unbesetzten Orbitale als <strong>virtuelle Orbitale</strong>. Nun ersetzen wir in der Determinante nur die Spalte <span class="math notranslate nohighlight">\(i\)</span> durch eine Linearkombination des besetzten Spinorbitals <span class="math notranslate nohighlight">\(\chi_i\)</span> mit einem virtuellen Spinorbital <span class="math notranslate nohighlight">\(\chi_a\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+\chi_i(\theta)=\chi_i\cos\theta+\chi_a\sin\theta.
+\]</div>
+<p>Diese Funktion ist normiert und zu allen übrigen besetzten Spinorbitalen orthogonal. Wegen der Linearität der Determinante in jeder Spalte gilt</p>
+<div class="math notranslate nohighlight">
+\[
+\Psi(\theta)=\Psi\cos\theta+\Psi_i^a\sin\theta.
+\]</div>
+<p>Dabei entsteht <span class="math notranslate nohighlight">\(\Psi_i^a\)</span> aus <span class="math notranslate nohighlight">\(\Psi\)</span> durch Ersetzen von <span class="math notranslate nohighlight">\(\chi_i\)</span> durch <span class="math notranslate nohighlight">\(\chi_a\)</span> in derselben Spalte. Nach Abschnitt 3 sind die beiden Determinanten orthogonal. Es folgt <span class="math notranslate nohighlight">\(\langle\Psi|\Psi(\theta)\rangle=\cos\theta\)</span>.</p>
+<p>Mit einer solchen Drehung können wir den besetzten Unterraum und damit auch die Energie verändern. Bei der <a class="reference internal" href="hartree_fock.html"><span class="std std-doc">Hartree-Fock-Methode</span></a> suchen wir unter allen zulässigen Slater-Determinanten diejenige mit der niedrigsten Energie.</p>
+</section>
+</section>
+<section id="beispiel-die-vandermonde-determinante-in-der-harmonischen-falle">
+<h2>Beispiel – Die Vandermonde-Determinante in der harmonischen Falle<a class="headerlink" href="#beispiel-die-vandermonde-determinante-in-der-harmonischen-falle" title="Permalink to this heading">#</a></h2>
+<p>Wir betrachten zunächst drei Elektronen in einer eindimensionalen harmonischen Falle und vernachlässigen die Wechselwirkung zwischen ihnen. Alle drei Elektronen befinden sich im Spinzustand <span class="math notranslate nohighlight">\(\alpha\)</span>. Jeder Term der Slater-Determinante enthält daher denselben Spinzustand <span class="math notranslate nohighlight">\(\alpha\alpha\alpha\)</span>. Wir können ihn ausklammern,</p>
+<div class="math notranslate nohighlight">
+\[
+\Psi(1,2,3)=\Psi_{\mathrm{Ort}}(x_1,x_2,x_3)\,\alpha\alpha\alpha.
+\]</div>
+<p>Da der Spinzustand bei jeder Vertauschung unverändert bleibt, muss die Ortswellenfunktion antisymmetrisch sein.</p>
+<p>Die niedrigste Energie für diese Spinkonfiguration erhalten wir, wenn wir die ersten drei Orbitale des harmonischen Oszillators mit je einem Elektron besetzen. Messen wir den Ort <span class="math notranslate nohighlight">\(x\)</span> in Einheiten der Oszillatorlänge, so lauten diese Orbitale bis auf Normierungsfaktoren</p>
+<div class="math notranslate nohighlight">
+\[
+\varphi_0(x)\propto e^{-x^2/2},\qquad
+\varphi_1(x)\propto x\,e^{-x^2/2},\qquad
+\varphi_2(x)\propto (2x^2-1)\,e^{-x^2/2}.
+\]</div>
+<p>Setzen wir die drei Orbitale in die Slater-Determinante ein, so enthalten alle Einträge der <span class="math notranslate nohighlight">\(i\)</span>-ten Zeile den Faktor <span class="math notranslate nohighlight">\(e^{-x_i^2/2}\)</span>. Wir klammern ihn aus jeder Zeile aus und fassen alle konstanten Faktoren in <span class="math notranslate nohighlight">\(C\)</span> zusammen. Damit erhalten wir</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\Psi_{\mathrm{Ort}}(x_1,x_2,x_3)=
+C\,e^{-(x_1^2+x_2^2+x_3^2)/2}
+\begin{vmatrix}
+1 &amp; x_1 &amp; 2x_1^2-1\\
+1 &amp; x_2 &amp; 2x_2^2-1\\
+1 &amp; x_3 &amp; 2x_3^2-1
+\end{vmatrix}.
+\end{split}\]</div>
+<p>Addieren wir die erste Spalte zur dritten, so verschwindet in jeder Zeile der Summand <span class="math notranslate nohighlight">\(-1\)</span>. Aus der dritten Spalte können wir nun den Faktor zwei ausklammern. Es bleibt die Matrix</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+V=\begin{pmatrix}
+1 &amp; x_1 &amp; x_1^2\\
+1 &amp; x_2 &amp; x_2^2\\
+1 &amp; x_3 &amp; x_3^2
+\end{pmatrix}.
+\end{split}\]</div>
+<p>Wir lassen SymPy die Determinante dieser Matrix in Faktoren zerlegen.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="n">N</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="sa">f</span><span class="s2">"x1:</span><span class="si">{</span><span class="n">N</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">V</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([[</span><span class="n">u</span><span class="o">**</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">)]</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">x</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">factor</span><span class="p">(</span><span class="n">V</span><span class="o">.</span><span class="n">det</span><span class="p">()))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-(x1 - x2)*(x1 - x3)*(x2 - x3)
+</pre></div>
+</div>
+</div>
+</div>
+<p>Kehren wir in allen drei Differenzen die Reihenfolge der beiden Terme um, so hebt sich das Minuszeichen vor dem Produkt auf. Wir erhalten</p>
+<div class="math notranslate nohighlight">
+\[
+\det V=(x_2-x_1)(x_3-x_1)(x_3-x_2).
+\]</div>
+<p><strong>Zu jedem Elektronenpaar gehört genau ein Faktor.</strong> Fallen die Orte zweier Elektronen zusammen, so verschwindet der entsprechende Faktor und damit die gesamte Wellenfunktion.</p>
+<section id="verallgemeinerung-auf-n-elektronen">
+<h3>Verallgemeinerung auf <span class="math notranslate nohighlight">\(N\)</span> Elektronen<a class="headerlink" href="#verallgemeinerung-auf-n-elektronen" title="Permalink to this heading">#</a></h3>
+<p>Für <span class="math notranslate nohighlight">\(N\)</span> Elektronen im selben Spinzustand <span class="math notranslate nohighlight">\(\alpha\)</span> besetzen wir im energetisch niedrigsten Zustand die Orbitale <span class="math notranslate nohighlight">\(\varphi_0,\ldots,\varphi_{N-1}\)</span>. Nach dem Ausklammern der Gaußfunktionen stehen in den Spalten die Hermite-Polynome der Grade <span class="math notranslate nohighlight">\(0\)</span> bis <span class="math notranslate nohighlight">\(N-1\)</span>. Wie im Beispiel mit drei Elektronen können wir in jeder Spalte die niedrigeren Potenzen durch Addition geeigneter Vielfacher der vorangehenden Spalten entfernen.</p>
+<p>Nehmen wir alle konstanten Vorfaktoren in <span class="math notranslate nohighlight">\(C_N\)</span> auf, so bleibt die <strong>Vandermonde-Determinante</strong> mit den Zeilen <span class="math notranslate nohighlight">\((1,x_i,\ldots,x_i^{N-1})\)</span>. Für <span class="math notranslate nohighlight">\(x_i=x_j\)</span> stimmen zwei Zeilen überein. Die Determinante muss daher für jedes Paar <span class="math notranslate nohighlight">\(i&lt;j\)</span> den Faktor <span class="math notranslate nohighlight">\(x_j-x_i\)</span> enthalten.</p>
+<p>Es gibt <span class="math notranslate nohighlight">\(N(N-1)/2\)</span> solcher Paare. Das Produkt aller Paardifferenzen hat damit bereits denselben Gesamtgrad wie die Determinante,</p>
+<div class="math notranslate nohighlight">
+\[
+0+1+\cdots+(N-1)=\frac{N(N-1)}{2}.
+\]</div>
+<p>Es kann also nur noch ein konstanter Faktor übrig bleiben. Für die Ortswellenfunktion ergibt sich</p>
+<div class="math notranslate nohighlight">
+\[
+\boxed{\displaystyle
+\Psi_{\mathrm{Ort}}(x_1,\ldots,x_N)=
+C_N\,e^{-\frac12\sum_{i=1}^N x_i^2}
+\prod_{i&lt;j}(x_j-x_i).
+}
+\]</div>
+<p>Im Betragsquadrat der Wellenfunktion trägt jedes Elektronenpaar den Faktor <span class="math notranslate nohighlight">\((x_j-x_i)^2\)</span> bei. Obwohl wir die Wechselwirkung zwischen den Elektronen vernachlässigt haben, sind ihre Orte also miteinander korreliert. Diese <strong>Austauschkorrelation</strong> ergibt sich allein aus der Antisymmetrie der Ortswellenfunktion.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "rolandmitric/quantum_chemistry_2025",
+            ref: "main",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="quantenstatistik_harmonische_falle.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Das Pauli-Prinzip und die Quantenstatistik: Bosonen vs. Fermionen</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="hartree_fock.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Die Hartree-Fock-Methode</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spinorbitale-und-elektronenpaare">1. Spinorbitale und Elektronenpaare</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zwei-elektronen-im-selben-raumlichen-orbital">Zwei Elektronen im selben räumlichen Orbital</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#die-slater-determinante-fur-n-elektronen">2. Die Slater-Determinante für <span class="math notranslate nohighlight">\(N\)</span> Elektronen</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#entwicklung-nach-permutationen">Entwicklung nach Permutationen</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#normierung-und-uberlappung">3. Normierung und Überlappung</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uberlappung-zweier-determinanten">Überlappung zweier Determinanten</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#der-einelektronenbeitrag-zur-energie">4. Der Einelektronenbeitrag zur Energie</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coulomb-und-austauschintegrale">5. Coulomb- und Austauschintegrale</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#die-energie-einer-slater-determinante">Die Energie einer Slater-Determinante</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#der-einfluss-des-spins-auf-das-austauschintegral">Der Einfluss des Spins auf das Austauschintegral</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#der-raum-der-besetzten-spinorbitale">6. Der Raum der besetzten Spinorbitale</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#drehung-zwischen-einem-besetzten-und-einem-virtuellen-orbital">Drehung zwischen einem besetzten und einem virtuellen Orbital</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel-die-vandermonde-determinante-in-der-harmonischen-falle">Beispiel – Die Vandermonde-Determinante in der harmonischen Falle</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verallgemeinerung-auf-n-elektronen">Verallgemeinerung auf <span class="math notranslate nohighlight">\(N\)</span> Elektronen</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Roland Mitric
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
