@@ -15,6 +15,9 @@ chapters:
   - file: first_qc_code.ipynb
   - file: hartree_minimization.ipynb
   - file: failure_hartree.ipynb
+  - file: quantenstatistik_harmonische_falle.ipynb
+  - file: slater_determinanten.ipynb
+  - file: hartree_fock.ipynb
   - file: spin.ipynb
   - file: bras_kets_etc.ipynb
   - file: spin_and_rotations.ipynb
@@ -22,4 +25,3 @@ chapters:
   - file: tensor_product.ipynb
   - file: spin_two_electrons.ipynb
   - file: pauli_principle.ipynb
-  - file: hartree_fock.ipynb
